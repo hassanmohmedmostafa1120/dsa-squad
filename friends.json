@@ -9,6 +9,8 @@
     { "username": "pHzwvSi3Gd", "name": "Ayat" },
     { "username": "soliman_47", "name": "Soliman" },
         { "username": "Mahmoud-Matouk", "name": "Matouk" },
+     { "username": "aTTTPZIeQd", "name": "Rawan" },
+    { "username": "johnpolis122", "name": "John" },
 
     { "username": "friend-username-2", "name": "Friend 2", "backfill": ["two-sum", "valid-anagram"] }
   ]
