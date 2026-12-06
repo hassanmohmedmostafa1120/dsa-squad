@@ -5,6 +5,7 @@
     { "username": "hassanmohamedmostafa", "name": "Hassan" },
     { "username": "ahmedmohamedmostafa", "name": "Ahmed" },
      { "username": "linaamoez", "name": "Lina" },
+    { "username": "andrew_tanas", "name": "Andrew" },
     { "username": "friend-username-2", "name": "Friend 2", "backfill": ["two-sum", "valid-anagram"] }
   ]
 }
