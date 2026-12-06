@@ -11,7 +11,7 @@
         { "username": "Mahmoud-Matouk", "name": "Matouk" },
      { "username": "aTTTPZIeQd", "name": "Rawan" },
     { "username": "johnpolis122", "name": "John" },
-    { "username": "AyatallaMoustafa", "name": "Aya" },
+    { "username": "AyatallaMoustafa", "name": "Ayaa" },
 
     { "username": "friend-username-2", "name": "Friend 2", "backfill": ["two-sum", "valid-anagram"] }
   ]
