@@ -6,6 +6,10 @@
     { "username": "ahmedmohamedmostafa", "name": "Ahmed" },
      { "username": "linaamoez", "name": "Lina" },
     { "username": "andrew_tanas", "name": "Andrew" },
+    { "username": "pHzwvSi3Gd", "name": "Ayat" },
+    { "username": "soliman_47", "name": "Soliman" },
+        { "username": "Mahmoud-Matouk", "name": "Matouk" },
+
     { "username": "friend-username-2", "name": "Friend 2", "backfill": ["two-sum", "valid-anagram"] }
   ]
 }
