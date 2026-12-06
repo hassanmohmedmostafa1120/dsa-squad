@@ -1,0 +1,55 @@
+name: Update squad data
+
+on:
+  schedule:
+    - cron: "17 */2 * * *"   # every 2 hours (GitHub may start it a few minutes late)
+  workflow_dispatch:          # the "Run workflow" button
+  push:
+    branches: [main]          # editing friends.json or the site redeploys right away
+
+permissions:
+  contents: write   # to save the new data back into the repository
+  pages: write      # to publish the site
+  id-token: write
+
+concurrency:
+  group: squad-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - name: Fetch everyone's LeetCode progress
+        run: node scripts/fetch.mjs
+
+      - name: Save the data in the repository
+        run: |
+          git config user.name "squad-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add site/data/squad.json
+          if git diff --cached --quiet; then
+            echo "No changes"
+          else
+            git commit -m "Update squad data"
+            git pull --rebase origin main
+            git push
+          fi
+
+      - uses: actions/configure-pages@v6
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+
+      - id: deploy
+        uses: actions/deploy-pages@v5
