@@ -13,6 +13,8 @@
     { "username": "johnpolis122", "name": "John" },
     { "username": "AyatallaMoustafa", "name": "Aya" },
     { "username": "mazenzakarya", "name": "Mazen" },
+        { "username": "shahd_mohamed137", "name": "Shahd" },
+
 
     { "username": "friend-username-2", "name": "Friend 2", "backfill": ["two-sum", "valid-anagram"] }
   ]
