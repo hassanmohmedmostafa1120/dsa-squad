@@ -2,7 +2,7 @@
   "squadName": "ITI DSA Squad",
   "timezone": "Africa/Cairo",
   "members": [
-    { "username": "your-leetcode-username", "name": "Hassan" },
+    { "username": "hassanmohamedmostafa", "name": "Hassan" },
     { "username": "friend-username-1", "name": "Friend 1" },
     { "username": "friend-username-2", "name": "Friend 2", "backfill": ["two-sum", "valid-anagram"] }
   ]
