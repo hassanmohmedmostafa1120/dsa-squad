@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DSA Squad: 7-month LeetCode roadmap</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* VOICE everyday study tool with the rigour of a datasheet: exact, dense, calm
+   IDEA an engineering datasheet for a 30-week training programme: spec strip, ruled panels, a load curve
+   PICTURE the 30-week climb to 500 (planned, core and your real progress) plus six live algorithm animations
+   COLOUR cobalt strip and accents on white, pale cobalt zones; teal / amber / red only for Easy / Medium / Hard
+   TYPE Space Grotesk 600 for display and numbers, Inter for text, JetBrains Mono for code
+   LAYOUT strip title + stats, one row of tabs, then panels on a shared grid; one column below 600px */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#0b0d14,#e7eaf6);--mut:light-dark(#4a5170,#9aa3c4);--zone:light-dark(#eef2ff,#121831);--zone2:light-dark(#dfe6ff,#1a2244);--line:light-dark(#d3daf2,#283257);--co:light-dark(#1240e0,#6f8dff);--co-ink:#fff;--strip:light-dark(#1240e0,#10206e);--e:light-dark(#0b8a75,#3cc8ae);--m:light-dark(#b86e00,#f1ae3d);--h:light-dark(#cc2a46,#ff6f85);--ok:light-dark(#0b8a75,#3cc8ae);--code:light-dark(#f5f7ff,#0f1428);--s1:light-dark(#257de0,#338ced);--s2:light-dark(#f47230,#e76624);--s3:light-dark(#00b894,#00a888);--s4:light-dark(#f2a600,#d28e05);--s5:light-dark(#ee7fac,#e24d8b);--s6:light-dark(#008a17,#0aac23);--s7:light-dark(#6a4ce2,#9887ef);--s8:light-dark(#ec4647,#eb6263)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;letter-spacing:-.02em;line-height:1.1;margin:0}
+h2{font-size:clamp(26px,3.4vw,36px);text-wrap:balance}
+h3{font-size:21px}
+h4{font-size:17px}
+p{margin:.5em 0}
+a{color:var(--co)}
+code,pre,.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13.5px;font-variant-ligatures:none}
+code{overflow-wrap:anywhere}
+pre{background:var(--code);border:1px solid var(--line);border-radius:8px;padding:12px 14px;overflow-x:auto;margin:8px 0;line-height:1.5}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+.strip{background:var(--strip);color:#fff}
+.strip .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:end;padding-block:26px 22px}
+.strip h1{font-size:clamp(32px,4.6vw,50px)}
+.strip p{color:#dfe6ff;margin:8px 0 0;max-width:60ch}
+.kpis{display:flex;gap:22px;flex-wrap:wrap}
+.kpi b{display:block;font:600 clamp(26px,3vw,34px)/1 "Space Grotesk",sans-serif}
+.kpi span{font-size:13px;color:#dfe6ff}
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:2px;overflow-x:auto;scrollbar-width:thin}
+nav.tabs a{flex:none;padding:13px 12px;text-decoration:none;color:var(--mut);font-weight:500;font-size:15px;border-bottom:3px solid transparent;white-space:nowrap}
+nav.tabs a:hover{color:var(--ink)}
+nav.tabs a[aria-current=page]{color:var(--co);border-bottom-color:var(--co)}
+nav.tabs a small{font-size:12px;opacity:.75;margin-left:4px}
+section.view{display:none;padding-block:28px 56px}
+section.view.on{display:block}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.panel{background:var(--zone);border:1px solid var(--line);border-radius:10px;padding:18px}
+.plain{border:1px solid var(--line);border-radius:10px;padding:18px}
+.lead{font-size:18px;max-width:72ch}
+.mut{color:var(--mut)}
+.small{font-size:14px}
+.sec{margin-top:34px}
+.sec>h3{margin-bottom:10px}
+.fig{position:relative;min-height:340px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:13px Inter,sans-serif;fill:var(--mut)}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th{font-weight:600;text-align:left;color:var(--mut);font-size:13px;border-bottom:1.5px solid var(--ink);padding:8px 8px}
+td{border-bottom:1px solid var(--line);padding:8px 8px;vertical-align:top}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll{overflow-x:auto}
+.d{display:inline-block;font:600 12px/1 Inter,sans-serif;padding:4px 7px;border-radius:5px;color:#fff;white-space:nowrap}
+.dE{background:var(--e)}.dM{background:var(--m)}.dH{background:var(--h)}
+:root:not([data-theme=light]) .d{color:#0a0d18}
+@media(prefers-color-scheme:light){:root:not([data-theme=dark]) .d{color:#fff}}
+.chip{display:inline-block;font-size:12px;padding:2px 7px;border-radius:20px;border:1px solid var(--line);color:var(--mut);margin:3px 4px 0 0;white-space:nowrap}
+.chip.b{border-color:var(--co);color:var(--co)}
+.chip.t{border-color:var(--m);color:var(--m)}
+button,.btn,select,input{font:inherit;font-size:15px}
+button,.btn{text-decoration:none;display:inline-flex;align-items:center;min-height:40px;padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;font-weight:500}
+button:hover{border-color:var(--co)}
+button.pri{background:var(--co);color:var(--co-ink);border-color:var(--co)}
+button[aria-pressed=true]{background:var(--co);color:var(--co-ink);border-color:var(--co)}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--co);outline-offset:2px}
+select,input[type=text],input[type=number],textarea{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:7px;padding:7px 9px;font-size:16px}
+textarea{width:100%;font:13px "JetBrains Mono",monospace;min-height:90px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.bar{height:10px;background:var(--zone2);border-radius:6px;overflow:hidden;display:flex}
+.bar i{display:block;height:100%}
+.list{margin:6px 0;padding-left:20px}
+.list li{margin:4px 0}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+.steps li{counter-increment:s;display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
+.steps li::before{content:counter(s);font:600 18px "Space Grotesk",sans-serif;color:var(--co)}
+.hang{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 16px}
+.hang dt{font:600 18px "Space Grotesk",sans-serif;color:var(--co);white-space:nowrap}
+.hang dd{margin:0 0 10px}
+.mcards{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.mcard{display:block;text-decoration:none;color:inherit;background:var(--zone);border:1px solid var(--line);border-radius:9px;padding:12px}
+.mcard:hover{border-color:var(--co)}
+.mcard b{font:600 15px "Space Grotesk",sans-serif;display:block}
+.mcard .big{font:600 26px "Space Grotesk",sans-serif;color:var(--co)}
+.calc label{display:grid;grid-template-columns:minmax(0,1fr) 64px;gap:8px;align-items:center;font-size:14px;margin:6px 0}
+.calc input{width:64px}
+.verdict{font:600 20px/1.25 "Space Grotesk",sans-serif}
+.week{border-top:2px solid var(--ink);padding-top:14px;margin-top:30px}
+.whead{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:start}
+.whead .meta{font-size:14px;color:var(--mut);text-align:right}
+.pt td{font-size:14px}
+.pt .ti a{font-weight:600;text-decoration:none}
+.pt .ti a:hover{text-decoration:underline}
+.pt tr.done .ti a{color:var(--mut)}
+.pt select{font-size:14px;padding:5px 6px;max-width:150px}
+.lang{display:flex;gap:4px}
+.lang button{min-height:32px;padding:3px 8px;font-size:13px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mut)}
+.legend i{display:inline-block;width:14px;height:4px;margin-right:6px;vertical-align:middle;border-radius:2px}
+.lab{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px}
+.vtabs{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 14px}
+.stage{min-height:260px;background:var(--zone);border:1px solid var(--line);border-radius:10px;padding:18px;display:flex;flex-direction:column;justify-content:center;gap:14px;overflow-x:auto}
+.cells{display:flex;gap:6px;justify-content:center;flex-wrap:nowrap;padding:26px 0 22px;position:relative}
+.cell{position:relative;flex:none;width:44px;height:44px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);display:grid;place-items:center;font:600 16px "Space Grotesk",sans-serif;transition:background .25s,border-color .25s,opacity .25s}
+.cell .ix{position:absolute;bottom:-20px;font:12px Inter,sans-serif;color:var(--mut)}
+.cell .tag{position:absolute;top:-24px;font:600 12px Inter,sans-serif;color:var(--co);white-space:nowrap}
+.cell.dim{opacity:.32}
+.cell.win{background:color-mix(in srgb,var(--co) 16%,var(--bg));border-color:var(--co)}
+.cell.hot{background:var(--co);color:var(--co-ink);border-color:var(--co)}
+.cell.good{background:color-mix(in srgb,var(--ok) 22%,var(--bg));border-color:var(--ok)}
+.cell.bad{background:color-mix(in srgb,var(--h) 20%,var(--bg));border-color:var(--h)}
+.cap{font-size:15.5px;min-height:3.2em;text-align:center}
+.side{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;font-size:14px}
+.stackcol{display:flex;flex-direction:column-reverse;gap:4px;min-width:90px;padding:6px;border:1.5px dashed var(--line);border-radius:8px;min-height:60px}
+.stackcol div{background:var(--bg);border:1px solid var(--co);border-radius:6px;padding:3px 8px;font:500 13px "JetBrains Mono",monospace;text-align:center}
+.gridv{display:grid;gap:3px;justify-content:center}
+.gridv div{width:34px;height:34px;border-radius:5px;display:grid;place-items:center;font:600 12px "Space Grotesk",sans-serif;background:var(--bg);border:1px solid var(--line)}
+.gridv .w{background:var(--ink);border-color:var(--ink)}
+.gridv .s{outline:3px solid var(--co)}
+.gridv .cur{background:var(--co)!important;color:var(--co-ink)}
+.gridv .fr{border:2px dashed var(--m)}
+.dpt{border-collapse:separate;border-spacing:3px;width:auto;margin:0 auto}
+.dpt td,.dpt th{width:38px;height:36px;text-align:center;border:1px solid var(--line);border-radius:5px;padding:0;font:600 14px "Space Grotesk",sans-serif;background:var(--bg);color:var(--ink)}
+.dpt th{background:transparent;border-color:transparent;color:var(--mut)}
+.dpt td.src{background:color-mix(in srgb,var(--m) 30%,var(--bg));border-color:var(--m)}
+.dpt td.cur{background:var(--co);color:var(--co-ink)}
+.dpt td.path{background:color-mix(in srgb,var(--ok) 28%,var(--bg));border-color:var(--ok)}
+.dpt td.emp{color:transparent}
+.ctrls{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:center}
+.ctrls input[type=range]{accent-color:var(--co);width:110px}
+.codebox .tb{display:flex;gap:6px;margin-bottom:6px}
+.codebox .tb button{min-height:32px;padding:3px 10px;font-size:13px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr));gap:10px}
+.tile{background:var(--zone);border:1px solid var(--line);border-radius:9px;padding:12px}
+.tile b{display:block;font:600 28px/1.1 "Space Grotesk",sans-serif}
+.tile span{font-size:13px;color:var(--mut)}
+.wk{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 4.5em;gap:10px;align-items:center;font-size:14px;padding:3px 0}
+.wk .bar{height:12px}
+.due{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.timer{font:600 40px "Space Grotesk",sans-serif;font-variant-numeric:tabular-nums}
+.res h4{margin:14px 0 6px}
+.res li{margin:5px 0}
+details summary{cursor:pointer;font-weight:600;color:var(--co);padding:6px 0}
+.note{border-left:3px solid var(--co);padding:6px 12px;background:var(--zone);border-radius:0 8px 8px 0}
+.tip{position:absolute;pointer-events:none;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13px;box-shadow:0 4px 14px rgba(0,0,0,.12);z-index:3;min-width:150px}
+.tip b{font-family:"Space Grotesk",sans-serif}
+.tip .r{display:flex;gap:8px;align-items:center;justify-content:space-between}
+.sw{display:inline-block;width:10px;height:10px;border-radius:3px;flex:none}
+.lb td{vertical-align:middle}
+.lb tr.me td{background:var(--zone)}
+.lb .who{display:flex;gap:10px;align-items:center;cursor:pointer}
+.lb .who:hover b{text-decoration:underline}
+.av{width:32px;height:32px;border-radius:50%;flex:none;display:grid;place-items:center;font:600 13px "Space Grotesk",sans-serif;color:#fff;overflow:hidden}
+.av img{width:100%;height:100%;object-fit:cover}
+.rank{font:600 18px "Space Grotesk",sans-serif;color:var(--mut)}
+.lb th button{all:unset;cursor:pointer}
+.ebar{display:flex;gap:2px;height:8px;width:110px;margin-top:4px}
+.ebar i{display:block;height:100%;border-radius:2px}
+.race{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 4.5em;gap:10px;align-items:center;padding:6px 0;font-size:14px}
+.race .tr{position:relative;height:14px;background:var(--zone2);border-radius:7px}
+.race .tr i{position:absolute;left:0;top:0;bottom:0;border-radius:7px}
+.race .tr u{position:absolute;top:-4px;bottom:-4px;border-left:2px dashed var(--ink);text-decoration:none}
+.mx th,.mx td{text-align:center;padding:6px 4px}
+.mx td.ti,.mx th.ti{text-align:left}
+.mx .y{color:var(--ok);font-weight:700}
+.mx .no{color:var(--mut);opacity:.5}
+.feed{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px}
+.feed .av{width:26px;height:26px;font-size:11px}
+.heat{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,11px);gap:3px;overflow-x:auto;padding-bottom:4px}
+.heat i{width:11px;height:11px;border-radius:2px;background:var(--zone2)}
+.sqb{display:inline-flex;gap:3px;margin-left:4px;vertical-align:middle}
+.sqb .av{width:20px;height:20px;font-size:10px}
+.banner{border:1px solid var(--m);background:color-mix(in srgb,var(--m) 12%,var(--bg));border-radius:10px;padding:12px 16px;margin-bottom:18px;font-size:15px}
+.err{color:var(--h);font-size:12px}
+nav.tabs a{display:flex;align-items:center;gap:8px}
+nav.tabs svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+nav.subtabs{position:sticky;top:51px;z-index:4;background:var(--zone);border-bottom:1px solid var(--line)}
+nav.subtabs .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:thin;padding-block:6px}
+nav.subtabs a{flex:none;padding:7px 12px;border-radius:20px;text-decoration:none;color:var(--ink);font-size:14.5px;font-weight:500;white-space:nowrap}
+nav.subtabs a small{color:var(--mut);margin-left:4px;font-size:12px}
+nav.subtabs a[aria-current=page]{background:var(--co);color:var(--co-ink)}
+nav.subtabs a[aria-current=page] small{color:inherit;opacity:.8}
+.hdrme{display:flex;gap:10px;align-items:center;color:#fff;font-size:15px}
+.hdrme b{font:600 22px "Space Grotesk",sans-serif;display:block;line-height:1.1}
+.hdrme span.s{font-size:13px;color:#dfe6ff}
+.strip .wrap{padding-block:20px 18px}
+.hero{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px;align-items:stretch}
+.hello h2{font-size:clamp(28px,4vw,40px)}
+.hello .lead{margin-top:8px}
+.todo{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.todo:last-child{border-bottom:0}
+.todo .num{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:600 16px "Space Grotesk",sans-serif;background:var(--zone2);color:var(--co)}
+.todo.done .num{background:var(--ok);color:#fff}
+.todo.done .tt{text-decoration:line-through;color:var(--mut)}
+.todo .tt{font-weight:600;font-size:17px}
+.todo .acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.btn.go{background:var(--co);color:var(--co-ink);border-color:var(--co)}
+.ring{display:flex;gap:16px;align-items:center}
+.ring svg{width:96px;height:96px;flex:none}
+.pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:14px}
+.pick button{display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px 10px;min-height:0;font-size:16px}
+.pick .av{width:48px;height:48px;font-size:18px}
+.howto{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.howto div{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:14px}
+.howto b{display:block;font:600 17px "Space Grotesk",sans-serif;margin-bottom:4px}
+.help{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;border:1px solid var(--line);font-size:12px;color:var(--mut);cursor:help;margin-left:4px;vertical-align:middle}
+.kpis[hidden]{display:none}
+.g2.wide{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}
+.pill{display:inline-block;padding:3px 10px;border-radius:20px;font-size:13px;font-weight:600}
+.pill.ok{background:color-mix(in srgb,var(--ok) 16%,var(--bg));color:var(--ok)}
+.pill.bad{background:color-mix(in srgb,var(--m) 18%,var(--bg));color:var(--m)}
+@media(max-width:760px){
+ body{padding-bottom:72px}
+ nav.tabs{position:fixed;top:auto;bottom:0;left:0;right:0;border-top:1px solid var(--line);border-bottom:0;box-shadow:0 -2px 12px rgba(0,0,0,.08)}
+ nav.tabs .wrap{padding:0;justify-content:space-around;overflow:visible}
+ nav.tabs a{flex:1;flex-direction:column;gap:2px;padding:8px 2px 10px;font-size:11.5px;border-bottom:0;border-top:3px solid transparent;text-align:center}
+ nav.tabs a[aria-current=page]{border-top-color:var(--co)}
+ nav.subtabs{top:0}
+ .strip p{display:none}
+ .strip h1{font-size:24px}
+ .strip .wrap{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-block:12px}
+ .hdrme span.s{display:none}
+ .hdrme b{font-size:16px}
+ .hdrme .btn{min-height:34px;padding:4px 10px;font-size:14px}
+ .g2.wide{grid-template-columns:minmax(0,1fr)}
+ .hero,.howto{grid-template-columns:minmax(0,1fr)}
+ .todo{grid-template-columns:auto minmax(0,1fr)}
+ .todo .acts{grid-column:1/-1;justify-content:flex-start}
+ .lb th:nth-child(4),.lb td:nth-child(4),.lb th:nth-child(8),.lb td:nth-child(8){display:none}
+ .lb .ebar{display:none}
+ .lb .av{display:none}
+ .lb th:nth-child(7),.lb td:nth-child(7){display:none}
+ .lb td:nth-child(5) .small,.lb .who .small.mut{display:none}
+ .lb td:nth-child(5) b{display:block}
+ .lb[data-sort=month] :is(th,td):nth-child(4),.lb[data-sort=streak] :is(th,td):nth-child(7),.lb[data-sort=rating] :is(th,td):nth-child(8){display:table-cell}
+}
+@media(max-width:1000px){.mcards{grid-template-columns:repeat(4,minmax(0,1fr))}.lab{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.g2,.g3{grid-template-columns:minmax(0,1fr)}.strip .wrap{grid-template-columns:minmax(0,1fr)}.whead{grid-template-columns:minmax(0,1fr)}.whead .meta{text-align:left}}
+@media(max-width:600px){.mcards{grid-template-columns:repeat(2,minmax(0,1fr))}table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--mut);font-size:12px;text-align:left;flex:none}.stack td.ti{text-align:left}.cell{width:36px;height:38px;font-size:14px}.gridv div{width:27px;height:27px}.wk{grid-template-columns:minmax(0,1fr) 4em}.wk .bar{grid-column:1/-1;order:3}.dpt td,.dpt th{width:30px;height:30px;font-size:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="strip"><div class="wrap">
+  <div>
+    <h1 id="squadName">DSA Squad</h1>
+    <p>One 7-month roadmap, 500 LeetCode problems, solved together. 7 Dec 2026 to 4 Jul 2027, 60 minutes a day. Progress below comes from everyone's public LeetCode profile.</p>
+  </div>
+  <div class="kpis" id="kpis" hidden></div><div class="hdrme" id="hdrMe"></div>
+</div></header>
+<nav class="tabs" aria-label="Main sections"><div class="wrap" id="tabs"></div></nav>
+<nav class="subtabs" id="subnav" aria-label="Pages in this section" hidden><div class="wrap" id="subtabs"></div></nav>
+<main class="wrap">
+<section class="view" id="v-today">
+  <div id="tdWelcome"></div>
+  <div id="tdMain"></div>
+</section>
+<section class="view" id="v-squad">
+  <div id="sqBanner"></div>
+  <div class="whead"><div><h2 id="sqTitle">Squad leaderboard</h2><p class="small mut" id="sqUpd">Loading squad data…</p></div>
+  <div class="meta"><label class="small mut" for="sqMe">I am </label><select id="sqMe" aria-label="Which member are you"></select></div></div>
+  <div class="tiles sec" id="sqTiles"></div>
+  <div class="sec plain">
+    <div class="row" style="justify-content:space-between;align-items:end"><div><h3>Leaderboard</h3><p class="small mut" style="margin:4px 0 0">Points: Easy 1, Medium 3, Hard 5. Click a name to see their profile.</p></div>
+    <div class="row" id="sqSort" role="group" aria-label="Rank by"></div></div>
+    <div class="scroll" style="margin-top:10px"><table id="sqTable" class="lb"></table></div>
+  </div>
+  <div class="grid g2 sec">
+    <div class="plain"><h3>Roadmap race</h3><p class="small mut">Roadmap problems solved, against where the plan expects everyone to be today (the dashed line).</p><div id="sqRace"></div></div>
+    <div class="plain"><h3>Total solved, day by day</h3><p class="small mut" id="sqHistNote">All LeetCode problems, from the daily snapshots.</p><div class="fig" id="sqHistFig" style="min-height:300px"><svg id="sqHist" role="img" aria-label="Total problems solved per member over time"></svg><div class="tip" id="sqTip" hidden></div></div><div class="legend" id="sqHistLeg" style="margin-top:8px"></div></div>
+  </div>
+  <div class="sec plain"><h3 id="sqWkTitle">This week's set</h3><p class="small mut" id="sqWkNote"></p><div class="scroll"><table id="sqWk" class="mx"></table></div></div>
+  <div class="grid g2 sec">
+    <div class="plain"><h3>Recent activity</h3><p class="small mut">Accepted solutions from everyone, newest first. Roadmap problems show their week.</p><div id="sqFeed"></div></div>
+    <div class="plain" id="sqMember"></div>
+  </div>
+</section>
+
+<section class="view" id="v-overview">
+  <h2>500 problems in 7 months is tight at 60 minutes a day, so the plan has a core of <span id="coreN">379</span> and a stretch layer</h2>
+  <p class="lead mut">The honest maths is below. You keep the 500 target, but every week marks which problems are stretch, so falling behind never breaks the prerequisite chain.</p>
+  <div class="grid g2 wide sec">
+    <div class="plain" style="display:flex;flex-direction:column">
+      <div class="row" style="justify-content:space-between"><h3>The climb to 500, week by week</h3>
+      <div class="legend"><span><i style="background:var(--co)"></i>All 500</span><span><i style="background:var(--m)"></i>Core only</span><span><i style="background:var(--ok)"></i>You</span></div></div>
+      <div class="fig" id="climb" style="flex:1"><svg id="climbSvg" role="img" aria-label="Cumulative planned problems per week"></svg></div>
+    </div>
+    <div class="panel calc">
+      <h3>Is it realistic for you?</h3>
+      <p class="small mut">Average minutes per problem, including reading, coding and logging. Change them to match how you actually perform.</p>
+      <label>Easy (minutes)<input id="cE" type="number" min="5" max="60" value="15"></label>
+      <label>Medium (minutes)<input id="cM" type="number" min="10" max="90" value="30"></label>
+      <label>Hard (minutes)<input id="cH" type="number" min="20" max="120" value="55"></label>
+      <label>Solving minutes per day (of 60)<input id="cD" type="number" min="20" max="120" value="40"></label>
+      <label>Extra weekend minutes<input id="cX" type="number" min="0" max="180" value="0"></label>
+      <div id="calcOut" style="margin-top:10px"></div>
+    </div>
+  </div>
+
+  <div class="sec"><h3>Seven months at a glance</h3><div class="mcards" id="mcards"></div></div>
+
+  <div class="grid g2 sec">
+    <div class="plain">
+      <h3>The workload, calculated</h3>
+      <div class="scroll"><table id="mathT"></table></div>
+      <h4 style="margin-top:16px">Assumptions that do not hold, and the fix</h4>
+      <ul class="list small">
+        <li><b>“A beginner can do 2.4 problems a day from day one.”</b> Not true for Mediums. Month 1 is 80% Easy so you bank volume early while Easy problems are quick.</li>
+        <li><b>“Every hour goes to new problems.”</b> Without review you forget most of what you solve. 20 of your 60 minutes go to learning and review.</li>
+        <li><b>“All 500 must be understood.”</b> Understanding ~380 well beats submitting 500 badly. Stretch problems are the first thing you drop.</li>
+        <li><b>“Hards are on the critical path.”</b> They are not. 56 Hards are in the plan, most marked stretch; attempt them, never let them block a week.</li>
+      </ul>
+    </div>
+    <div class="plain">
+      <h3>Quantity versus mastery</h3>
+      <p><b>Submitted</b> means LeetCode accepted your code. <b>Understood</b> means you can re-solve it from a blank editor days later and explain why the approach works. ITI counts the first; interviews test the second.</p>
+      <p>The tracker counts both. A problem becomes <i>understood</i> when you solved it alone, or when you re-solved it cleanly at least once in review after needing a hint or the editorial.</p>
+      <h4 style="margin-top:12px">If you fall behind, cut in this order</h4>
+      <ol class="list small"><li>Stretch problems in the current week (they are revisited later anyway).</li><li>Sunday JS rewrites (keep the C++).</li><li>Never cut the 10 minutes of review: that is what makes the 500 stick.</li></ol>
+      <h4 style="margin-top:12px">If you are ahead</h4>
+      <p class="small">Do the stretch problems, then add one timed mock per week. Do not jump to next month's topic early.</p>
+    </div>
+  </div>
+
+  <div class="grid g2 sec">
+    <div class="plain">
+      <h3>Your 60 minutes, every day</h3>
+      <dl class="hang">
+        <dt>0:00</dt><dd><b>Review (10 min).</b> Re-solve one problem from the review queue in the Tracker tab, from a blank editor. No peeking.</dd>
+        <dt>0:10</dt><dd><b>Learn (10 min).</b> Read the week's pattern note or play the animation in the Visual lab. Mondays take 20 min here.</dd>
+        <dt>0:20</dt><dd><b>Solve (35 min).</b> 2 to 3 new problems in order. Time-box: Easy 15, Medium 25, Hard 35 before using the hint ladder.</dd>
+        <dt>0:55</dt><dd><b>Log (5 min).</b> Set the status, write one line: the pattern and the key insight. Tick C++ / JS.</dd>
+      </dl>
+    </div>
+    <div class="plain">
+      <h3>The weekly rhythm</h3>
+      <div class="scroll"><table class="stack"><thead><tr><th>Day</th><th>Focus</th><th class="n">New</th></tr></thead><tbody>
+        <tr><td data-l="Day">Mon</td><td data-l="Focus">Learn the pattern (20 min), then the first 2 Easy problems</td><td class="n" data-l="New">2</td></tr>
+        <tr><td data-l="Day">Tue</td><td data-l="Focus">Solve 3, the pattern on Easy and first Medium</td><td class="n" data-l="New">3</td></tr>
+        <tr><td data-l="Day">Wed</td><td data-l="Focus">Solve 3, Medium variations</td><td class="n" data-l="New">3</td></tr>
+        <tr><td data-l="Day">Thu</td><td data-l="Focus">Solve 3, one in JS (marked “both”)</td><td class="n" data-l="New">3</td></tr>
+        <tr><td data-l="Day">Fri</td><td data-l="Focus">Solve 3, harder variations</td><td class="n" data-l="New">3</td></tr>
+        <tr><td data-l="Day">Sat</td><td data-l="Focus">Solve 2 to 3, stretch problems if on track</td><td class="n" data-l="New">2–3</td></tr>
+        <tr><td data-l="Day">Sun</td><td data-l="Focus">Timed mock: 2 problems marked “Sun mock”, 45 min, no hints. Then revisit failures.</td><td class="n" data-l="New">1–2</td></tr>
+      </tbody></table></div>
+      <p class="small mut">That is 16 to 19 problems a week. Weeks in months 6 and 7 have 14 to 15, because DP and advanced problems take longer.</p>
+    </div>
+  </div>
+
+  <div class="sec plain"><h3>Monthly milestones</h3><p class="small mut">Cumulative counts at the end of each month. Hit the core column and the timed target; the full column is the 500 path.</p><div class="scroll"><table id="msT"></table></div></div>
+</section>
+
+<section class="view" id="v-method">
+  <h2>One framework for every problem, and a rule for every way of getting stuck</h2>
+  <div class="grid g2 sec">
+    <div class="plain">
+      <h3>The 10 steps</h3>
+      <ol class="steps">
+        <li><div><b>Understand.</b> Restate the problem in one sentence in your own words.</div></li>
+        <li><div><b>Inputs, outputs, constraints.</b> Write n's range. It tells you the target complexity (table on the right).</div></li>
+        <li><div><b>Work examples by hand.</b> The given ones plus one you invent, including an edge case.</div></li>
+        <li><div><b>Brute force.</b> Say it out loud with its Big O, even if it is O(n³). A correct slow idea is the starting point.</div></li>
+        <li><div><b>Find the waste.</b> What does brute force recompute or re-scan?</div></li>
+        <li><div><b>Pick the tool.</b> Match the waste to a data structure or pattern (signal table below).</div></li>
+        <li><div><b>Implement.</b> Write it cleanly in C++. Name variables after their meaning.</div></li>
+        <li><div><b>Complexity.</b> State time and space before you submit.</div></li>
+        <li><div><b>Edge cases.</b> Empty, one element, all equal, negatives, overflow, duplicates.</div></li>
+        <li><div><b>Record the pattern.</b> One line in your log: “Signal → pattern → key insight”.</div></li>
+      </ol>
+    </div>
+    <div class="grid">
+      <div class="panel">
+        <h3>Constraints tell you the complexity</h3>
+        <div class="scroll"><table><thead><tr><th>n up to</th><th>Target</th><th>Typical approach</th></tr></thead><tbody>
+          <tr><td class="n">10</td><td>O(n!)</td><td>Permutations, backtracking</td></tr>
+          <tr><td class="n">20</td><td>O(2ⁿ)</td><td>Subsets, bitmask</td></tr>
+          <tr><td class="n">500</td><td>O(n³)</td><td>Interval DP, Floyd-Warshall</td></tr>
+          <tr><td class="n">5,000</td><td>O(n²)</td><td>2D DP, nested loops</td></tr>
+          <tr><td class="n">10⁵ to 10⁶</td><td>O(n log n) or O(n)</td><td>Sort, heap, binary search, hashing, two pointers</td></tr>
+          <tr><td class="n">10⁹ and up</td><td>O(log n) or O(1)</td><td>Binary search on answer, math</td></tr>
+        </tbody></table></div>
+      </div>
+      <div class="plain">
+        <h3>The hint ladder (instead of reading the solution)</h3>
+        <ol class="list small">
+          <li>Re-read the constraints and your brute force. Spend 5 more minutes.</li>
+          <li>Run the signal table below: which pattern fits?</li>
+          <li>Open LeetCode's topic tags or first hint only.</li>
+          <li>Read only the approach paragraph of the editorial, then close it and code.</li>
+          <li>Only now read the full solution. Close it and re-type it from memory. Mark the status “Needed editorial”: it will come back in review tomorrow.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec plain">
+    <h3>Worked example 1: Two Sum (week 2)</h3>
+    <div class="grid g2">
+      <div class="small">
+        <p><b>1–3.</b> Find two indices whose values add to target. n ≤ 10⁴, values up to 10⁹, exactly one answer. By hand: [2,7,11,15], target 9 → 2 needs 7, found at index 1.</p>
+        <p><b>4.</b> Brute force: check every pair. O(n²) time, O(1) space. 10⁸ operations at n = 10⁴, which is too slow to be comfortable.</p>
+        <p><b>5.</b> Waste: for each x, we scan the whole array again looking for target − x.</p>
+        <p><b>6.</b> “Have I seen value v before?” in O(1) is a hash map: value → index.</p>
+        <p><b>8.</b> O(n) time, O(n) space. <b>9.</b> Duplicates like [3,3] work because we check before inserting. <b>10.</b> Log: “Need a complement → hash map of seen values.”</p>
+      </div>
+      <pre>// C++
+vector&lt;int&gt; twoSum(vector&lt;int&gt;&amp; nums, int target) {
+    unordered_map&lt;int,int&gt; seen;          // value -&gt; index
+    for (int i = 0; i &lt; (int)nums.size(); i++) {
+        auto it = seen.find(target - nums[i]);
+        if (it != seen.end()) return {it-&gt;second, i};
+        seen[nums[i]] = i;                  // insert after the check
+    }
+    return {};
+}
+// JavaScript
+const twoSum = (nums, target) =&gt; {
+  const seen = new Map();
+  for (let i = 0; i &lt; nums.length; i++) {
+    if (seen.has(target - nums[i])) return [seen.get(target - nums[i]), i];
+    seen.set(nums[i], i);
+  }
+};</pre>
+    </div>
+  </div>
+
+  <div class="sec plain">
+    <h3>Worked example 2: Koko Eating Bananas (week 7), brute force that you cannot optimize directly</h3>
+    <div class="grid g2">
+      <div class="small">
+        <p><b>Brute force:</b> try speed k = 1, 2, 3 … and simulate hours each time. Correct, but piles go up to 10⁹, so up to 10⁹ × n.</p>
+        <p><b>The waste:</b> if speed k works, every speed above k also works. The answer space is <i>monotonic</i>: false, false, …, true, true.</p>
+        <p><b>The tool:</b> a monotonic yes/no question over a range of numbers is binary search on the answer. Search k in [1, max(pile)], test feasibility in O(n).</p>
+        <p><b>Complexity:</b> O(n log max). <b>Pitfall:</b> hours can exceed int in C++, so use long long. <b>Log:</b> “Minimize k such that feasible(k) → binary search on answer.”</p>
+      </div>
+      <pre>int minEatingSpeed(vector&lt;int&gt;&amp; piles, int h) {
+    int lo = 1, hi = *max_element(piles.begin(), piles.end());
+    while (lo &lt; hi) {                       // find first feasible k
+        int k = lo + (hi - lo) / 2;
+        long long hours = 0;
+        for (int p : piles) hours += (p + k - 1) / k;
+        if (hours &lt;= h) hi = k;             // feasible: try smaller
+        else lo = k + 1;
+    }
+    return lo;
+}</pre>
+    </div>
+  </div>
+
+  <div class="sec"><h3>When you get stuck</h3>
+    <div class="grid g2" id="stuck"></div>
+  </div>
+
+  <div class="sec plain"><h3>Pattern signals: what in the statement points to which tool</h3><div class="scroll"><table class="stack" id="sigT"></table></div></div>
+</section>
+
+<section class="view" id="v-languages">
+  <h2>C++ is your primary DSA language; JavaScript gets a deliberate 15% of the work</h2>
+  <div class="grid g2 sec">
+    <div class="plain">
+      <h3>Why C++ first</h3>
+      <ul class="list">
+        <li><b>The STL has every structure you need:</b> priority_queue, set/map (balanced trees), deque, unordered_map. JavaScript has no built-in heap, ordered map or deque.</li>
+        <li><b>It makes complexity visible.</b> You see copies, references and integer sizes, which builds the Big O intuition this plan depends on.</li>
+        <li><b>Most DSA teaching material</b> (Abdul Bari, cp-algorithms, USACO Guide, editorials) is in C++.</li>
+        <li><b>Fast and predictable</b> on LeetCode's time limits.</li>
+      </ul>
+      <h3 style="margin-top:16px">Where JavaScript fits</h3>
+      <ul class="list">
+        <li>Your ITI stack and many web interviews are in JavaScript, so you must be able to write a heap, a queue and a trie in it.</li>
+        <li><b>78 problems are marked “both”</b> (about 2–3 a week): mostly data-structure-heavy ones. Solve in C++ first, then rewrite in JS the next day, which doubles as review.</li>
+        <li><b>Each new data structure is implemented from scratch in both languages</b> once (list on the right).</li>
+        <li>Everything else: C++ only. In month 7, do some Sunday mocks in JS to make it interview-ready.</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>Build from scratch, in both</h3>
+      <div class="scroll"><table class="stack"><thead><tr><th>Week</th><th>Structure</th><th>Interface to implement</th></tr></thead><tbody>
+        <tr><td data-l="Week">2</td><td data-l="Structure">Hash map (concept)</td><td data-l="Interface">Use unordered_map / Map; read how chaining works</td></tr>
+        <tr><td data-l="Week">6</td><td data-l="Structure">Merge sort, quick sort</td><td data-l="Interface">sort(arr) recursive</td></tr>
+        <tr><td data-l="Week">8</td><td data-l="Structure">Linked list</td><td data-l="Interface">get, addAtHead, addAtTail, addAtIndex, delete</td></tr>
+        <tr><td data-l="Week">9</td><td data-l="Structure">Stack, queue, ring buffer</td><td data-l="Interface">push, pop, peek, size; circular queue</td></tr>
+        <tr><td data-l="Week">13</td><td data-l="Structure">Binary search tree</td><td data-l="Interface">insert, search, delete, inorder</td></tr>
+        <tr><td data-l="Week">14</td><td data-l="Structure">Binary heap</td><td data-l="Interface">push, pop, peek with sift up / down</td></tr>
+        <tr><td data-l="Week">20</td><td data-l="Structure">Union-find</td><td data-l="Interface">find with path compression, union by rank</td></tr>
+        <tr><td data-l="Week">28</td><td data-l="Structure">Trie, hash set</td><td data-l="Interface">insert, search, startsWith; buckets</td></tr>
+        <tr><td data-l="Week">29</td><td data-l="Structure">Fenwick tree</td><td data-l="Interface">update, prefix query</td></tr>
+      </tbody></table></div>
+    </div>
+  </div>
+
+  <div class="sec plain"><h3>C++ STL versus JavaScript built-ins</h3><div class="scroll"><table class="stack" id="stlT"></table></div></div>
+
+  <div class="grid g2 sec">
+    <div class="plain"><h3>C++ pitfalls</h3><ul class="list small">
+      <li><b>Overflow:</b> int is 32-bit. Sums, products and mid = (lo+hi)/2 can overflow. Use long long and lo + (hi-lo)/2.</li>
+      <li><b>size() is unsigned:</b> <code>i &lt; v.size()-1</code> on an empty vector wraps to a huge number. Cast: <code>(int)v.size()</code>.</li>
+      <li><b>Pass by reference:</b> <code>vector&lt;int&gt;&amp;</code>. Passing by value copies O(n) on every recursive call.</li>
+      <li><b>map[key] inserts</b> a default value. Use <code>count</code> or <code>find</code> to check.</li>
+      <li><b>priority_queue is a max-heap.</b> Min-heap: <code>priority_queue&lt;int, vector&lt;int&gt;, greater&lt;int&gt;&gt;</code>.</li>
+      <li><b>Negative modulo:</b> <code>-3 % 5 == -3</code>. Use <code>((x % k) + k) % k</code>.</li>
+      <li><b>unordered_map worst case</b> is O(n) per operation; fine on LeetCode, but know it.</li>
+    </ul></div>
+    <div class="plain"><h3>JavaScript pitfalls</h3><ul class="list small">
+      <li><b>sort() is lexicographic by default:</b> <code>[10,9,1].sort()</code> gives [1,10,9]. Always pass <code>(a,b)=&gt;a-b</code>.</li>
+      <li><b>shift() is O(n).</b> For BFS, use an array with a head index, or LeetCode's built-in <code>Queue</code>.</li>
+      <li><b>Numbers are doubles:</b> exact only up to 2⁵³. Use BigInt or modulo early for big counts.</li>
+      <li><b>Integer division:</b> <code>Math.floor(a/b)</code>, or <code>(lo+hi)&gt;&gt;1</code> for non-negative ints.</li>
+      <li><b>Bitwise ops are 32-bit signed.</b> Use <code>&gt;&gt;&gt; 0</code> for unsigned (Reverse Bits).</li>
+      <li><b>Objects as maps</b> turn keys into strings. Use <code>Map</code> / <code>Set</code>.</li>
+      <li><b>Arrays of arrays:</b> <code>Array(n).fill([])</code> shares one array. Use <code>Array.from({length:n},()=&gt;[])</code>.</li>
+    </ul></div>
+  </div>
+
+  <div class="sec plain"><h3>The heap in both languages</h3>
+    <p class="small mut">LeetCode's JavaScript runtime also ships the <code>datastructures-js</code> priority queue and queue (MinPriorityQueue, MaxPriorityQueue, Queue). Learn the hand-written heap first, then use the library in timed practice.</p>
+    <div class="grid g2"><pre>// C++: min-heap of (dist, node)
+priority_queue&lt;pair&lt;int,int&gt;,
+    vector&lt;pair&lt;int,int&gt;&gt;,
+    greater&lt;&gt;&gt; pq;
+pq.push({0, src});
+while (!pq.empty()) {
+    auto [d, u] = pq.top(); pq.pop();
+    // ...
+}</pre><pre>// JavaScript: hand-written min-heap
+class MinHeap {
+  constructor(cmp = (a, b) =&gt; a - b) { this.a = []; this.cmp = cmp; }
+  size() { return this.a.length; }
+  peek() { return this.a[0]; }
+  push(x) { const a = this.a; a.push(x);
+    let i = a.length - 1;
+    while (i &gt; 0) { const p = (i - 1) &gt;&gt; 1;
+      if (this.cmp(a[i], a[p]) &gt;= 0) break;
+      [a[i], a[p]] = [a[p], a[i]]; i = p; } }
+  pop() { const a = this.a, top = a[0], last = a.pop();
+    if (a.length) { a[0] = last; let i = 0;
+      for (;;) { let l = 2*i+1, r = l+1, m = i;
+        if (l &lt; a.length &amp;&amp; this.cmp(a[l], a[m]) &lt; 0) m = l;
+        if (r &lt; a.length &amp;&amp; this.cmp(a[r], a[m]) &lt; 0) m = r;
+        if (m === i) break;
+        [a[i], a[m]] = [a[m], a[i]]; i = m; } }
+    return top; }
+}</pre></div>
+  </div>
+</section>
+
+<section class="view" id="v-lab">
+  <h2>Visual lab: watch each pattern run, one step at a time</h2>
+  <p class="lead mut">Step with Next, or press Play. Change the input to test your own cases. Use these before the matching week, and again whenever a problem refuses to click.</p>
+  <div class="vtabs" id="vtabs" role="tablist"></div>
+  <div class="lab">
+    <div>
+      <div class="stage" id="stage"></div>
+      <div class="ctrls" style="margin-top:12px">
+        <button id="vPrev" aria-label="Previous step">◀ Prev</button>
+        <button id="vPlay" class="pri">Play</button>
+        <button id="vNext" aria-label="Next step">Next ▶</button>
+        <button id="vReset">Reset</button>
+        <label class="small mut" for="vSpeed">Speed</label><input id="vSpeed" type="range" min="200" max="1600" step="100" value="800">
+        <span class="small mut mono" id="vStep"></span>
+      </div>
+      <div class="row" style="margin-top:12px;justify-content:center" id="vInput"></div>
+    </div>
+    <div class="plain">
+      <h3 id="vTitle"></h3>
+      <p class="small" id="vDesc"></p>
+      <div class="codebox"><div class="tb"><button id="cbC" aria-pressed="true">C++</button><button id="cbJ" aria-pressed="false">JavaScript</button></div><pre id="vCode"></pre></div>
+      <p class="small mut" id="vWhere"></p>
+    </div>
+  </div>
+</section>
+
+<div id="months"></div>
+
+<section class="view" id="v-tracker">
+  <h2 id="trTitle">Progress tracker</h2>
+  <p class="mut small">Saved in this browser only. Use the backup box at the bottom to move your progress to another device.</p>
+  <div class="note small" id="syncBox" style="margin-top:10px"><b>Sync from LeetCode:</b> mark the roadmap problems the squad tracker has seen you solve. <button id="syncGo" style="margin-left:8px">Sync my solved problems</button> <span id="syncMsg" class="mut"></span></div>
+  <div class="tiles sec" id="trTiles"></div>
+  <div class="grid g2 sec">
+    <div class="plain"><h3>Review queue: due today</h3><p class="small mut">Spaced repetition at 1, 3, 7, 14 and 30 days. Re-solve from a blank editor, then mark the result.</p><div id="dueList"></div></div>
+    <div class="plain"><h3>Timed mock</h3><p class="small mut">Two problems from weeks you have reached: one new “Sun mock” problem and one you already solved. 45 minutes, no hints.</p>
+      <div class="row"><button class="pri" id="mockGo">Pick 2 problems</button><button id="mockStart">Start 45:00</button><button id="mockReset">Reset</button></div>
+      <div class="timer" id="mockT" aria-live="polite">45:00</div><div id="mockList"></div></div>
+  </div>
+  <div class="grid g2 sec">
+    <div class="plain"><h3>By difficulty</h3><div id="diffBars"></div><h3 style="margin-top:18px">By how you solved it</h3><div id="howBars"></div><h3 style="margin-top:18px">Languages</h3><div id="langBars"></div></div>
+    <div class="plain"><h3>Topics</h3><p class="small mut">A topic counts as mastered at 80% of its core problems understood.</p><div id="topicBars"></div></div>
+  </div>
+  <div class="sec plain"><h3>Backup</h3><div class="row"><button id="bkOut">Show my data</button><button id="bkCopy">Copy</button><button id="bkIn">Load from box</button><span class="small mut" id="bkMsg"></span></div><textarea id="bkTxt" aria-label="Backup data" style="margin-top:10px" placeholder="Your progress as text appears here. Paste a backup here and press Load."></textarea></div>
+</section>
+
+<section class="view" id="v-resources">
+  <h2>Resources: free first, one per job</h2>
+  <div class="grid g3 sec res" id="resGrid"></div>
+</section>
+
+</main>
+<script id="data" type="application/json">/*__DATA__*/</script>
+<script>
+{
+const RAW=JSON.parse(document.getElementById('data').textContent);
+const START=new Date(2026,11,7);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const parse=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const addDays=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const fmt=d=>d.toLocaleDateString('en-GB',{day:'numeric',month:'short'});
+const today=()=>{const d=new Date();d.setHours(0,0,0,0);return d};
+const MONTHS=[
+ {n:1,w:[1,4],short:'Dec',title:'Foundations',topics:'Big O, arrays, strings, hashing, prefix sums, two pointers',
+  goals:['Read any constraint and state the target complexity','Use hash maps and sets as the default speed-up','Build and query prefix sums','Write the read/write and opposite two-pointer templates from memory','Get comfortable with LeetCode, C++ vectors/strings and JS arrays'],
+  skills:'Solve most Easy array/string problems in under 15 minutes, and your first Mediums with a pattern you can name.',
+  assess:'Week 4 Sunday: 3 problems in 60 min (2 Easy, 1 Medium) from this month, chosen by the Timed mock button. Re-solve every “Needed editorial” problem from the month.',
+  viz:['two','bs']},
+ {n:2,w:[5,8],short:'Jan',title:'Windows, search and lists',topics:'Sliding window, sorting, binary search, recursion, linked lists',
+  goals:['Choose between fixed and variable windows','Write one binary search template and its boundary variants without bugs','Recognize binary search on the answer','Think recursively: base case, smaller problem, combine','Manipulate linked-list pointers with dummy nodes and fast/slow pointers'],
+  skills:'Mediums on windows, binary search and linked lists in about 30 minutes. Recursion feels natural enough for trees next month.',
+  assess:'Week 8 Sunday: 2 Mediums in 45 min. Then reverse a linked list and write binary search from a blank file in both languages in under 5 min each.',
+  viz:['win','bs']},
+ {n:3,w:[9,13],short:'Feb',title:'Stacks and trees',topics:'Stacks, queues, monotonic stack, binary trees, BST',
+  goals:['Use stacks for matching, parsing and undo','Apply the monotonic stack for next-greater / previous-smaller questions','Traverse trees with DFS (pre/in/post) and BFS by level','Decide top-down (pass state down) vs bottom-up (return values up)','Use the BST ordering to prune'],
+  skills:'Any Easy tree problem in 10 minutes; tree Mediums in 25–30. Iterative and recursive traversals from memory.',
+  assess:'Week 13 Sunday: 2 Mediums (one tree, one stack) in 45 min. Re-solve Largest Rectangle in Histogram cold.',
+  viz:['mono','graph']},
+ {n:4,w:[14,17],short:'Mar',title:'Heaps, backtracking, greedy',topics:'Heaps, backtracking, greedy, intervals',
+  goals:['Use a heap for top-k, merging and scheduling','Write the backtracking skeleton: choose, explore, un-choose, with dedup','Argue why a greedy choice is safe (exchange argument)','Sort intervals by the right key and merge/sweep them'],
+  skills:'Generate subsets / permutations / combinations without looking anything up; Mediums on heaps and intervals in 25 min.',
+  assess:'Week 17 Sunday: 2 Mediums in 40 min, one of them backtracking. Implement a heap in JS from memory.',
+  viz:['graph']},
+ {n:5,w:[18,21],short:'Apr',title:'Graphs',topics:'Grid BFS/DFS, graph traversal, topological sort, union-find, shortest paths, MST',
+  goals:['Model a problem as a graph: what are the nodes and edges?','BFS for shortest steps, DFS for reachability and components','Topological order with Kahn\'s algorithm and cycle detection','Union-find with path compression','Dijkstra, Bellman-Ford limits, 0-1 BFS, MST'],
+  skills:'Number of Islands style problems in 15 minutes; any graph Medium in 30. You can say why BFS gives shortest paths in unweighted graphs.',
+  assess:'Week 21 Sunday: 2 graph Mediums in 45 min. Write BFS on a grid and Dijkstra in both languages from a blank file.',
+  viz:['graph']},
+ {n:6,w:[22,26],short:'May',title:'Dynamic programming',topics:'1D DP, LIS, knapsack, grid DP, string DP, state machine, interval and tree DP',
+  goals:['Define the state, the transition and the base case in words before coding','Go recursion → memo → table → space-optimized','Recognize knapsack, LIS, LCS and interval DP in disguise','Get comfortable with “the last step” reasoning for interval DP'],
+  skills:'Standard DP Mediums in 35 min with a clear state definition; you can explain each Hard in this month even if slow.',
+  assess:'Week 26 Sunday: 2 DP Mediums in 50 min. For 5 random DP problems from the month, write only the state and transition in 5 min each.',
+  viz:['dp']},
+ {n:7,w:[27,30],short:'Jun',title:'Advanced and interview mode',topics:'Bit manipulation, tries, design, monotonic deque, advanced binary search, mixed mocks',
+  goals:['Use XOR and masks confidently','Build tries for prefix and XOR problems','Design classes (LRU / LFU, Twitter, RandomizedSet)','Combine patterns: window + deque, DP + deque, binary search + greedy check','Handle unfamiliar problems under time pressure'],
+  skills:'2 Mediums in 45 minutes, or 1 Medium + 1 Hard attempt, talking through the approach as in a real interview.',
+  assess:'Every Sunday is a mock. Final week: three 45-min mocks (one in JS), then re-solve your 20 most-failed problems.',
+  viz:['win','two']}
+];
+const WEEKMETA={
+1:['Big O and array basics','Count operations as n grows. A loop is O(n), a nested loop O(n²), halving O(log n). Learn your tools: vector, string, Math in JS.','“Return / count / find in one pass” → a single loop with running state.'],
+2:['Hash maps and sets','Trade memory for time: O(1) average lookup turns “search again” into “look up”.','“Seen before?”, “how many times?”, “pair that sums to” → hash map / set.'],
+3:['Prefix sums and matrices','prefix[i] = sum of first i items, so any range sum is prefix[r+1] − prefix[l]. With a hash map of earlier prefixes you count subarrays in O(n).','“Sum of a subarray”, “subarray equals k”, many range queries → prefix sums.'],
+4:['Two pointers','Two indices that move toward each other on sorted data, or a read/write pair that compacts in place. O(n) and O(1) space.','Sorted array + pair/triple target, in-place removal, palindrome → two pointers.'],
+5:['Sliding window','A contiguous range that grows on the right and shrinks on the left while a condition holds. Each element enters and leaves once: O(n).','“Longest / shortest / count of contiguous subarray or substring with property” → window.'],
+6:['Sorting and binary search','Sorting is often the step that unlocks a greedy or two-pointer idea. Binary search halves a sorted range; master one invariant and the lower/upper bound variants.','Sorted input, “first position where…”, O(log n) required → binary search.'],
+7:['Recursion and binary search on the answer','Recursion: solve a smaller copy, trust it, combine. Binary search on the answer: when feasibility is monotonic in a number, search that number.','“Minimum speed / capacity / days such that…” with huge ranges → binary search on answer.'],
+8:['Linked lists','Pointer rewiring with a dummy head, fast/slow pointers for middle and cycles, reversal as a building block.','Middle, cycle, k-th from end, reorder → fast/slow and reversal.'],
+9:['Stacks and queues','LIFO for matching and nested structure; FIFO for order of arrival and time windows.','Brackets, undo, nested decode, “most recent unmatched” → stack.'],
+10:['Monotonic stack','Keep the stack increasing or decreasing; each pop answers “next greater/smaller” for the popped item. O(n) total.','“Next greater / previous smaller / span / widest rectangle” → monotonic stack.'],
+11:['Binary tree traversal','DFS in pre, in and post order (recursive and iterative) and BFS by level with a queue and a level-size loop.','“Per level” → BFS. “Depth / path / compare subtrees” → DFS.'],
+12:['Tree DFS patterns','Top-down passes state to children; bottom-up returns a value and may update a global best. Many Mediums combine both.','“Max path / diameter / LCA / build from traversals” → bottom-up DFS.'],
+13:['Binary search trees','Left < node < right, so inorder is sorted and you can prune half the tree at each step. Also a review week for months 1–3.','BST in the title, sorted order, k-th smallest → inorder or pruned search.'],
+14:['Heaps and priority queues','Push and pop in O(log n), peek min/max in O(1). Size-k heaps for top-k, frontier heaps for merging, two heaps for medians.','“k largest / closest / most frequent”, “merge k”, “always pick the cheapest next” → heap.'],
+15:['Backtracking','Build a candidate step by step, recurse, undo. Prune early. Sort to skip duplicates at the same depth.','“All subsets / permutations / combinations / placements”, small n (≤ 20) → backtracking.'],
+16:['Greedy','Make the locally best choice and prove it never hurts (exchange argument). Often needs a sort first.','Scheduling, assignment, reachability with a clear “best next move” → greedy (prove it!).'],
+17:['Intervals','Sort by start (merge) or by end (selection), or turn intervals into +1/−1 events and sweep.','Meetings, bookings, overlaps, coverage → sort + merge / sweep / difference array.'],
+18:['Grids: BFS and DFS','A grid is a graph: cells are nodes, 4 neighbours are edges. DFS counts and marks regions; BFS gives shortest steps; multi-source BFS starts from many cells at once.','Islands, regions, spreading, “minimum steps in a grid” → grid DFS / BFS.'],
+19:['Graph traversal','Build an adjacency list from edges, then BFS or DFS with a visited set. States (lock combinations, words) can be nodes too.','Connectivity, reachability, coloring, “minimum transformations” → BFS/DFS on a graph.'],
+20:['Topological sort and union-find','Kahn\'s algorithm repeatedly removes in-degree-0 nodes; a leftover means a cycle. Union-find merges sets in near O(1).','Prerequisites, order of tasks → topo sort. “Are these connected?”, merging groups → DSU.'],
+21:['Shortest paths and MST','Dijkstra (non-negative weights, heap), Bellman-Ford (k edges limit), Floyd-Warshall (all pairs, small n), 0-1 BFS, Prim/Kruskal for MST.','Weighted “cheapest / fastest path” → Dijkstra. “Connect everything cheaply” → MST.'],
+22:['1D dynamic programming','State dp[i], transition from smaller i, base cases. Start from recursion, add memo, then turn it into a table.','“Number of ways”, “min/max cost”, choices at each step that overlap → DP.'],
+23:['LIS and knapsack','LIS: dp[i] = best ending at i (O(n²)) or patience sorting (O(n log n)). Knapsack: items × capacity, with loop order deciding 0/1 vs unbounded.','Subset reaching a target, pick items under a limit → knapsack. Increasing chains → LIS.'],
+24:['Grid DP','dp[r][c] from top and left (or three parents). Often reducible to one row.','Paths in a grid with moves only right/down, largest square → grid DP.'],
+25:['String DP','Two-string table dp[i][j] over prefixes: match moves diagonally, mismatch takes the best of up/left (or three edit operations).','Two strings, edits, common subsequence, palindromes → string DP.'],
+26:['State machine, game, interval and tree DP','States like hold/sold/cooldown; minimax as score difference; dp[i][j] over ranges choosing a split; returning pairs from tree DFS.','Buy/sell with rules → states. Two players optimal → game DP. “Merge / burst / cut” ranges → interval DP.'],
+27:['Bit manipulation','AND, OR, XOR, shifts and masks. x & (x−1) clears the lowest set bit; XOR cancels pairs.','“Appears once / twice”, powers of two, without + or −, subsets as masks → bits.'],
+28:['Tries and design','A trie stores strings by prefix, one character per edge. Design problems combine maps, lists and heaps behind a clean API.','Prefix search, autocomplete, many words in a grid → trie. “Design a …” → combine structures.'],
+29:['Advanced patterns','Monotonic deque for window max, exact-k via atMost, binary search on max-min, Fenwick tree for prefix updates, index-as-hash.','Window maximum, “exactly k”, minimize the largest part, many updates + range sums → these.'],
+30:['Mixed mocks','No topic hint: unlabelled problems, as in an interview. Practice choosing the pattern yourself.','Run the 10-step framework and the signal table on every problem.']
+};
+const TEMPL={
+two:{t:'Two pointers',d:'Two Sum II on a sorted array: if the sum is too big, the right pointer moves left; too small, the left pointer moves right. Each step discards one value forever, so it is O(n).',w:'Weeks 4, 16, 29',
+ c:`int l = 0, r = n - 1;
+while (l < r) {
+    int s = a[l] + a[r];
+    if (s == target) return {l + 1, r + 1};
+    if (s < target) l++;   // need bigger
+    else r--;              // need smaller
+}`,j:`let l = 0, r = a.length - 1;
+while (l < r) {
+  const s = a[l] + a[r];
+  if (s === target) return [l + 1, r + 1];
+  if (s < target) l++; else r--;
+}`},
+win:{t:'Sliding window',d:'Longest substring without repeating characters. The right edge always moves forward; when a repeat enters, the left edge moves until the window is valid again.',w:'Weeks 5 and 29',
+ c:`unordered_set<char> in;
+int l = 0, best = 0;
+for (int r = 0; r < (int)s.size(); r++) {
+    while (in.count(s[r])) in.erase(s[l++]); // shrink
+    in.insert(s[r]);                         // grow
+    best = max(best, r - l + 1);
+}`,j:`const inWin = new Set();
+let l = 0, best = 0;
+for (let r = 0; r < s.length; r++) {
+  while (inWin.has(s[r])) inWin.delete(s[l++]);
+  inWin.add(s[r]);
+  best = Math.max(best, r - l + 1);
+}`},
+bs:{t:'Binary search',d:'Each comparison with the middle element throws away half of the remaining range. Keep one invariant: the answer, if it exists, is always inside [lo, hi].',w:'Weeks 6, 7 and 29',
+ c:`int lo = 0, hi = n - 1;
+while (lo <= hi) {
+    int mid = lo + (hi - lo) / 2; // no overflow
+    if (a[mid] == target) return mid;
+    if (a[mid] < target) lo = mid + 1;
+    else hi = mid - 1;
+}
+return -1;`,j:`let lo = 0, hi = a.length - 1;
+while (lo <= hi) {
+  const mid = (lo + hi) >> 1;
+  if (a[mid] === target) return mid;
+  if (a[mid] < target) lo = mid + 1; else hi = mid - 1;
+}
+return -1;`},
+mono:{t:'Monotonic stack',d:'Daily Temperatures. The stack holds indices of days still waiting for a warmer day, with temperatures decreasing from bottom to top. A warmer day pops everything colder and answers them.',w:'Week 10, reused in weeks 26 and 29',
+ c:`vector<int> ans(n, 0); stack<int> st; // indices
+for (int i = 0; i < n; i++) {
+    while (!st.empty() && t[i] > t[st.top()]) {
+        ans[st.top()] = i - st.top();
+        st.pop();
+    }
+    st.push(i);
+}`,j:`const ans = new Array(n).fill(0), st = [];
+for (let i = 0; i < n; i++) {
+  while (st.length && t[i] > t[st.at(-1)]) {
+    const j = st.pop(); ans[j] = i - j;
+  }
+  st.push(i);
+}`},
+graph:{t:'BFS versus DFS on a grid',d:'Same grid, two orders. BFS (queue) spreads in rings, so the number in each cell is its shortest distance from S. DFS (stack) dives down one path first; numbers are visit order. Dark cells are walls.',w:'Weeks 11, 18–21',
+ c:`queue<pair<int,int>> q; q.push({sr, sc});
+dist[sr][sc] = 0;
+int dr[] = {-1,1,0,0}, dc[] = {0,0,-1,1};
+while (!q.empty()) {
+    auto [r, c] = q.front(); q.pop();
+    for (int k = 0; k < 4; k++) {
+        int nr = r + dr[k], nc = c + dc[k];
+        if (nr<0||nc<0||nr>=R||nc>=C) continue;
+        if (wall[nr][nc] || dist[nr][nc] != -1) continue;
+        dist[nr][nc] = dist[r][c] + 1;
+        q.push({nr, nc});
+    }
+}`,j:`const q = [[sr, sc]]; let head = 0; // O(1) dequeue
+dist[sr][sc] = 0;
+const D = [[-1,0],[1,0],[0,-1],[0,1]];
+while (head < q.length) {
+  const [r, c] = q[head++];
+  for (const [dr, dc] of D) {
+    const nr = r + dr, nc = c + dc;
+    if (nr<0||nc<0||nr>=R||nc>=C) continue;
+    if (wall[nr][nc] || dist[nr][nc] !== -1) continue;
+    dist[nr][nc] = dist[r][c] + 1;
+    q.push([nr, nc]);
+  }
+}`},
+dp:{t:'DP table: longest common subsequence',d:'dp[i][j] is the LCS of the first i letters of A and the first j letters of B. Equal letters extend the diagonal; otherwise take the better of up and left. Orange cells are the ones the current cell reads.',w:'Weeks 22–26',
+ c:`vector<vector<int>> dp(m+1, vector<int>(n+1, 0));
+for (int i = 1; i <= m; i++)
+    for (int j = 1; j <= n; j++)
+        dp[i][j] = (A[i-1] == B[j-1])
+            ? dp[i-1][j-1] + 1
+            : max(dp[i-1][j], dp[i][j-1]);
+return dp[m][n];`,j:`const dp = Array.from({length: m+1}, () => new Array(n+1).fill(0));
+for (let i = 1; i <= m; i++)
+  for (let j = 1; j <= n; j++)
+    dp[i][j] = A[i-1] === B[j-1]
+      ? dp[i-1][j-1] + 1
+      : Math.max(dp[i-1][j], dp[i][j-1]);
+return dp[m][n];`}
+};
+// build problem objects
+const P=[];const WK={};
+for(const w in RAW){WK[w]=RAW[w].map(r=>{const o={slug:r[0],title:r[1],d:r[2],pat:r[3],why:r[4],f:r[5],w:+w};P.push(o);return o})}
+const monthOf=w=>MONTHS.find(m=>w>=m.w[0]&&w<=m.w[1]);
+const weekStart=w=>addDays(START,(w-1)*7);
+const curWeek=()=>{const d=Math.floor((today()-START)/864e5);return Math.min(30,Math.max(1,Math.floor(d/7)+1))};
+const started=()=>today()>=START;
+// state
+let S={p:{}};
+try{const x=JSON.parse(localStorage.getItem('dsa7plan')||'null');if(x&&x.p)S=x}catch(e){}
+const save=()=>{try{localStorage.setItem('dsa7plan',JSON.stringify(S))}catch(e){}};
+const st=slug=>S.p[slug]||{};
+const SOLVED=['alone','hint','edit'];
+const INT=[1,3,7,14,30];
+const isSub=o=>SOLVED.includes(st(o.slug).s);
+const isUnd=o=>{const x=st(o.slug);return x.s==='alone'||(SOLVED.includes(x.s)&&(x.ok||0)>=1)};
+function setStatus(slug,v){const x=S.p[slug]||{};const was=x.s;x.s=v;
+ if(SOLVED.includes(v)&&!SOLVED.includes(was)){x.d=ymd(today());x.ok=0;x.st=v==='alone'?1:0;x.due=ymd(addDays(today(),INT[x.st]))}
+ if(!SOLVED.includes(v)){delete x.due}
+ if(v==='tried'){x.due=ymd(addDays(today(),1));x.st=0}
+ if(!v&&!x.c&&!x.j){delete S.p[slug]}else S.p[slug]=x;save();refresh()}
+// ---------- tabs ----------
+const VIEWS=[['today','Today'],['squad','Squad'],['overview','Plan overview'],['method','How to study'],['languages','C++ & JS'],['lab','Visual lab']].concat(MONTHS.map(m=>['m'+m.n,'Month '+m.n,m.short])).concat([['tracker','My progress'],['resources','Resources']]);
+const ICON={today:'<path d="M12 3v2M12 19v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M3 12h2M19 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/><circle cx="12" cy="12" r="4"/>',squad:'<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM17 6h3v2a3 3 0 0 1-3 3M7 6H4v2a3 3 0 0 0 3 3"/>',roadmap:'<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/>',tracker:'<path d="M4 12l5 5L20 6"/>',learn:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5zM4 19a2 2 0 0 1 2-2h13"/>'};
+const GROUPS=[['today','Today',['today']],['squad','Squad',['squad']],['roadmap','Roadmap',['overview'].concat(MONTHS.map(m=>'m'+m.n))],['tracker','My progress',['tracker']],['learn','Learn',['method','languages','lab','resources']]];
+const groupOf=v=>GROUPS.find(g=>g[2].includes(v))||GROUPS[0];
+const LASTV={};
+document.getElementById('tabs').innerHTML=GROUPS.map(g=>`<a href="#${g[2][0]}" data-g="${g[0]}"><svg viewBox="0 0 24 24" aria-hidden="true">${ICON[g[0]]}</svg><span>${g[1]}</span></a>`).join('');
+document.getElementById('tabs').addEventListener('click',e=>{const a=e.target.closest('a[data-g]');if(!a)return;const g=GROUPS.find(x=>x[0]===a.dataset.g);let t=LASTV[g[0]];if(!t&&g[0]==='roadmap'&&started())t='m'+monthOf(curWeek()).n;if(t){e.preventDefault();location.hash=t}});
+// ---------- months ----------
+const flagChips=f=>(f.includes('b')?'<span class="chip b">both langs</span>':'')+(f.includes('t')?'<span class="chip t">Sun mock</span>':'')+(f.includes('s')?'<span class="chip">stretch</span>':'');
+function monthHTML(m){
+ const ws=[];for(let w=m.w[0];w<=m.w[1];w++)ws.push(w);
+ const ps=ws.flatMap(w=>WK[w]);const cnt=k=>ps.filter(p=>p.d===k).length;
+ const core=ps.filter(p=>!p.f.includes('s')).length;
+ const end=addDays(weekStart(m.w[1]),6);
+ return `<section class="view" id="v-m${m.n}">
+ <div class="whead"><div><h2>Month ${m.n}: ${esc(m.title)}</h2><p class="lead mut">${esc(m.topics)}</p></div>
+ <div class="meta"><b class="mono">${fmt(weekStart(m.w[0]))} – ${fmt(end)}</b><br>Weeks ${m.w[0]}–${m.w[1]} · ${ps.length} problems (${core} core)<br><span class="d dE">${cnt('E')} Easy</span> <span class="d dM">${cnt('M')} Medium</span> <span class="d dH">${cnt('H')} Hard</span><br><span id="mprog${m.n}"></span></div></div>
+ <div class="grid g3 sec">
+  <div class="panel"><h4>Learning objectives</h4><ul class="list small">${m.goals.map(g=>`<li>${esc(g)}</li>`).join('')}</ul></div>
+  <div class="panel"><h4>By the end of the month you can</h4><p class="small">${esc(m.skills)}</p><h4 style="margin-top:12px">Visualize first</h4><div class="row">${m.viz.map(v=>`<a class="btn small" href="#lab" data-viz="${v}">${esc(TEMPL[v].t)}</a>`).join('')}</div></div>
+  <div class="panel"><h4>Revision and assessment</h4><p class="small">${esc(m.assess)}</p><p class="small mut">Every week: 10 min daily review queue + Sunday timed mock on the problems marked “Sun mock”.</p></div>
+ </div>
+ ${ws.map(w=>weekHTML(w)).join('')}
+ </section>`}
+function weekHTML(w){const M=WEEKMETA[w];const ps=WK[w];
+ return `<div class="week" id="wk${w}"><div class="whead"><div><h3>Week ${w}: ${esc(M[0])}</h3><p class="small" style="max-width:80ch">${esc(M[1])}</p><p class="small note"><b>Signal:</b> ${esc(M[2])}</p></div>
+ <div class="meta mono">${fmt(weekStart(w))} – ${fmt(addDays(weekStart(w),6))}<br>${ps.length} problems<br><span id="wprog${w}"></span></div></div>
+ <div class="scroll"><table class="pt stack"><thead><tr><th class="n">#</th><th>Problem</th><th>Level</th><th>Pattern</th><th>Why here</th><th>Status</th><th>Code</th></tr></thead><tbody>
+ ${ps.map((p,i)=>`<tr data-s="${p.slug}"><td class="n" data-l="#">${i+1}</td><td class="ti" data-l=""><a href="https://leetcode.com/problems/${p.slug}/" target="_blank" rel="noopener">${esc(p.title)}</a><br>${flagChips(p.f)}<span class="sqb" data-sqb="${p.slug}"></span></td><td data-l="Level"><span class="d d${p.d}">${{E:'Easy',M:'Medium',H:'Hard'}[p.d]}</span></td><td data-l="Pattern">${esc(p.pat)}</td><td data-l="Why here" class="small">${esc(p.why)}</td>
+ <td data-l="Status"><select aria-label="Status of ${esc(p.title)}" data-st="${p.slug}"><option value="">Not started</option><option value="tried">Attempted</option><option value="alone">Solved alone</option><option value="hint">Solved with hint</option><option value="edit">Needed editorial</option></select></td>
+ <td data-l="Code"><div class="lang"><button data-lg="c" data-s2="${p.slug}" aria-pressed="false">C++</button><button data-lg="j" data-s2="${p.slug}" aria-pressed="false">JS</button></div></td></tr>`).join('')}
+ </tbody></table></div></div>`}
+document.getElementById('months').innerHTML=MONTHS.map(monthHTML).join('');
+// ---------- overview ----------
+const tot={E:0,M:0,H:0},core={E:0,M:0,H:0};P.forEach(p=>{tot[p.d]++;if(!p.f.includes('s'))core[p.d]++});
+const coreN=P.filter(p=>!p.f.includes('s')).length;document.getElementById('coreN').textContent=coreN;
+document.getElementById('mcards').innerHTML=MONTHS.map(m=>{const ps=P.filter(p=>p.w>=m.w[0]&&p.w<=m.w[1]);const c=k=>ps.filter(p=>p.d===k).length;
+ return `<a class="mcard" href="#m${m.n}"><span class="small mut">Month ${m.n} · ${m.short}</span><b>${esc(m.title)}</b><span class="big">${ps.length}</span><div class="bar" style="margin:6px 0"><i style="width:${c('E')/ps.length*100}%;background:var(--e)"></i><i style="width:${c('M')/ps.length*100}%;background:var(--m)"></i><i style="width:${c('H')/ps.length*100}%;background:var(--h)"></i></div><span class="small mut">${c('E')} E · ${c('M')} M · ${c('H')} H</span></a>`}).join('');
+document.getElementById('mathT').innerHTML=`<thead><tr><th>Quantity</th><th class="n">All 500</th><th class="n">Core ${coreN}</th></tr></thead><tbody>
+<tr><td>Days available (30 weeks)</td><td class="n">210</td><td class="n">210</td></tr>
+<tr><td>Problems per day</td><td class="n">${(500/210).toFixed(2)}</td><td class="n">${(coreN/210).toFixed(2)}</td></tr>
+<tr><td>Problems per week</td><td class="n">${(500/30).toFixed(1)}</td><td class="n">${(coreN/30).toFixed(1)}</td></tr>
+<tr><td>Easy / Medium / Hard</td><td class="n">${tot.E} / ${tot.M} / ${tot.H}</td><td class="n">${core.E} / ${core.M} / ${core.H}</td></tr>
+<tr><td>Total study hours (60 min/day)</td><td class="n">210 h</td><td class="n">210 h</td></tr>
+<tr><td>Of which solving (40 min/day)</td><td class="n">140 h</td><td class="n">140 h</td></tr></tbody>`;
+function calc(){const g=id=>Math.max(0,+document.getElementById(id).value||0);
+ const e=g('cE'),m=g('cM'),h=g('cH'),dmin=g('cD'),x=g('cX');
+ const need=(o)=>(o.E*e+o.M*m+o.H*h)/60;const avail=(210*dmin+60*x)/60;
+ const nA=need(tot),nC=need(core);const pct=v=>Math.round(v/avail*100);
+ const verdict=nA<=avail?'All 500 fit. Keep the review time; do not trade it for speed.':nC<=avail?`The core fits; all 500 needs ${Math.round(nA-avail)} more hours. Add ~${Math.ceil((nA-avail)*60/60/2)} weekend minutes a day, or let solving speed improve, which it will after month 2.`:`Even the core needs ${Math.round(nC-avail)} more hours than you have. Expect your times to fall as patterns repeat; if they do not by month 3, add weekend time.`;
+ document.getElementById('calcOut').innerHTML=`<div class="row" style="justify-content:space-between"><span class="small">All 500 need</span><b class="mono">${nA.toFixed(0)} h · ${pct(nA)}%</b></div><div class="bar"><i style="width:${Math.min(100,pct(nA))}%;background:${nA<=avail?'var(--ok)':'var(--h)'}"></i></div>
+ <div class="row" style="justify-content:space-between;margin-top:6px"><span class="small">Core ${coreN} need</span><b class="mono">${nC.toFixed(0)} h · ${pct(nC)}%</b></div><div class="bar"><i style="width:${Math.min(100,pct(nC))}%;background:${nC<=avail?'var(--ok)':'var(--m)'}"></i></div>
+ <p class="small mut" style="margin:6px 0">You have ${avail.toFixed(0)} solving hours.</p><p class="verdict">${esc(verdict)}</p>`}
+['cE','cM','cH','cD','cX'].forEach(id=>document.getElementById(id).addEventListener('input',calc));calc();
+// milestones
+{let cA=0,cC=0;const tgt=['1 Easy in 15 min','1 Medium in 30 min','Easy + Medium in 45 min','1 Medium in 25 min','1 graph Medium in 30 min','1 DP Medium in 35 min','2 Mediums in 45 min'];
+ document.getElementById('msT').innerHTML=`<thead><tr><th>Month</th><th>Ends</th><th class="n">Full path</th><th class="n">Core path</th><th class="n">Understood target</th><th>Timed target</th></tr></thead><tbody>`+MONTHS.map((m,i)=>{const ps=P.filter(p=>p.w>=m.w[0]&&p.w<=m.w[1]);cA+=ps.length;cC+=ps.filter(p=>!p.f.includes('s')).length;
+ return `<tr><td>${m.n}: ${esc(m.title)}</td><td class="n">${fmt(addDays(weekStart(m.w[1]),6))}</td><td class="n">${cA}</td><td class="n">${cC}</td><td class="n">${Math.round(cC*0.8)}</td><td>${tgt[i]}</td></tr>`}).join('')+'</tbody>'}
+// climb chart
+const climbSvg=document.getElementById('climbSvg');
+function drawClimb(){const s=climbSvg,W=s.clientWidth,H=s.clientHeight;if(!W)return;
+ const L=W<520?34:44,R=W<520?14:54,T=30,B=30,iw=W-L-R,ih=H-T-B;
+ const x=w=>L+(w/30)*iw,y=v=>T+ih-(v/500)*ih;
+ let a=0,c=0;const ptsA=[[0,0]],ptsC=[[0,0]];for(let w=1;w<=30;w++){a+=WK[w].length;c+=WK[w].filter(p=>!p.f.includes('s')).length;ptsA.push([w,a]);ptsC.push([w,c])}
+ const step=pts=>pts.map((p,i)=>i?`H${x(p[0]).toFixed(1)}V${y(p[1]).toFixed(1)}`:`M${x(0)},${y(0)}`).join('');
+ const stepA=ptsA.map((p,i)=>i?`L${x(p[0]).toFixed(1)},${y(p[1]).toFixed(1)}`:`M${x(0)},${y(0)}`).join('');
+ let g='';
+ MONTHS.forEach((m,i)=>{const x0=x(m.w[0]-1),x1=x(m.w[1]);if(i%2===0)g+=`<rect x="${x0}" y="${T}" width="${x1-x0}" height="${ih}" fill="var(--zone)"/>`;g+=`<text x="${(x0+x1)/2}" y="${T-10}" text-anchor="middle">${W<520?'M'+m.n:m.short}</text>`});
+ [0,100,200,300,400,500].forEach(v=>{g+=`<line x1="${L}" x2="${L+iw}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end">${v}</text>`});
+ [1,5,10,15,20,25,30].forEach(w=>{if(W<520&&w%10&&w!==1)return;g+=`<text x="${x(w-.5)}" y="${H-10}" text-anchor="middle">wk ${w}</text>`});
+ g+=`<path d="${stepA}L${x(30)},${y(0)}Z" fill="color-mix(in srgb,var(--co) 18%,transparent)"/><path d="${stepA}" fill="none" stroke="var(--co)" stroke-width="2.5"/>`;
+ g+=`<path d="${ptsC.map((p,i)=>(i?'L':'M')+x(p[0]).toFixed(1)+','+y(p[1]).toFixed(1)).join('')}" fill="none" stroke="var(--m)" stroke-width="2" stroke-dasharray="5 4"/>`;
+ if(W>=420){g+=`<text x="${x(30)+6}" y="${y(500)+4}" style="fill:var(--co);font-weight:600">500</text><text x="${x(30)+6}" y="${y(c)+4}" style="fill:var(--m);font-weight:600">${c}</text>`}
+ // actual
+ const solved=P.filter(isSub).map(p=>st(p.slug).d).filter(Boolean).sort();
+ if(solved.length){const byW=new Array(31).fill(0);solved.forEach(d=>{const wi=Math.min(30,Math.max(1,Math.floor((parse(d)-START)/864e5/7)+1));byW[wi]++});
+  let acc=0;const last=started()?curWeek():1;const pts=[[0,0]];for(let w=1;w<=last;w++){acc+=byW[w];pts.push([w,acc])}
+  g+=`<path d="${pts.map((p,i)=>(i?'L':'M')+x(p[0]).toFixed(1)+','+y(p[1]).toFixed(1)).join('')}" fill="none" stroke="var(--ok)" stroke-width="3"/><circle cx="${x(last)}" cy="${y(acc)}" r="5" fill="var(--ok)"/>`}
+ const cw=curWeek();g+=`<line x1="${x(cw-.5)}" x2="${x(cw-.5)}" y1="${T}" y2="${T+ih}" stroke="var(--ink)" stroke-dasharray="2 3"/><text x="${x(cw-.5)+5}" y="${T+16}" style="fill:var(--ink)">${started()?'this week':'starts 7 Dec'}</text>`;
+ s.innerHTML=g}
+const roClimb=new ResizeObserver(drawClimb);roClimb.observe(climbSvg);
+// ---------- method extras ----------
+const STUCK=[
+ ['I cannot solve a problem at all','Work examples by hand until you could do it on paper. Write the brute force, even O(2ⁿ). Then climb the hint ladder one rung at a time with a 5-minute try between rungs. If you used the editorial, close it, re-type from memory, mark “Needed editorial”; the review queue brings it back tomorrow and in 3 days.'],
+ ['I understand the solution but cannot implement it','The gap is in your template, not the idea. Write the solution as comments first (one line per step), then fill code under each line. Rewrite the pattern\'s template from the Visual lab from memory 3 times this week. Re-solve the problem tomorrow without notes.'],
+ ['I solved it with brute force but cannot optimize','Name the waste: repeated scans (hash map / prefix sums), sorted data unused (two pointers / binary search), recomputed subproblems (DP), “best so far” recomputed (heap / monotonic stack). Check the constraint table for the target complexity, then read only the first editorial hint.'],
+ ['I forgot a problem I solved before','Normal: that is what the review queue is for. Re-solve it from scratch now, mark “Struggled” so it comes back tomorrow, and rewrite its one-line pattern note. If the same pattern fails twice, re-do two other problems from that week.'],
+ ['I meet an unfamiliar pattern','Give it 25 minutes with the framework. If still stuck, study the solution as a lesson: write the new pattern in your log with its signal, then solve the next problem of the same pattern without help that same week. One new pattern per problem, never more.'],
+ ['I am behind schedule','Drop stretch problems first, then JS rewrites. Never drop review. If behind by more than a week, keep moving with the calendar (topics in order) and finish skipped core problems on Saturdays.']];
+document.getElementById('stuck').innerHTML=STUCK.map(s=>`<div class="plain"><h4>${esc(s[0])}</h4><p class="small">${esc(s[1])}</p></div>`).join('');
+const SIG=[['Sorted array, find pair or triple','Two pointers or binary search','Two Sum II, 3Sum'],['Contiguous subarray or substring, longest / shortest','Sliding window','Longest Substring Without Repeating'],['Subarray sum equals k, with negatives','Prefix sum + hash map','Subarray Sum Equals K'],['Minimize the max / maximize the min, huge range','Binary search on the answer','Koko, Split Array Largest Sum'],['Next greater / smaller element','Monotonic stack','Daily Temperatures'],['k largest / smallest / most frequent','Heap of size k','Kth Largest Element'],['All combinations / permutations, n ≤ 20','Backtracking','Subsets, Permutations'],['Shortest steps in unweighted grid or graph','BFS','Rotting Oranges, Word Ladder'],['Connected groups, merging sets','DFS or union-find','Number of Provinces, Accounts Merge'],['Order with prerequisites','Topological sort','Course Schedule'],['Weighted cheapest path','Dijkstra','Network Delay Time'],['Count ways / min cost with overlapping choices','Dynamic programming','Coin Change, House Robber'],['Two strings compared','2D string DP','LCS, Edit Distance'],['Prefix lookups on many words','Trie','Implement Trie, Word Search II'],['Appears once, others twice','XOR','Single Number']];
+document.getElementById('sigT').innerHTML='<thead><tr><th>Statement says</th><th>Reach for</th><th>Example</th></tr></thead><tbody>'+SIG.map(r=>`<tr><td data-l="Statement says">${esc(r[0])}</td><td data-l="Reach for"><b>${esc(r[1])}</b></td><td data-l="Example">${esc(r[2])}</td></tr>`).join('')+'</tbody>';
+const STL=[['Dynamic array','vector<int>','Array','push_back / pop_back O(1); JS push/pop same'],['Hash map','unordered_map<K,V>','Map','JS Map keeps insertion order; never use {} for numeric keys'],['Hash set','unordered_set<T>','Set','Both O(1) average'],['Ordered map / set','map, set (red-black tree)','none built in','JS: sort + binary search, or write a balanced tree; avoid in JS interviews'],['Stack','stack<T> or vector','Array push/pop','Same'],['Queue','queue<T>','Array + head index, or LeetCode Queue','Array.shift() is O(n)'],['Deque','deque<T>','none built in','Write a ring buffer, or LeetCode Deque'],['Heap','priority_queue (max by default)','none built in','Hand-written MinHeap, or MinPriorityQueue on LeetCode'],['Sort','sort(v.begin(), v.end())','arr.sort((a,b)=>a-b)','Default JS sort compares strings'],['Binary search','lower_bound / upper_bound','none built in','Write your own'],['String building','string += (amortized O(1))','array.push then join','JS strings are immutable; += in a loop is usually fine but join is safer'],['64-bit integer','long long','BigInt (slow) / Number to 2⁵³','Watch overflow in C++, precision in JS']];
+document.getElementById('stlT').innerHTML='<thead><tr><th>Need</th><th>C++</th><th>JavaScript</th><th>Watch out</th></tr></thead><tbody>'+STL.map(r=>`<tr><td data-l="Need"><b>${esc(r[0])}</b></td><td data-l="C++"><code>${esc(r[1])}</code></td><td data-l="JavaScript"><code>${esc(r[2])}</code></td><td data-l="Watch out" class="small">${esc(r[3])}</td></tr>`).join('')+'</tbody>';
+const RES=[['Concepts',[['Abdul Bari: Algorithms (YouTube)','https://www.youtube.com/@abdul_bari','Clear whiteboard lectures on recursion, sorting, greedy, DP, graphs'],['MIT 6.006 Introduction to Algorithms (OCW)','https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/','The theory layer: proofs and complexity. Watch alongside months 2–6'],['USACO Guide','https://usaco.guide/','Free, ordered, C++-first explanations from bronze to gold']]],
+['Patterns',[['NeetCode roadmap','https://neetcode.io/roadmap','Pattern-by-pattern video explanations; most core problems here have a NeetCode video'],['LeetCode 75 study plan','https://leetcode.com/studyplan/leetcode-75/','Good cross-check list for months 1–5'],['Top Interview 150','https://leetcode.com/studyplan/top-interview-150/','Interview-weighted list for month 7 mocks'],['Tech Interview Handbook: Grind 75','https://www.techinterviewhandbook.org/grind75/','Week-by-week interview set; use for extra mocks']]],
+['C++ STL',[['cppreference: containers','https://en.cppreference.com/w/cpp/container','Exact complexity of every container operation'],['cp-algorithms','https://cp-algorithms.com/','Reference implementations: Dijkstra, DSU, Fenwick, tries'],['CSES Problem Set','https://cses.fi/problemset/','Extra practice if you finish early; strict time limits']]],
+['JavaScript',[['MDN: Map, Set, Array','https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map','The built-ins you will use daily'],['javascript.info','https://javascript.info/','Fill language gaps fast: closures, iterators, classes'],['datastructures-js priority-queue','https://github.com/datastructures-js/priority-queue','The heap library available in LeetCode\'s JS runtime']]],
+['Visualizing',[['VisuAlgo','https://visualgo.net/en','Animations for sorting, heaps, BST, graphs, DP'],['Python Tutor (also C++ and JS)','https://pythontutor.com/','Step through your own code line by line'],['USFCA algorithm visualizations','https://www.cs.usfca.edu/~galles/visualization/Algorithms.html','Interactive BST, AVL, heaps, tries, Dijkstra']]],
+['Interviews',[['Tech Interview Handbook','https://www.techinterviewhandbook.org/','How to talk through a solution, behavioural prep'],['Big-O cheat sheet','https://www.bigocheatsheet.com/','Operation costs at a glance'],['LeetCode mock assessments','https://leetcode.com/assessment/','Timed sets for month 7 (some are premium)']]]];
+document.getElementById('resGrid').innerHTML=RES.map(g=>`<div class="plain"><h3>${g[0]}</h3><ul class="list">${g[1].map(r=>`<li><a href="${r[1]}" target="_blank" rel="noopener">${esc(r[0])}</a><br><span class="small mut">${esc(r[2])}</span></li>`).join('')}</ul></div>`).join('');
+// ---------- visual lab ----------
+const VORDER=['two','win','bs','mono','graph','dp'];
+let vk='two',frames=[],fi=0,timer=null,lang='c';
+const VIN={two:{a:'1,3,4,6,8,11,15',t:'14'},win:{s:'abcabcbb'},bs:{a:'2,5,8,12,16,23,38,56,72,91',t:'23'},mono:{a:'73,74,75,71,69,72,76,73'},graph:{mode:'bfs'},dp:{a:'abcde',b:'ace'}};
+const nums=s=>s.split(/[\s,]+/).filter(Boolean).map(Number).filter(n=>!isNaN(n)).slice(0,14);
+const cellsHTML=(arr,cls,tags)=>`<div class="cells">${arr.map((v,i)=>`<div class="cell ${cls(i)||''}">${tags[i]?`<span class="tag">${tags[i]}</span>`:''}${esc(v)}<span class="ix">${i}</span></div>`).join('')}</div>`;
+const GEN={
+ two(){const a=nums(VIN.two.a).sort((x,y)=>x-y),t=+VIN.two.t;const F=[];let l=0,r=a.length-1;
+  while(l<r){const s=a[l]+a[r];F.push({l,r,msg:s===t?`${a[l]} + ${a[r]} = ${t}. Found it at indices ${l} and ${r}.`:s<t?`${a[l]} + ${a[r]} = ${s} is less than ${t}. Every pair with ${a[l]} is too small, so move L right.`:`${a[l]} + ${a[r]} = ${s} is more than ${t}. Every pair with ${a[r]} is too big, so move R left.`,done:s===t});if(s===t)break;if(s<t)l++;else r--}
+  if(!F.length||!F[F.length-1].done)F.push({l,r,msg:`Pointers met: no pair sums to ${t}.`,done:false,end:1});
+  return F.map(f=>({html:cellsHTML(a,i=>f.done&&(i===f.l||i===f.r)?'good':(i<f.l||i>f.r)?'dim':(i===f.l||i===f.r)?'hot':'',a.map((_,i)=>i===f.l&&i===f.r?'L R':i===f.l?'L':i===f.r?'R':'')),cap:f.msg}))},
+ win(){const s=(VIN.win.s||'').slice(0,14);const F=[];const inW=new Set();let l=0,best=0,bl=0,br=-1;
+  const snap=(r,msg,bad)=>F.push({l,r,set:[...inW].join(' '),best,bl,br,msg,bad});
+  for(let r=0;r<s.length;r++){while(inW.has(s[r])){snap(r,`'${s[r]}' is already in the window. Shrink: remove '${s[l]}' and move left to ${l+1}.`,1);inW.delete(s[l]);l++}
+   inW.add(s[r]);if(r-l+1>best){best=r-l+1;bl=l;br=r}snap(r,`Add '${s[r]}'. Window [${l}..${r}] has ${r-l+1} unique characters. Best so far: ${best}.`,0)}
+  F.push({l:bl,r:br,set:'',best,bl,br,msg:`Done. Longest window without repeats: "${s.slice(bl,br+1)}", length ${best}. Each character entered and left at most once: O(n).`,fin:1});
+  return F.map(f=>({html:cellsHTML([...s],i=>f.fin?(i>=f.bl&&i<=f.br?'good':'dim'):i===f.r?(f.bad?'bad':'hot'):(i>=f.l&&i<f.r?'win':''),[...s].map((_,i)=>f.fin?'':i===f.l&&i===f.r?'L R':i===f.l?'L':i===f.r?'R':''))+(f.fin?'':`<div class="side"><span>Set: <b class="mono">{ ${esc(f.set)} }</b></span><span>Best: <b>${f.best}</b></span></div>`),cap:f.msg}))},
+ bs(){const a=nums(VIN.bs.a).sort((x,y)=>x-y),t=+VIN.bs.t;const F=[];let lo=0,hi=a.length-1;
+  while(lo<=hi){const mid=lo+((hi-lo)>>1);const v=a[mid];F.push({lo,hi,mid,msg:v===t?`a[${mid}] = ${v} equals ${t}. Found in ${F.length+1} steps (a linear scan could need ${a.length}).`:v<t?`a[${mid}] = ${v} < ${t}, so the target can only be right of mid. lo = ${mid+1}.`:`a[${mid}] = ${v} > ${t}, so the target can only be left of mid. hi = ${mid-1}.`,hit:v===t});if(v===t)break;if(v<t)lo=mid+1;else hi=mid-1}
+  if(!F.length||!F[F.length-1].hit)F.push({lo,hi,mid:-1,msg:`lo (${lo}) passed hi (${hi}): ${t} is not in the array. It would be inserted at index ${lo}.`});
+  return F.map(f=>({html:cellsHTML(a,i=>f.hit&&i===f.mid?'good':(i<f.lo||i>f.hi)?'dim':i===f.mid?'hot':'win',a.map((_,i)=>[i===f.lo?'lo':'',i===f.mid?'mid':'',i===f.hi?'hi':''].filter(Boolean).join(' '))),cap:f.msg}))},
+ mono(){const t=nums(VIN.mono.a);const ans=new Array(t.length).fill(0);const stck=[];const F=[];
+  const snap=(i,msg,pop)=>F.push({i,stk:stck.slice(),ans:ans.slice(),msg,pop});
+  for(let i=0;i<t.length;i++){while(stck.length&&t[i]>t[stck[stck.length-1]]){const j=stck.pop();ans[j]=i-j;snap(i,`${t[i]} is warmer than day ${j} (${t[j]}). Pop ${j}: answer[${j}] = ${i} − ${j} = ${i-j}.`,j)}
+   stck.push(i);snap(i,`Push day ${i} (${t[i]}). Stack stays decreasing from bottom to top, waiting for a warmer day.`,-1)}
+  snap(t.length,`Done. Days left on the stack never got a warmer day, so their answer stays 0. Every index was pushed and popped once: O(n).`,-1);
+  return F.map(f=>({html:cellsHTML(t,i=>i===f.pop?'good':i===f.i?'hot':f.stk.includes(i)?'win':'',t.map((_,i)=>i===f.i?'i':''))+`<div class="side"><div><div class="small mut" style="text-align:center">stack (top ↑)</div><div class="stackcol">${f.stk.map(j=>`<div>${j}: ${t[j]}</div>`).join('')}</div></div><div><div class="small mut">answer</div><div class="mono">[${f.ans.join(', ')}]</div></div></div>`,cap:f.msg}))},
+ graph(){const G=['..........','.##..#....','..#..#.##.','..#S.#..#.','..####..#.','.......##.','..#.......'];const R=G.length,C=G[0].length;let sr=0,sc=0;
+  G.forEach((row,r)=>[...row].forEach((ch,c)=>{if(ch==='S'){sr=r;sc=c}}));const wall=(r,c)=>G[r][c]==='#';
+  const bfs=VIN.graph.mode==='bfs';const lab=Array.from({length:R},()=>new Array(C).fill(null));const F=[];const D=[[-1,0],[0,1],[1,0],[0,-1]];
+  let order=0;const fr=[[sr,sc]];const seen=new Set([sr+','+sc]);if(bfs)lab[sr][sc]=0;
+  while(fr.length){const [r,c]=bfs?fr.shift():fr.pop();if(!bfs){if(lab[r][c]!==null)continue;lab[r][c]=order++}
+   for(const [dr,dc] of D){const nr=r+dr,nc=c+dc;if(nr<0||nc<0||nr>=R||nc>=C||wall(nr,nc))continue;if(bfs){if(seen.has(nr+','+nc))continue;seen.add(nr+','+nc);lab[nr][nc]=lab[r][c]+1;fr.push([nr,nc])}else if(lab[nr][nc]===null)fr.push([nr,nc])}
+   F.push({lab:lab.map(x=>x.slice()),cur:[r,c],fr:fr.map(p=>p.join(',')),msg:bfs?`Dequeue (${r},${c}) at distance ${lab[r][c]}. Its unvisited neighbours join the queue at distance ${lab[r][c]+1}. Queue size: ${fr.length}.`:`Pop (${r},${c}), visit #${lab[r][c]}. Push its unvisited neighbours; the last pushed is explored next. Stack size: ${fr.length}.`})}
+  F.push({lab,cur:null,fr:[],msg:bfs?'Done. Every number is the shortest number of steps from S: BFS explores in rings.':'Done. DFS reached everything too, but the numbers are visit order, not distance. Use DFS for “reachable / count regions”, BFS for “fewest steps”.'});
+  return F.map(f=>({html:`<div class="gridv" style="grid-template-columns:repeat(${C},auto)">${G.flatMap((row,r)=>[...row].map((ch,c)=>{const v=f.lab[r][c];const cl=[ch==='#'?'w':'',ch==='S'?'s':'',f.cur&&f.cur[0]===r&&f.cur[1]===c?'cur':'',f.fr.includes(r+','+c)?'fr':''].join(' ');const bg=v!==null&&ch!=='#'?`style="background:color-mix(in srgb,var(--co) ${Math.max(10,40-v*2)}%,var(--bg))"`:'';return `<div class="${cl}" ${bg}>${ch==='S'?'S':v!==null&&ch!=='#'?v:''}</div>`})).join('')}</div><div class="side small"><span>Dashed orange: in the ${bfs?'queue':'stack'}</span></div>`,cap:f.msg}))},
+ dp(){const A=(VIN.dp.a||'').slice(0,8),B=(VIN.dp.b||'').slice(0,8);const m=A.length,n=B.length;const dp=Array.from({length:m+1},()=>new Array(n+1).fill(0));const F=[];const filled=new Set();
+  for(let i=0;i<=m;i++){filled.add(i+',0')}for(let j=0;j<=n;j++)filled.add('0,'+j);
+  F.push({cur:null,src:[],path:[],fill:new Set(filled),msg:`Row 0 and column 0 are 0: an empty prefix has no common subsequence.`});
+  for(let i=1;i<=m;i++)for(let j=1;j<=n;j++){const eq=A[i-1]===B[j-1];dp[i][j]=eq?dp[i-1][j-1]+1:Math.max(dp[i-1][j],dp[i][j-1]);filled.add(i+','+j);
+   F.push({cur:[i,j],src:eq?[[i-1,j-1]]:[[i-1,j],[i,j-1]],path:[],fill:new Set(filled),msg:eq?`'${A[i-1]}' = '${B[j-1]}': extend the diagonal. dp[${i}][${j}] = dp[${i-1}][${j-1}] + 1 = ${dp[i][j]}.`:`'${A[i-1]}' ≠ '${B[j-1]}': take the better of up (${dp[i-1][j]}) and left (${dp[i][j-1]}). dp[${i}][${j}] = ${dp[i][j]}.`})}
+  const path=[];let i=m,j=n,lcs='';while(i>0&&j>0){if(A[i-1]===B[j-1]){path.push([i,j]);lcs=A[i-1]+lcs;i--;j--}else if(dp[i-1][j]>=dp[i][j-1])i--;else j--}
+  F.push({cur:null,src:[],path,fill:filled,msg:`Done. LCS length ${dp[m][n]}: "${lcs}". Green cells are the matches found by walking back from the bottom-right corner. O(m·n) time.`});
+  const has=(arr,i,j)=>arr.some(p=>p[0]===i&&p[1]===j);
+  return F.map(f=>({html:`<div class="scroll"><table class="dpt"><tr><th></th><th>∅</th>${[...B].map(c=>`<th>${esc(c)}</th>`).join('')}</tr>${Array.from({length:m+1},(_,i)=>`<tr><th>${i?esc(A[i-1]):'∅'}</th>${Array.from({length:n+1},(_,j)=>{const cl=f.cur&&f.cur[0]===i&&f.cur[1]===j?'cur':has(f.src,i,j)?'src':has(f.path,i,j)?'path':f.fill.has(i+','+j)?'':'emp';return `<td class="${cl}">${dp[i][j]}</td>`}).join('')}</tr>`).join('')}</table></div>`,cap:f.msg}))}
+};
+const INPUTS={two:[['a','Sorted numbers'],['t','Target']],win:[['s','String']],bs:[['a','Numbers'],['t','Target']],mono:[['a','Temperatures']],graph:[],dp:[['a','String A'],['b','String B']]};
+function vInputs(){const box=document.getElementById('vInput');
+ if(vk==='graph'){box.innerHTML=`<button id="gB" aria-pressed="${VIN.graph.mode==='bfs'}">BFS (queue)</button><button id="gD" aria-pressed="${VIN.graph.mode==='dfs'}">DFS (stack)</button>`;
+  box.querySelector('#gB').onclick=()=>{VIN.graph.mode='bfs';vLoad()};box.querySelector('#gD').onclick=()=>{VIN.graph.mode='dfs';vLoad()};return}
+ box.innerHTML=INPUTS[vk].map(([k,l])=>`<label class="small mut" for="vi-${k}">${l}</label><input type="text" id="vi-${k}" value="${esc(VIN[vk][k])}" style="width:${k==='t'?'70px':'200px'}">`).join('')+'<button id="vApply">Run</button>';
+ box.querySelector('#vApply').onclick=()=>{INPUTS[vk].forEach(([k])=>VIN[vk][k]=document.getElementById('vi-'+k).value);vLoad()}}
+function vRender(){const f=frames[fi];document.getElementById('stage').innerHTML=f.html+`<div class="cap" aria-live="polite">${esc(f.cap)}</div>`;document.getElementById('vStep').textContent=`step ${fi+1} / ${frames.length}`}
+function vStop(){clearInterval(timer);timer=null;document.getElementById('vPlay').textContent='Play'}
+function vLoad(){vStop();try{frames=GEN[vk]()}catch(e){frames=[{html:'',cap:'Could not read that input.'}]}if(!frames.length)frames=[{html:'',cap:'Enter some input.'}];fi=0;vRender();vInputs()}
+function vSel(k){vk=k;const T=TEMPL[k];document.getElementById('vTitle').textContent=T.t;document.getElementById('vDesc').textContent=T.d;document.getElementById('vWhere').textContent='Used in: '+T.w;
+ document.getElementById('vCode').textContent=lang==='c'?T.c:T.j;document.querySelectorAll('#vtabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));vLoad()}
+document.getElementById('vtabs').innerHTML=VORDER.map(k=>`<button data-k="${k}" role="tab">${esc(TEMPL[k].t)}</button>`).join('');
+document.getElementById('vtabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)vSel(b.dataset.k)});
+document.getElementById('vNext').onclick=()=>{vStop();if(fi<frames.length-1){fi++;vRender()}};
+document.getElementById('vPrev').onclick=()=>{vStop();if(fi>0){fi--;vRender()}};
+document.getElementById('vReset').onclick=()=>{vStop();fi=0;vRender()};
+document.getElementById('vPlay').onclick=()=>{if(timer){vStop();return}if(fi>=frames.length-1)fi=0;document.getElementById('vPlay').textContent='Pause';const sp=+document.getElementById('vSpeed').value;timer=setInterval(()=>{if(fi<frames.length-1){fi++;vRender()}else vStop()},1800-sp)};
+const setLang=l=>{lang=l;document.getElementById('cbC').setAttribute('aria-pressed',l==='c');document.getElementById('cbJ').setAttribute('aria-pressed',l==='j');document.getElementById('vCode').textContent=l==='c'?TEMPL[vk].c:TEMPL[vk].j};
+document.getElementById('cbC').onclick=()=>setLang('c');document.getElementById('cbJ').onclick=()=>setLang('j');
+vSel('two');
+// ---------- tracker ----------
+function bars(rows){return rows.map(r=>`<div class="wk"><span>${r[0]}</span><div class="bar">${r[2].map(s=>`<i style="width:${r[1]?s[0]/r[1]*100:0}%;background:${s[1]}"></i>`).join('')}</div><span class="mono small" style="text-align:right">${r[3]}</span></div>`).join('')}
+function refresh(){
+ const sub=P.filter(isSub),und=P.filter(isUnd);const cnt=s=>P.filter(p=>st(p.slug).s===s).length;
+ const dueN=P.filter(p=>{const x=st(p.slug);return x.due&&x.due<=ymd(today())}).length;
+ const cw=curWeek();const planned=P.filter(p=>p.w<cw).length;
+ document.getElementById('kpis').innerHTML=`<div class="kpi"><b>${sub.length}</b><span>submitted of 500</span></div><div class="kpi"><b>${und.length}</b><span>understood</span></div><div class="kpi"><b>${dueN}</b><span>reviews due</span></div><div class="kpi"><b>${started()?'Wk '+cw:'7 Dec'}</b><span>${started()?esc(WEEKMETA[cw][0]):'start date'}</span></div>`;
+ document.getElementById('trTitle').textContent=started()?`Week ${cw}: you have submitted ${sub.length} and understood ${und.length}; the plan expected ${planned} by now`:`Progress tracker: the plan starts Monday 7 December`;
+ document.getElementById('trTiles').innerHTML=[[P.filter(p=>st(p.slug).s).length,'Attempted'],[cnt('alone'),'Solved alone'],[cnt('hint'),'With hint'],[cnt('edit'),'Needed editorial'],[cnt('tried')+P.filter(p=>{const x=st(p.slug);return SOLVED.includes(x.s)&&!isUnd(p)}).length,'Need revision'],[und.length,'Understood'],[P.filter(p=>st(p.slug).c).length,'Written in C++'],[P.filter(p=>st(p.slug).j).length,'Written in JS']].map(t=>`<div class="tile"><b>${t[0]}</b><span>${t[1]}</span></div>`).join('');
+ document.getElementById('diffBars').innerHTML=bars(['E','M','H'].map(d=>{const all=P.filter(p=>p.d===d),s=all.filter(isSub).length;return [{E:'Easy',M:'Medium',H:'Hard'}[d],all.length,[[s,`var(--${d.toLowerCase()})`]],`${s}/${all.length}`]}));
+ document.getElementById('howBars').innerHTML=bars([['Solved alone',cnt('alone'),'var(--ok)'],['With hint',cnt('hint'),'var(--m)'],['Editorial',cnt('edit'),'var(--h)'],['Attempted',cnt('tried'),'var(--mut)']].map(r=>[r[0],Math.max(1,sub.length+cnt('tried')),[[r[1],r[2]]],r[1]]));
+ const bothN=P.filter(p=>p.f.includes('b')).length;
+ document.getElementById('langBars').innerHTML=bars([['C++ (all)',500,P.filter(p=>st(p.slug).c).length],['JS (“both” set)',bothN,P.filter(p=>p.f.includes('b')&&st(p.slug).j).length]].map(r=>[r[0],r[1],[[r[2],'var(--co)']],`${r[2]}/${r[1]}`]));
+ document.getElementById('topicBars').innerHTML=Object.keys(WK).map(w=>{const ps=WK[w],cr=ps.filter(p=>!p.f.includes('s')),u=cr.filter(isUnd).length,s=ps.filter(isSub).length;const mast=cr.length&&u/cr.length>=.8;
+  return `<div class="wk"><a href="#m${monthOf(+w).n}" data-wk="${w}" style="text-decoration:none;color:inherit">${w}. ${esc(WEEKMETA[w][0])}${mast?' ✓':''}</a><div class="bar"><i style="width:${u/ps.length*100}%;background:var(--ok)"></i><i style="width:${(s-u)/ps.length*100}%;background:var(--m)"></i></div><span class="mono small" style="text-align:right">${s}/${ps.length}</span></div>`}).join('');
+ const due=P.filter(p=>{const x=st(p.slug);return x.due&&x.due<=ymd(today())}).sort((a,b)=>st(a.slug).due<st(b.slug).due?-1:1);
+ document.getElementById('dueList').innerHTML=due.length?due.slice(0,12).map(p=>`<div class="due"><div><a href="https://leetcode.com/problems/${p.slug}/" target="_blank" rel="noopener"><b>${esc(p.title)}</b></a> <span class="d d${p.d}">${p.d}</span><br><span class="small mut">${esc(p.pat)} · week ${p.w} · ${{alone:'solved alone',hint:'with hint',edit:'editorial',tried:'attempted'}[st(p.slug).s]||''}</span></div><div class="row"><button data-rv="ok" data-s3="${p.slug}">Clean</button><button data-rv="no" data-s3="${p.slug}">Struggled</button></div></div>`).join('')+(due.length>12?`<p class="small mut">+${due.length-12} more after these.</p>`:''):`<p class="mut">Nothing due today. ${sub.length?'Come back tomorrow, or re-solve a “Needed editorial” problem.':'Solve and log your first problem; it will appear here for review.'}</p>`;
+ // month tables
+ document.querySelectorAll('select[data-st]').forEach(s=>{const v=st(s.dataset.st).s||'';if(s.value!==v)s.value=v;s.closest('tr').classList.toggle('done',SOLVED.includes(v))});
+ document.querySelectorAll('button[data-lg]').forEach(b=>b.setAttribute('aria-pressed',!!st(b.dataset.s2)[b.dataset.lg]));
+ for(const w in WK){const el=document.getElementById('wprog'+w);if(el){const s=WK[w].filter(isSub).length;el.textContent=`${s}/${WK[w].length} done`}}
+ MONTHS.forEach(m=>{const ps=P.filter(p=>p.w>=m.w[0]&&p.w<=m.w[1]);document.getElementById('mprog'+m.n).textContent=`${ps.filter(isSub).length} submitted · ${ps.filter(isUnd).length} understood`});
+ drawClimb()}
+document.addEventListener('change',e=>{const s=e.target.closest('select[data-st]');if(s)setStatus(s.dataset.st,s.value)});
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button[data-lg]');if(b){const x=S.p[b.dataset.s2]||{};x[b.dataset.lg]=!x[b.dataset.lg];S.p[b.dataset.s2]=x;save();refresh();return}
+ const r=e.target.closest('button[data-rv]');if(r){const x=S.p[r.dataset.s3];if(!x)return;if(r.dataset.rv==='ok'){x.ok=(x.ok||0)+1;if(x.s==='tried')x.s='alone';x.st=Math.min((x.st||0)+1,5);x.due=x.st>=5?null:ymd(addDays(today(),INT[x.st]));if(!x.due)delete x.due}else{x.st=0;x.due=ymd(addDays(today(),1))}save();refresh();return}
+ const v=e.target.closest('[data-viz]');if(v){vSel(v.dataset.viz)}
+ const wk=e.target.closest('[data-wk]');if(wk){e.preventDefault();location.hash='m'+monthOf(+wk.dataset.wk).n;setTimeout(()=>document.getElementById('wk'+wk.dataset.wk).scrollIntoView(),50)}
+});
+// mock
+let mockLeft=2700,mockTimer=null;const mt=document.getElementById('mockT');const showT=()=>{mt.textContent=pad(Math.floor(mockLeft/60))+':'+pad(mockLeft%60)};
+document.getElementById('mockGo').onclick=()=>{const cw=curWeek();const pool=P.filter(p=>p.w<=cw);const rnd=a=>a[Math.floor(Math.random()*a.length)];
+ const fresh=pool.filter(p=>p.f.includes('t')&&!isSub(p));const old=pool.filter(isSub);const pick=[];const a=rnd(fresh.length?fresh:pool.filter(p=>!isSub(p)));if(a)pick.push(a);const b=old.length?rnd(old):rnd(pool.filter(p=>p!==a));if(b&&b!==a)pick.push(b);
+ document.getElementById('mockList').innerHTML=pick.map(p=>`<div class="due"><div><a href="https://leetcode.com/problems/${p.slug}/" target="_blank" rel="noopener"><b>${esc(p.title)}</b></a> <span class="d d${p.d}">${p.d}</span><br><span class="small mut">${isSub(p)?'Re-solve from scratch':'New problem'} · week ${p.w}</span></div></div>`).join('')};
+document.getElementById('mockStart').onclick=e=>{if(mockTimer){clearInterval(mockTimer);mockTimer=null;e.target.textContent='Resume';return}e.target.textContent='Pause';mockTimer=setInterval(()=>{if(mockLeft>0){mockLeft--;showT()}else{clearInterval(mockTimer);mockTimer=null;mt.textContent='Time!'}},1000)};
+document.getElementById('mockReset').onclick=()=>{clearInterval(mockTimer);mockTimer=null;mockLeft=2700;showT();document.getElementById('mockStart').textContent='Start 45:00'};
+// backup
+const bk=document.getElementById('bkTxt'),bm=document.getElementById('bkMsg');
+document.getElementById('bkOut').onclick=()=>{bk.value=JSON.stringify(S);bm.textContent=`${Object.keys(S.p).length} problems in the backup.`};
+document.getElementById('bkCopy').onclick=async()=>{bk.value=JSON.stringify(S);try{await navigator.clipboard.writeText(bk.value);bm.textContent='Copied.'}catch(e){bk.select();bm.textContent='Select the text and copy it.'}};
+document.getElementById('bkIn').onclick=()=>{try{const x=JSON.parse(bk.value);if(!x||typeof x.p!=='object')throw 0;S={p:x.p};save();refresh();bm.textContent='Loaded.'}catch(e){bm.textContent='That text is not a valid backup.'}};
+// routing
+const IDS=VIEWS.map(v=>v[0]);
+function route(){let h=location.hash.slice(1);if(!IDS.includes(h))h='today';document.querySelectorAll('section.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+h));const g=groupOf(h);LASTV[g[0]]=h;document.querySelectorAll('#tabs a').forEach(a=>{if(a.dataset.g===g[0])a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});const sn=document.getElementById('subnav');sn.hidden=g[2].length<2;if(!sn.hidden){document.getElementById('subtabs').innerHTML=g[2].map(v=>{const V=VIEWS.find(x=>x[0]===v);return `<a href="#${v}" ${v===h?'aria-current="page"':''}>${V[1]}${V[2]?'<small>'+V[2]+'</small>':''}</a>`}).join('');const cur=sn.querySelector('[aria-current]');if(cur)cur.scrollIntoView({block:'nearest',inline:'nearest'})}if(h==='overview')drawClimb()}
+window.addEventListener('hashchange',()=>{route();window.scrollTo(0,0)});
+/*__SQUAD__*/
+route();refresh();
+}
+</script>
+</body>
+</html>
