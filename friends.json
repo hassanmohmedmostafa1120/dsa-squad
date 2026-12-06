@@ -3,7 +3,8 @@
   "timezone": "Africa/Cairo",
   "members": [
     { "username": "hassanmohamedmostafa", "name": "Hassan" },
-    { "username": "friend-username-1", "name": "Friend 1" },
+    { "username": "ahmedmohamedmostafa", "name": "Ahmed" },
+     { "username": "linaamoez", "name": "Lina" },
     { "username": "friend-username-2", "name": "Friend 2", "backfill": ["two-sum", "valid-anagram"] }
   ]
 }
