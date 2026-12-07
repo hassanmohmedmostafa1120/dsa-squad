@@ -370,6 +370,40 @@ section.view.on>*:nth-child(2){animation-delay:.05s}section.view.on>*:nth-child(
 .champ.quiet .crown{font-size:30px}
 .hof{display:grid;grid-template-columns:8.5em auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);font-size:14.5px}
 .hof .av+.av{margin-left:-6px}
+.bdg-row{display:inline-flex;gap:2px;margin-left:4px;vertical-align:middle}
+.bdg-i{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:7px;background:var(--zone2);font-size:13px;line-height:1}
+.bdg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+.bdg{display:flex;flex-direction:column;gap:2px;padding:12px;border-radius:14px;background:var(--zone);border:1px solid var(--line);position:relative}
+.bdg .bi{font-size:28px;line-height:1.1;filter:drop-shadow(0 3px 10px rgba(139,92,246,.4))}
+.bdg b{font:700 14.5px "Space Grotesk",sans-serif}
+.bdg:not(.locked){border-color:color-mix(in srgb,var(--co) 45%,transparent);background:linear-gradient(160deg,color-mix(in srgb,var(--co) 14%,transparent),var(--zone))}
+.bdg.locked{opacity:.5}.bdg.locked .bi{filter:grayscale(1);opacity:.6}
+.tiers{display:flex;gap:3px;margin:2px 0}.tiers i{width:14px;height:4px;border-radius:2px;background:var(--zone2)}.tiers i.on{background:var(--grad)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,140%);z-index:60;min-width:min(420px,92vw);max-width:92vw;padding:16px 18px;border-radius:18px;background:var(--solid);border:1px solid color-mix(in srgb,var(--co) 50%,transparent);box-shadow:var(--glow),var(--shadow);transition:transform .45s cubic-bezier(.2,.8,.2,1.2)}
+.toast.show{transform:translate(-50%,0)}
+.toast b{font:700 18px "Space Grotesk",sans-serif;display:block;margin-bottom:8px}
+.toast .tb{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.tbi{display:inline-flex;gap:6px;align-items:center;padding:6px 10px;border-radius:10px;background:var(--zone2);font-size:14px;font-weight:600}
+.tbi span{font-size:20px}
+.toast .tx{position:absolute;top:10px;right:10px;width:30px;height:30px;font-size:13px;color:var(--mut)}
+.recap{padding:24px;margin-bottom:24px;border-radius:22px;background:linear-gradient(135deg,color-mix(in srgb,var(--gold) 14%,transparent),color-mix(in srgb,#8b5cf6 16%,transparent) 55%,color-mix(in srgb,#22d3ee 10%,transparent));border:1px solid color-mix(in srgb,var(--gold) 35%,transparent);box-shadow:var(--shadow)}
+.rhead{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.rgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:14px}
+.rchamp{text-align:center;padding:18px;border-radius:18px;background:var(--card);border:1px solid var(--card-b)}
+.rchamp .crown{font-size:40px;line-height:1}
+.rchamp .champav .av{margin:6px auto}
+.rchamp h3{font-size:24px;margin-top:2px}
+.rchamp .v{font:700 30px "Space Grotesk",sans-serif;margin-bottom:10px}
+.rtop{text-align:left;border-top:1px solid var(--line);padding-top:8px}
+.rrow{display:grid;grid-template-columns:1.6em auto minmax(0,1fr) auto;gap:8px;align-items:center;padding:6px 0}
+.rrow .av{width:26px;height:26px;font-size:11px}
+.rstats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.rs{display:flex;flex-direction:column;gap:3px;padding:14px;border-radius:16px;background:var(--card);border:1px solid var(--card-b)}
+.rs.wide{grid-column:1/-1}
+.rs .ri{font-size:22px}
+.rs b{font:700 17px "Space Grotesk",sans-serif}
+.rs b a{color:inherit}
+@media(max-width:760px){.rgrid,.rstats{grid-template-columns:minmax(0,1fr)}.recap{padding:16px}.lb .bdg-row{display:none}.toast{bottom:84px}}
 canvas.confetti{position:fixed;inset:0;pointer-events:none;z-index:50}
 @media(max-width:1000px){#tabs a span{display:none}.hdrme div{display:none}}
 @media(max-width:760px){
@@ -1183,7 +1217,7 @@ function prep(data){
  data.members.forEach((m,i)=>{m.col=colOf(i);m.i=i;m.solved=m.solved||{};m.total=m.total||{all:0,E:0,M:0,H:0};
   m.road=Object.keys(m.solved).filter(s=>PSET[s]);m.roadN=m.road.length;
   m.wk=delta(m,wkStart);m.mo=delta(m,mStart);m.allPts=m.total.E*PTS.E+m.total.M*PTS.M+m.total.H*PTS.H});
- data.champs=champions(data.members);data.members.forEach(m=>{m.wins=data.champs.filter(c=>c.top.some(t=>t[0]===m)).length});
+ data.champs=champions(data.members);data.members.forEach(m=>{m.wins=data.champs.filter(c=>c.top.some(t=>t[0]===m)).length;m.hours=solveHours(m,data.timezone);m.paceWeeks=paceWeeks(m);m.badges=badgesOf(m)});
  return data}
 // weekly champions: most points Monday to Sunday, from the daily snapshots
 function rangePts(m,from,to){const h=m.history||[];let base=null,end=null;for(const r of h){if(r[0]<from)base=r;if(r[0]<to)end=r}
@@ -1226,7 +1260,7 @@ function sqRender(){const D=SQ.data;
  $('sqTable').dataset.sort=SQ.sort;
  $('sqTable').innerHTML=`<thead><tr><th class="n">#</th><th>Member</th><th class="n">This week</th><th class="n">30 days</th><th class="n">All time</th><th class="n">Roadmap</th><th class="n">Streak</th><th class="n">Contest</th></tr></thead><tbody>`+
  L.map((m,k)=>`<tr class="${m.username===SQ.me?'me':''}"><td class="n"><span class="rank">${k+1}</span></td>
- <td><div class="who" data-sqm="${esc(m.username)}" role="button" tabindex="0">${av(m)}<div><b>${esc(m.name)}</b>${m.wins?` <span title="${m.wins} weekly win${m.wins>1?'s':''}">👑${m.wins>1?'×'+m.wins:''}</span>`:''}${m.username===SQ.me?' <span class="chip b">you</span>':''}<br><span class="small mut">@${esc(m.username)}</span>${m.error?`<div class="err">Last update failed: ${esc(m.error)}</div>`:''}</div></div></td>
+ <td><div class="who" data-sqm="${esc(m.username)}" role="button" tabindex="0">${av(m)}<div><b>${esc(m.name)}</b>${badgeIcons(m)}${m.username===SQ.me?' <span class="chip b">you</span>':''}<br><span class="small mut">@${esc(m.username)}</span>${m.error?`<div class="err">Last update failed: ${esc(m.error)}</div>`:''}</div></div></td>
  <td class="n"><b>${m.wk.pts} pts</b><br><span class="small mut">${plus(m.wk.all)} solved</span></td>
  <td class="n"><b>${m.mo.pts} pts</b><br><span class="small mut">${plus(m.mo.all)} solved</span></td>
  <td class="n"><b>${m.total.all}</b><div class="ebar" style="margin-left:auto" title="${m.total.E} Easy, ${m.total.M} Medium, ${m.total.H} Hard">${['E','M','H'].map(d=>m.total[d]?`<i style="flex:${m.total[d]};background:var(--${d.toLowerCase()})"></i>`:'').join('')}</div><span class="small mut">${m.total.E} / ${m.total.M} / ${m.total.H}</span></td>
@@ -1256,7 +1290,7 @@ function sqRender(){const D=SQ.data;
  // badges on roadmap rows
  document.querySelectorAll('[data-sqb]').forEach(el=>{const who=M.filter(m=>m.solved[el.dataset.sqb]);el.innerHTML=who.slice(0,6).map(m=>`<span title="${esc(m.name)} solved this">${av(m)}</span>`).join('')+(who.length>6?`<span class="small mut">+${who.length-6}</span>`:'')});
  $('syncMsg').textContent=me?'':'Pick who you are on the Squad tab first.';
- todayRender();hdrRender();countUp(document.getElementById('v-squad'));champConfetti();
+ todayRender();hdrRender();countUp(document.getElementById('v-squad'));champConfetti();badgePop();
 }
 function memberRender(m){
  const days=182;const now=Math.floor(Date.now()/864e5);const cal=m.calendar||{};const byDay={};for(const k in cal)byDay[Math.floor(+k/86400)]=(byDay[Math.floor(+k/86400)]||0)+cal[k];
@@ -1266,7 +1300,7 @@ function memberRender(m){
  ${m.error?`<p class="err">Last update failed: ${esc(m.error)}</p>`:''}
  ${m.unseen?`<p class="note small" style="margin-top:10px">LeetCode only lists the last 20 accepted solutions. ${m.unseen} of ${esc(m.name)}'s solves came too fast between two checks to see which problems they were. Totals and points are still exact. To count them on the roadmap, add their names under “backfill” in friends.json.</p>`:''}
  <div class="tiles" style="margin-top:12px;grid-template-columns:repeat(4,minmax(0,1fr))">${[[m.total.all,'solved'],[m.total.E,'Easy'],[m.total.M,'Medium'],[m.total.H,'Hard'],[m.roadN,'roadmap'],[m.streak||0,'day streak'],[m.activeDays||0,'active days (year)'],[m.rating||'–','contest rating']].map(t=>`<div class="tile"><b>${t[0]}</b><span>${t[1]}</span></div>`).join('')}</div>
- <h4 style="margin:16px 0 6px">Last 6 months of submissions</h4><div class="heat" role="img" aria-label="Submission calendar">${cells}</div>
+ ${badgeGrid(m)}<h4 style="margin:16px 0 6px">Last 6 months of submissions</h4><div class="heat" role="img" aria-label="Submission calendar">${cells}</div>
  <h4 style="margin:16px 0 6px">Roadmap by month</h4>${byMonth}
  <p class="small mut" style="margin-top:10px">Tracked since ${esc(m.since||'–')}. Click another name in the leaderboard to switch.</p>`}
 function drawHist(){const svg=$('sqHist'),M=SQ.data.members;const W=svg.clientWidth,H=svg.clientHeight;if(!W)return;
@@ -1353,7 +1387,7 @@ function todayRender(){
  const C=2*Math.PI*40;const anyToday=doneT.length>0||!!(me&&(me.feed||[]).some(f=>f[0]>=startOfToday()));
  const todayFeed=M.flatMap(m=>(m.feed||[]).filter(f=>f[0]>=startOfToday()).map(f=>m));const cnt={};todayFeed.forEach(m=>cnt[m.username]=(cnt[m.username]||0)+1);
  const top3=[...M].sort((a,b)=>b.wk.pts-a.wk.pts).slice(0,3);const myRank=me?[...M].sort((a,b)=>b.wk.pts-a.wk.pts).indexOf(me)+1:0;
- $('tdMain').innerHTML=champBanner(D)+`<div class="hero">
+ $('tdMain').innerHTML=weekTop(D)+`<div class="hero">
   <div class="hello"><span class="eyebrow"><i></i>${new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})} · Week ${cw} of 30</span><h2 style="margin-top:14px">${greet()}${me?`, <span class="grad-t">${name}</span>`:''}</h2><p class="lead">${status}</p>
   ${me?`<div class="statrow"><span class="stat">🔥 <b>${me.streak||0}</b> day streak</span><span class="stat">🏆 <b>${myRank?'#'+myRank:'–'}</b> this week</span><span class="stat">🎯 <b>${myRoad}</b>/500 roadmap</span></div>`:'<p class="small"><a href="#today" data-unskip="1">Pick your name</a> to see your own progress and the squad.</p>'}</div>
   <div class="panel ring"><svg viewBox="0 0 100 100" role="img" aria-label="${wkDone} of ${wk.length} done this week"><defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b5cf6"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs><circle cx="50" cy="50" r="40" fill="none" stroke="var(--zone2)" stroke-width="10"/>${pct>0?`<circle cx="50" cy="50" r="40" fill="none" stroke="url(#rg)" stroke-width="10" stroke-linecap="round" stroke-dasharray="${C*pct} ${C}" transform="rotate(-90 50 50)"/>`:''}<text x="50" y="56" text-anchor="middle" style="font:600 22px 'Space Grotesk',sans-serif;fill:var(--ink)">${wkDone}/${wk.length}</text></svg>
@@ -1385,6 +1419,76 @@ function confetti(x,y,n){if(calm)return;const c=document.createElement('canvas')
  const t0=performance.now();(function f(t){const k=(t-t0)/1600;g.clearRect(0,0,innerWidth,innerHeight);for(const p of ps){p.vy+=.25;p.vx*=.985;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;g.save();g.globalAlpha=Math.max(0,1-k);g.translate(p.x,p.y);g.rotate(p.r);g.fillStyle=p.c;g.fillRect(-p.w/2,-p.h/2,p.w,p.h);g.restore()}if(k<1)requestAnimationFrame(f);else c.remove()})(t0)}
 function countUp(root){if(calm||!root)return;root.querySelectorAll('.tile b, [data-count]').forEach(el=>{const t=el.firstChild&&el.firstChild.nodeType===3?el.firstChild:null;if(!t)return;const m=/^(\d+)(.*)$/.exec(t.textContent);if(!m)return;const end=+m[1],rest=m[2];if(end<2)return;const t0=performance.now();(function f(n){const k=Math.min(1,(n-t0)/700);t.textContent=Math.round(end*(1-Math.pow(1-k,3)))+rest;if(k<1)requestAnimationFrame(f)})(t0)})}
 $('themeBtn').onclick=()=>{const r=document.documentElement;const nx=r.dataset.theme==='light'?'dark':'light';r.dataset.theme=nx;try{localStorage.setItem('squadTheme',nx)}catch(e){}document.querySelector('meta[name=theme-color]').content=nx==='light'?'#f5f4fd':'#0a0a17';if(SQ.data)drawHist();drawClimb()};
+
+// ================= BADGES =================
+const BADGES=[
+ {id:'first',icon:'🩸',name:'First blood',how:'Solve your first roadmap problem',tiers:[1],val:m=>m.roadN},
+ {id:'fire',icon:'🔥',name:'On fire',how:'Keep a daily streak going',tiers:[7,30,100],unit:'-day streak',val:m=>Math.max(m.streak||0,m.maxStreak||0)},
+ {id:'hard',icon:'💥',name:'Hard hitter',how:'Solve a Hard problem',tiers:[1,10,25],unit:' Hard',plural:true,val:m=>m.total.H||0},
+ {id:'cent',icon:'💯',name:'Centurion',how:'Solve problems on LeetCode',tiers:[100,250,500],unit:' solved',val:m=>m.total.all||0},
+ {id:'month',icon:'🗺️',name:'Month cleared',how:'Solve every problem in one roadmap month',tiers:[1,3,7],unit:' month',plural:true,val:m=>MONTHS.filter(mo=>P.filter(p=>p.w>=mo.w[0]&&p.w<=mo.w[1]).every(p=>m.solved[p.slug])).length},
+ {id:'pace',icon:'🎯',name:'On pace',how:'Be caught up with the plan when a week ends',tiers:[1,4,12],unit:' week',plural:true,val:m=>m.paceWeeks||0},
+ {id:'champ',icon:'👑',name:'Champion',how:'Win a week (most points Monday to Sunday)',tiers:[1,3,10],unit:' win',plural:true,val:m=>m.wins||0},
+ {id:'early',icon:'🌅',name:'Early bird',how:'Get a solution accepted between 5 and 8 AM',tiers:[1],val:m=>m.hours.early},
+ {id:'owl',icon:'🦉',name:'Night owl',how:'Get a solution accepted between midnight and 4 AM',tiers:[1],val:m=>m.hours.owl},
+ {id:'contest',icon:'⚔️',name:'Contender',how:'Take part in a LeetCode contest',tiers:[1,5],unit:' contest',plural:true,val:m=>m.contests||0},
+];
+const tierText=(b,t)=>b.unit?`${t}${b.unit}${b.plural&&t>1?'s':''}`:'';
+function solveHours(m,tz){const f=new Intl.DateTimeFormat('en-GB',{timeZone:tz||'Africa/Cairo',hour:'numeric',hourCycle:'h23'});
+ const ts=new Set([...Object.values(m.solved).map(x=>x[0]),...(m.feed||[]).map(x=>x[0])].filter(t=>t>0));let early=0,owl=0;
+ ts.forEach(t=>{const h=+f.format(t*1000);if(h>=5&&h<8)early++;if(h<4)owl++});return{early,owl}}
+function paceWeeks(m){let n=0;for(let w=1;w<=30;w++){const end=weekStart(w+1);if(end>today())break;const endTs=end.getTime()/1000;
+ const done=m.road.filter(s=>m.solved[s][0]<endTs).length;if(done>=P.filter(p=>p.w<=w).length)n++}return n}
+function badgesOf(m){return BADGES.map(b=>{const v=b.val(m);const lvl=b.tiers.filter(t=>v>=t).length;return{b,v,lvl}})}
+function badgeIcons(m){const e=(m.badges||[]).filter(x=>x.lvl);if(!e.length)return'';
+ return ` <span class="bdg-row">${e.slice(0,6).map(x=>`<span class="bdg-i" title="${esc(x.b.name)}${x.b.unit?' · '+tierText(x.b,x.b.tiers[x.lvl-1]):''}">${x.b.icon}</span>`).join('')}${e.length>6?`<span class="small mut">+${e.length-6}</span>`:''}</span>`}
+function badgeGrid(m){const B=m.badges||[];const got=B.filter(x=>x.lvl).length;
+ return `<h4 style="margin:18px 0 8px">Badges <span class="small mut">${got} of ${B.length} unlocked</span></h4><div class="bdg-grid">${B.map(x=>{const b=x.b,next=b.tiers[x.lvl];const tiersDots=b.tiers.length>1?`<span class="tiers">${b.tiers.map((t,i)=>`<i class="${i<x.lvl?'on':''}"></i>`).join('')}</span>`:'';
+  return `<div class="bdg ${x.lvl?'':'locked'}" title="${esc(b.how)}"><span class="bi">${b.icon}</span><b>${esc(b.name)}</b>${tiersDots}<span class="small mut">${x.lvl?(b.unit?tierText(b,b.tiers[x.lvl-1]):'Unlocked')+(next?` · next: ${tierText(b,next)}`:''):esc(b.how)}</span>${!x.lvl&&b.tiers[0]>1?`<div class="bar" style="margin-top:6px;height:5px"><i style="width:${Math.min(100,x.v/b.tiers[0]*100)}%;background:var(--co)"></i></div>`:''}</div>`}).join('')}</div>`}
+function badgePop(){const me=meMember();if(!me||!me.badges)return;const key='badgesSeen:'+me.username;let seen=[];try{seen=JSON.parse(localStorage.getItem(key)||'[]')}catch(e){}
+ const now=me.badges.filter(x=>x.lvl).map(x=>x.b.id+':'+x.lvl);const fresh=me.badges.filter(x=>x.lvl&&!seen.includes(x.b.id+':'+x.lvl));
+ try{localStorage.setItem(key,JSON.stringify(now))}catch(e){}if(!fresh.length)return;
+ let t=document.getElementById('toast');if(!t){t=document.createElement('div');t.id='toast';t.className='toast';t.setAttribute('role','status');document.body.appendChild(t)}
+ t.innerHTML=`<button class="iconbtn tx" aria-label="Close">✕</button><b>${fresh.length>1?`${fresh.length} new badges unlocked!`:'New badge unlocked!'}</b><div class="tb">${fresh.map(x=>`<span class="tbi"><span>${x.b.icon}</span>${esc(x.b.name)}${x.b.unit?' · '+tierText(x.b,x.b.tiers[x.lvl-1]):''}</span>`).join('')}</div><a href="#squad" data-mybadges="1" class="small">See all your badges</a>`;
+ t.classList.add('show');setTimeout(()=>confetti(innerWidth/2,innerHeight-120,150),200);clearTimeout(badgePop.h);badgePop.h=setTimeout(()=>t.classList.remove('show'),9000)}
+// ================= WEEKLY RECAP =================
+function recapData(D){const M=D&&D.members||[];if(!M.length)return null;const thisMon=mondayOf(today());const lastMon=addDays(thisMon,-7),prevMon=addDays(thisMon,-14);
+ const from=ymd(lastMon),to=ymd(thisMon);const rows=M.map(m=>[m,rangePts(m,from,to)]).filter(x=>x[1]);if(!rows.length)return null;
+ const ranked=rows.filter(x=>x[1].pts>0).sort((a,b)=>b[1].pts-a[1].pts||b[1].all-a[1].all);
+ const imp=M.map(m=>{const a=rangePts(m,from,to),b=rangePts(m,ymd(prevMon),from);return a&&b?[m,a.all-b.all,a.all]:null}).filter(x=>x&&x[1]>0).sort((a,b)=>b[1]-a[1])[0]||null;
+ const t0=lastMon.getTime()/1000,t1=thisMon.getTime()/1000;const DR={H:3,M:2,E:1};let hard=null;
+ M.forEach(m=>Object.entries(m.solved).forEach(([s,v])=>{const p=PSET[s];if(!p||v[0]<t0||v[0]>=t1)return;const sc=DR[p.d]*100+p.w;if(!hard||sc>hard.sc)hard={sc,p,who:[m]};else if(hard.p===p)hard.who.push(m)}));
+ const total=rows.reduce((a,x)=>a+Math.max(0,x[1].all),0);
+ let pace=null;if(lastMon>=START){const wN=Math.round((lastMon-START)/(7*864e5))+1;const planned=P.filter(p=>p.w<=wN).length;pace={n:M.filter(m=>m.road.filter(s=>m.solved[s][0]<t1).length>=planned).length,of:M.length,planned}}
+ const stk=[...M].sort((a,b)=>(b.streak||0)-(a.streak||0))[0];const cw=started()?curWeek():1;
+ return{lastMon,label:wkLabel(lastMon),ranked,imp,hard,total,pace,stk:stk&&stk.streak?stk:null,cw}}
+function recapCard(R){const medal=['🥇','🥈','🥉'];const top=R.ranked.slice(0,3);const champ=top[0];
+ return `<div class="recap"><div class="rhead"><div><span class="eyebrow"><i></i>${R.label} recap · ${fmt(R.lastMon)} – ${fmt(addDays(R.lastMon,6))}</span><h2 style="margin-top:10px">Last week in the squad</h2></div><button class="pri" data-share="1">📣 Share to group chat</button></div>
+ <div class="rgrid"><div class="rchamp">${champ?`<div class="crown" aria-hidden="true">🏆</div><div class="champav" style="justify-content:center">${av(champ[0])}</div><span class="small mut">Champion</span><h3>${esc(champ[0].name)}</h3><div class="v">${champ[1].pts} <small class="mut">pts</small></div>
+  <div class="rtop">${top.map((x,i)=>`<div class="rrow"><span>${medal[i]}</span>${av(x[0])}<b>${esc(x[0].name)}</b><span class="mono small">${x[1].pts} pts · ${x[1].all} solved</span></div>`).join('')}</div>`:'<div class="crown">🏆</div><h3>No points last week</h3><p class="small mut">Nobody scored, so no champion. This week is wide open!</p>'}</div>
+ <div class="rstats">
+  <div class="rs"><span class="ri">📈</span><span class="small mut">Most improved</span>${R.imp?`<b>${esc(R.imp[0].name)}</b><span class="small">+${R.imp[1]} more solves than the week before</span>`:'<b>–</b><span class="small mut">Needs two weeks of data</span>'}</div>
+  <div class="rs"><span class="ri">💪</span><span class="small mut">Hardest roadmap problem</span>${R.hard?`<b><a href="https://leetcode.com/problems/${R.hard.p.slug}/" target="_blank" rel="noopener">${esc(R.hard.p.title)}</a> <span class="d d${R.hard.p.d}">${R.hard.p.d}</span></b><span class="small">by ${R.hard.who.map(m=>esc(m.name)).join(', ')}</span>`:'<b>–</b><span class="small mut">No roadmap problems last week</span>'}</div>
+  <div class="rs"><span class="ri">✅</span><span class="small mut">Squad total</span><b>${R.total} problems solved</b><span class="small">${R.pace?`${R.pace.n} of ${R.pace.of} on pace with the plan (${R.pace.planned})`:'The plan started on 7 December'}</span></div>
+  <div class="rs"><span class="ri">🔥</span><span class="small mut">Longest streak still going</span>${R.stk?`<b>${esc(R.stk.name)}</b><span class="small">${R.stk.streak} days and counting</span>`:'<b>–</b><span class="small mut">Start one today</span>'}</div>
+  <div class="rs wide"><span class="ri">📚</span><span class="small mut">This week: week ${R.cw}</span><b>${esc(WEEKMETA[R.cw][0])}</b><span class="small">${esc(WEEKMETA[R.cw][1])}</span><a class="small" href="#m${monthOf(R.cw).n}" data-wk="${R.cw}">See this week's problems</a></div>
+ </div></div></div>`}
+function recapText(R){const L=[`🏆 ${(SQ.data&&SQ.data.squadName)||'DSA Squad'} · ${R.label} recap`];const medal=['🥇','🥈','🥉'];
+ R.ranked.slice(0,3).forEach((x,i)=>L.push(`${medal[i]} ${x[0].name}: ${x[1].pts} pts (${x[1].all} solved)`));
+ if(R.imp)L.push(`📈 Most improved: ${R.imp[0].name} (+${R.imp[1]})`);if(R.hard)L.push(`💪 Hardest: ${R.hard.p.title} (${DIFFW[R.hard.p.d]}) by ${R.hard.who.map(m=>m.name).join(', ')}`);
+ L.push(`✅ Squad solved ${R.total} problems${R.pace?`, ${R.pace.n}/${R.pace.of} on pace`:''}`);if(R.stk)L.push(`🔥 Longest streak: ${R.stk.name}, ${R.stk.streak} days`);
+ L.push(`📚 This week: ${WEEKMETA[R.cw][0]}`);L.push(location.origin+location.pathname);return L.join('\n')}
+function weekTop(D){const R=recapData(D);if(!R)return champBanner(D);
+ if(new Date().getDay()===1||SQ.showRecap)return recapCard(R)+(SQ.showRecap?'<p class="small" style="margin:-12px 0 20px"><a href="#today" data-recap="0">Hide recap</a></p>':'');
+ return champBanner(D)+'<p class="small" style="margin:-14px 0 22px"><a href="#today" data-recap="1">See last week\'s full recap</a></p>'}
+document.addEventListener('click',async e=>{
+ const r=e.target.closest('[data-recap]');if(r){e.preventDefault();SQ.showRecap=r.dataset.recap==='1';todayRender();return}
+ const sh=e.target.closest('[data-share]');if(sh){const R=recapData(SQ.data);if(!R)return;const text=recapText(R);
+  if(navigator.share){try{await navigator.share({text});return}catch(_){}}
+  try{await navigator.clipboard.writeText(text);sh.textContent='✓ Copied! Paste it in your group chat'}catch(_){prompt('Copy this and paste it in your group chat:',text)}return}
+ const x=e.target.closest('#toast .tx');if(x){document.getElementById('toast').classList.remove('show');return}
+ const mb=e.target.closest('[data-mybadges]');if(mb){document.getElementById('toast').classList.remove('show');SQ.sel=SQ.me;setTimeout(()=>{const mm=meMember();if(mm){memberRender(mm);document.getElementById('sqMember').scrollIntoView({behavior:'smooth'})}},60)}
+});
 
 route();refresh();
 }
