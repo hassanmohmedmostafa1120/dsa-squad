@@ -503,6 +503,63 @@ canvas.confetti{position:fixed;inset:0;pointer-events:none;z-index:50}
  .hpres{max-height:360px}
  .todo .acts .btn[href^="#helper"]{order:3}
 }
+/* ---------- Profile page ---------- */
+.pfhero{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;padding:22px;background:linear-gradient(135deg,color-mix(in srgb,var(--mc) 18%,var(--card)),var(--card) 60%)}
+.pfid{display:flex;gap:18px;align-items:center;min-width:0}
+.pfid h2{margin:8px 0 2px;font-size:32px}
+.av.pfav,.pfid>.av{width:84px;height:84px;font-size:32px}
+.pfring{position:relative;width:132px;height:132px;flex:none}
+.pfring svg{width:100%;height:100%}
+.pfring div{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.pfring b{font:700 32px/1 "Space Grotesk",sans-serif}.pfring span{font-size:13px;color:var(--mut)}
+.pftiles{margin-top:16px;grid-template-columns:repeat(4,minmax(0,1fr))}
+.pfg{display:grid;gap:16px;margin-top:16px}
+.pfg .panel h3,#v-profile .panel>h3{margin-top:0}
+.pfchartw{position:relative}
+.pfchart{width:100%;height:230px;display:block;font-size:11px;fill:var(--mut)}
+.pfchart .pflbl{fill:var(--ink);font-weight:600;font-size:12px}
+.pflegend{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:6px}
+.pflegend span{display:inline-flex;gap:6px;align-items:center}
+.pflegend span i{width:14px;height:3px;border-radius:2px;display:inline-block}
+.pflegend i.dash{background:repeating-linear-gradient(90deg,var(--mut) 0 4px,transparent 4px 7px)}
+.pfbars{display:flex;flex-direction:column;gap:8px}
+.pfbar{display:grid;grid-template-columns:minmax(9em,13em) minmax(0,1fr) 3.4em;gap:10px;align-items:center;font-size:14px}
+.pfbl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pfbt{height:10px;border-radius:6px;background:var(--zone2);overflow:hidden}
+.pfbt i{display:block;height:100%;border-radius:6px}
+.pfbar .mono{text-align:right}
+.pfmore{margin-top:8px}.pfmore summary{cursor:pointer;color:var(--co);margin-bottom:8px}
+.pfheatw{overflow-x:auto;padding-bottom:6px}
+.pfmon{display:grid;gap:0;font-size:11px;color:var(--mut);margin-bottom:4px;height:14px}
+.pfmon span{white-space:nowrap}
+.pfheat{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,11px);grid-auto-columns:11px;gap:3px;width:max-content}
+.pfheat i,.pflegend>i{width:11px;height:11px;border-radius:3px;background:var(--zone2);display:inline-block}
+.pfheat .l1,.pflegend .l1{background:color-mix(in srgb,var(--co) 35%,var(--zone2))}
+.pfheat .l2,.pflegend .l2{background:color-mix(in srgb,var(--co) 60%,var(--zone2))}
+.pfheat .l3,.pflegend .l3{background:color-mix(in srgb,var(--co) 82%,var(--zone2))}
+.pfheat .l4,.pflegend .l4{background:var(--co)}
+.pfstk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.pfstk div{display:flex;flex-direction:column;padding:12px;border-radius:14px;background:var(--zone);border:1px solid var(--line)}
+.pfstk b{font:700 26px/1.1 "Space Grotesk",sans-serif}.pfstk span{font-size:13px;color:var(--mut)}
+.pfweeks{display:flex;align-items:flex-end;gap:3px;height:70px;padding:4px 0;border-bottom:1px solid var(--line)}
+.pfweeks i{flex:1;border-radius:3px 3px 0 0;background:var(--zone2);min-width:4px}
+.pfrun{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.pfday{font-size:12px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.04em;margin:12px 0 4px}
+.pfday:first-of-type{margin-top:0}
+.pfsolve{display:flex;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.pfsolve>a:first-child{color:inherit;font-weight:600;text-decoration:none}
+.pfsolve>a:first-child:hover{text-decoration:underline}
+.pfsolve .chip{margin:0}
+.pfhelp{margin-left:auto;text-decoration:none}
+@media(max-width:760px){
+ .pfhero{padding:16px}.pfid{gap:12px}.pfid h2{font-size:24px}
+ .av.pfav,.pfid>.av{width:60px;height:60px;font-size:22px}
+ .pfring{width:104px;height:104px;margin:0 auto}.pfring b{font-size:26px}
+ .pftiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .pfg{grid-template-columns:minmax(0,1fr)}
+ .pfbar{grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 3em;font-size:13px}
+ .pfchart{height:200px}
+}
 </style>
 </head>
 <body>
@@ -810,6 +867,7 @@ class MinHeap {
 </section>
 
 <section class="view" id="v-helper"></section>
+<section class="view" id="v-profile"></section>
 
 <section class="view" id="v-lab">
   <h2>Visual lab: watch each pattern run, one step at a time</h2>
@@ -1065,9 +1123,9 @@ function setStatus(slug,v){const x=S.p[slug]||{};const was=x.s;x.s=v;
  if(v==='tried'){x.due=ymd(addDays(today(),1));x.st=0}
  if(!v&&!x.c&&!x.j){delete S.p[slug]}else S.p[slug]=x;save();refresh()}
 // ---------- tabs ----------
-const VIEWS=[['today','Today'],['squad','Squad'],['helper','Solve helper'],['overview','Plan overview'],['method','How to study'],['languages','C++ & JS'],['lab','Visual lab']].concat(MONTHS.map(m=>['m'+m.n,'Month '+m.n,m.short])).concat([['tracker','My progress'],['resources','Resources']]);
+const VIEWS=[['today','Today'],['squad','Squad'],['helper','Solve helper'],['profile','Profile'],['overview','Plan overview'],['method','How to study'],['languages','C++ & JS'],['lab','Visual lab']].concat(MONTHS.map(m=>['m'+m.n,'Month '+m.n,m.short])).concat([['tracker','My progress'],['resources','Resources']]);
 const ICON={today:'<path d="M12 3v2M12 19v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M3 12h2M19 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/><circle cx="12" cy="12" r="4"/>',squad:'<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM17 6h3v2a3 3 0 0 1-3 3M7 6H4v2a3 3 0 0 0 3 3"/>',roadmap:'<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/>',tracker:'<path d="M4 12l5 5L20 6"/>',learn:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5zM4 19a2 2 0 0 1 2-2h13"/>'};
-const GROUPS=[['today','Today',['today']],['squad','Squad',['squad']],['roadmap','Roadmap',['overview'].concat(MONTHS.map(m=>'m'+m.n))],['tracker','My progress',['tracker']],['learn','Learn',['helper','method','languages','lab','resources']]];
+const GROUPS=[['today','Today',['today']],['squad','Squad',['squad','profile']],['roadmap','Roadmap',['overview'].concat(MONTHS.map(m=>'m'+m.n))],['tracker','My progress',['tracker']],['learn','Learn',['helper','method','languages','lab','resources']]];
 const groupOf=v=>GROUPS.find(g=>g[2].includes(v))||GROUPS[0];
 const LASTV={};
 document.getElementById('tabs').innerHTML=GROUPS.map(g=>`<a href="#${g[2][0]}" data-g="${g[0]}"><svg viewBox="0 0 24 24" aria-hidden="true">${ICON[g[0]]}</svg><span>${g[1]}</span></a>`).join('');
@@ -1276,7 +1334,7 @@ document.getElementById('bkCopy').onclick=async()=>{bk.value=JSON.stringify(S);t
 document.getElementById('bkIn').onclick=()=>{try{const x=JSON.parse(bk.value);if(!x||typeof x.p!=='object')throw 0;S={p:x.p};save();refresh();bm.textContent='Loaded.'}catch(e){bm.textContent='That text is not a valid backup.'}};
 // routing
 const IDS=VIEWS.map(v=>v[0]);
-function route(){let h=location.hash.slice(1);if(h.startsWith('helper/')){HP.slug=decodeURIComponent(h.slice(7));h='helper'}if(!IDS.includes(h))h='today';document.querySelectorAll('section.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+h));const g=groupOf(h);LASTV[g[0]]=h;document.querySelectorAll('#tabs a').forEach(a=>{if(a.dataset.g===g[0])a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});const sn=document.getElementById('subnav');sn.hidden=g[2].length<2;if(!sn.hidden){document.getElementById('subtabs').innerHTML=g[2].map(v=>{const V=VIEWS.find(x=>x[0]===v);return `<a href="#${v}" ${v===h?'aria-current="page"':''}>${V[1]}${V[2]?'<small>'+V[2]+'</small>':''}</a>`}).join('');const cur=sn.querySelector('[aria-current]');if(cur)cur.scrollIntoView({block:'nearest',inline:'nearest'})}if(h==='overview')drawClimb();helperRoute(h)}
+function route(){let h=location.hash.slice(1);if(h.startsWith('helper/')){HP.slug=decodeURIComponent(h.slice(7));h='helper'}else if(h.startsWith('u/')){PF.user=decodeURIComponent(h.slice(2));h='profile'}else if(h&&!IDS.includes(h)&&/^[A-Za-z0-9_.%-]+$/.test(h)&&(!SQ.data||pfFind(decodeURIComponent(h)))){PF.user=decodeURIComponent(h);h='profile'}if(!IDS.includes(h))h='today';document.querySelectorAll('section.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+h));const g=groupOf(h);if(h!=='profile')LASTV[g[0]]=h;document.querySelectorAll('#tabs a').forEach(a=>{if(a.dataset.g===g[0])a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});const sn=document.getElementById('subnav');sn.hidden=g[2].length<2;if(!sn.hidden){document.getElementById('subtabs').innerHTML=g[2].map(v=>{const V=VIEWS.find(x=>x[0]===v);return `<a href="#${v}" ${v===h?'aria-current="page"':''}>${V[1]}${V[2]?'<small>'+V[2]+'</small>':''}</a>`}).join('');const cur=sn.querySelector('[aria-current]');if(cur)cur.scrollIntoView({block:'nearest',inline:'nearest'})}if(h==='overview')drawClimb();helperRoute(h);if(h==='profile')profileRender()}
 window.addEventListener('hashchange',()=>{route();window.scrollTo(0,0)});
 // ================= SQUAD (group progress from public LeetCode data) =================
 const SQ={data:null,sort:'week',sel:null,wk:null,hmode:'gain',me:(()=>{try{return localStorage.getItem('squadMe')||''}catch(e){return''}})()};
@@ -1382,7 +1440,7 @@ function sqRender(){const D=SQ.data;
  // badges on roadmap rows
  document.querySelectorAll('[data-sqb]').forEach(el=>{const who=M.filter(m=>m.solved[el.dataset.sqb]);el.innerHTML=who.slice(0,6).map(m=>`<span title="${esc(m.name)} solved this">${av(m)}</span>`).join('')+(who.length>6?`<span class="small mut">+${who.length-6}</span>`:'')});
  $('syncMsg').textContent=me?'':'Pick who you are on the Squad tab first.';
- todayRender();hdrRender();countUp(document.getElementById('v-squad'));champConfetti();badgePop();
+ todayRender();hdrRender();if(document.getElementById('v-profile').classList.contains('on'))profileRender();countUp(document.getElementById('v-squad'));champConfetti();badgePop();
 }
 function memberRender(m){
  const days=182;const now=Math.floor(Date.now()/864e5);const cal=m.calendar||{};const byDay={};for(const k in cal)byDay[Math.floor(+k/86400)]=(byDay[Math.floor(+k/86400)]||0)+cal[k];
@@ -1394,7 +1452,7 @@ function memberRender(m){
  <div class="tiles" style="margin-top:12px;grid-template-columns:repeat(4,minmax(0,1fr))">${[[m.total.all,'solved'],[m.total.E,'Easy'],[m.total.M,'Medium'],[m.total.H,'Hard'],[m.roadN,'roadmap'],[m.streak||0,'day streak'],[m.activeDays||0,'active days (year)'],[m.rating||'–','contest rating']].map(t=>`<div class="tile"><b>${t[0]}</b><span>${t[1]}</span></div>`).join('')}</div>
  ${badgeGrid(m)}<h4 style="margin:16px 0 6px">Last 6 months of submissions</h4><div class="heat" role="img" aria-label="Submission calendar">${cells}</div>
  <h4 style="margin:16px 0 6px">Roadmap by month</h4>${byMonth}
- <p class="small mut" style="margin-top:10px">Tracked since ${esc(m.since||'–')}. Click another name in the leaderboard to switch.</p>`}
+ <p class="small mut" style="margin-top:10px">Tracked since ${esc(m.since||'–')}. Click another name in the leaderboard to switch.</p><a class="btn go" style="margin-top:6px" href="#${encodeURIComponent(m.username)}">Open full profile →</a>`}
 function drawHist(){const svg=$('sqHist'),M=SQ.data.members;const W=svg.clientWidth,H=svg.clientHeight;if(!W)return;
  const dates=[...new Set(M.flatMap(m=>(m.history||[]).map(r=>r[0])))].sort();
  $('sqHistLeg').innerHTML=`<span class="row" style="gap:4px;margin-right:8px"><button data-sqh="gain" aria-pressed="${SQ.hmode==='gain'}" style="min-height:30px;padding:2px 10px;font-size:13px">Gained</button><button data-sqh="total" aria-pressed="${SQ.hmode==='total'}" style="min-height:30px;padding:2px 10px;font-size:13px">Total</button></span>`+M.map(m=>`<span><i style="background:${m.col};height:3px"></i>${esc(m.name)}</span>`).join('');
@@ -1440,7 +1498,7 @@ const DIFFW={E:'Easy',M:'Medium',H:'Hard'};
 function greet(){const h=new Date().getHours();return h<5?'Up late':h<12?'Good morning':h<18?'Good afternoon':'Good evening'}
 function hdrRender(){const me=meMember();const el=$('hdrMe');if(!el)return;
  if(!me){el.innerHTML=SQ.data&&SQ.data.members.length?`<a class="btn go" href="#today">Pick your name</a>`:'';return}
- el.innerHTML=`${av(me)}<div><b>${esc(me.name)}</b><span class="s">${me.streak?me.streak+'-day streak · ':''}${me.total.all}/500 solved</span></div>`}
+ el.innerHTML=`<a href="#${encodeURIComponent(me.username)}" title="Your profile" style="display:contents;color:inherit;text-decoration:none">${av(me)}<div><b>${esc(me.name)}</b><span class="s">${me.streak?me.streak+'-day streak · ':''}${me.total.all}/500 solved</span></div></a>`}
 function todayRender(){
  const D=SQ.data,M=D&&D.members||[];const me=meMember();
  // welcome
@@ -1640,7 +1698,7 @@ async function hpLoad(){if(HP.loading||HP.src||HP.tried)return;HP.loading=true;
  const get=async u=>{try{const r=await fetch(u,{cache:'no-cache'});if(!r.ok)return null;return await r.json()}catch(e){return null}};
  const [pj,gj]=await Promise.all([get('data/problems.json'),get('data/guides.json')]);
  HP.loading=false;HP.tried=true;if(gj&&typeof gj==='object')Object.assign(GUIDES,gj.guides||gj);if(pj&&pj.q&&pj.tags){HP.src=pj}HP.list=null;
- if(document.getElementById('v-helper').classList.contains('on'))helperRender()}
+ if(document.getElementById('v-helper').classList.contains('on'))helperRender();if(document.getElementById('v-profile').classList.contains('on'))profileRender()}
 const hpState=slug=>{try{return JSON.parse(localStorage.getItem('hp:'+slug)||'null')||{s:0,h:0}}catch(e){return{s:0,h:0}}};
 const hpSave=(slug,x)=>{try{localStorage.setItem('hp:'+slug,JSON.stringify(x))}catch(e){}};
 const hashStr=s=>{let h=7;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return h};
@@ -1725,6 +1783,90 @@ document.addEventListener('click',e=>{const t=e.target;if(!t.closest||!t.closest
  const dn=t.closest('[data-hpdone]');if(dn){const r=dn.getBoundingClientRect();setStatus(dn.dataset.hpdone,'alone');confetti(r.left+r.width/2,r.top,80);hpGuideRender(o);return}
 });
 function helperRoute(h){if(h==='helper'){if(HP.slug!==HP.lastSlug){HP.open=false;HP.lastSlug=HP.slug}if(HP.slug){try{localStorage.setItem('hpLast',HP.slug)}catch(e){}}helperRender()}else labHome()}
+
+// ================= PROFILE PAGE =================
+// One page per member. Share link: site/#username (site/#u/username also works).
+const PF={user:''};
+const pfFind=u=>SQ.data&&SQ.data.members.find(m=>m.username.toLowerCase()===String(u||'').toLowerCase());
+const pfLink=m=>location.href.split('#')[0]+'#'+encodeURIComponent(m.username);
+const DAY=864e5;
+function pfFamOf(slug){const p=ROADBY[slug];if(p)return roadFam(p);const o=HP.src&&hpList().by[slug];return o&&o.fam||null}
+function pfStreaks(m){const days=Object.keys(m.calendar||{}).map(k=>Math.floor(+k/86400)).sort((a,b)=>a-b);const runs=[];let s=null,p=null;
+ for(const d of [...new Set(days)]){if(p!==null&&d===p+1){p=d}else{if(s!==null)runs.push([s,p]);s=p=d}}if(s!==null)runs.push([s,p]);
+ return runs.map(r=>({from:r[0],to:r[1],len:r[1]-r[0]+1}))}
+const pfDate=d=>new Date(d*DAY).toLocaleDateString('en-GB',{day:'numeric',month:'short',timeZone:'UTC'});
+function pfHeat(m){const cal=m.calendar||{};const by={};for(const k in cal){const d=Math.floor(+k/86400);by[d]=(by[d]||0)+cal[k]}
+ const now=Math.floor(Date.now()/DAY);const start=now-364-((new Date((now-364)*DAY).getUTCDay()+6)%7);let cells='',months='',lastM=-1,col=0;
+ for(let d=start;d<=now;d++){const dt=new Date(d*DAY);if(dt.getUTCDay()===1){if(dt.getUTCMonth()!==lastM){lastM=dt.getUTCMonth();months+=`<span style="grid-column:${col+1}">${dt.toLocaleDateString('en-GB',{month:'short',timeZone:'UTC'})}</span>`}col++}
+  const c=by[d]||0;const lv=c?c>=8?4:c>=5?3:c>=3?2:1:0;cells+=`<i class="l${lv}" title="${pfDate(d)} ${dt.getUTCFullYear()}: ${c?c+' submission'+(c>1?'s':''):'no submissions'}"></i>`}
+ const active=Object.keys(by).filter(d=>d>=start).length;
+ return `<p class="small mut" style="margin:0 0 8px">${active} active days in the last 12 months. Each square is one day; darker means more submissions.</p><div class="pfheatw"><div class="pfmon" style="grid-template-columns:repeat(${col},14px)">${months}</div><div class="pfheat" role="img" aria-label="${active} active days in the last year">${cells}</div></div>
+ <div class="pflegend small mut" style="justify-content:flex-end;gap:4px"><span>Less</span>${[0,1,2,3,4].map(l=>`<i class="l${l}"></i>`).join('')}<span>More</span></div>`}
+function pfTopics(m){const cnt={};const road={};let known=0,all=Object.keys(m.solved||{});
+ all.forEach(s=>{const f=pfFamOf(s);if(!f)return;known++;cnt[f]=(cnt[f]||0)+1});
+ P.forEach(p=>{const f=roadFam(p);road[f]=road[f]||[0,0];road[f][1]++;if(m.solved[p.slug]||(m.username===SQ.me&&isSub(p)))road[f][0]++});
+ const fams=FAMK.filter(f=>cnt[f]||road[f]).sort((a,b)=>(road[b]?road[b][0]/road[b][1]:0)-(road[a]?road[a][0]/road[a][1]:0)||(cnt[b]||0)-(cnt[a]||0));
+ const top=fams.filter(f=>road[f]&&road[f][0]).slice(0,2),weak=fams.filter(f=>road[f]&&road[f][0]===0&&P.some(p=>roadFam(p)===f&&p.w<=curWeek())).slice(0,2);
+ const row=f=>{const r=road[f]||[0,0];const pct=r[1]?Math.round(r[0]/r[1]*100):0;
+  return `<div class="pfbar" title="${esc(FAM[f].n)}: ${r[0]} of ${r[1]} roadmap problems${cnt[f]?`, ${cnt[f]} tracked solves in total`:''}"><span class="pfbl">${FAM[f].e} ${esc(FAM[f].n)}</span><span class="pfbt"><i style="width:${Math.max(pct,r[0]?3:0)}%;background:${m.col}"></i></span><span class="mono small">${r[0]}/${r[1]}</span></div>`};
+ const rows=fams.slice(0,8).map(row).join('')+(fams.length>8?`<details class="pfmore"><summary class="small">Show all ${fams.length} patterns</summary><div class="pfbars">${fams.slice(8).map(row).join('')}</div></details>`:'');
+ return `${top.length||weak.length?`<p class="small" style="margin:0 0 10px">${top.length?`💪 Strongest: <b>${top.map(f=>esc(FAM[f].n)).join('</b>, <b>')}</b>. `:''}${weak.length?`🎯 Worth practising: ${weak.map(f=>`<a href="#helper/${P.find(p=>roadFam(p)===f&&!m.solved[p.slug]).slug}">${esc(FAM[f].n)}</a>`).join(', ')}.`:''}</p>`:''}
+ <div class="pfbars">${rows}</div><p class="small mut" style="margin-top:8px">Share of each pattern's roadmap problems solved. Based on the ${known} solves the site has seen by name (LeetCode only shows the latest 20 at a time).</p>`}
+function pfGoalChart(m){const svg=document.getElementById('pfChart');if(!svg)return;const W=svg.clientWidth,H=svg.clientHeight;if(!W)return;
+ const h=(m.history||[]).map(r=>[parse(r[0]),r[1]]);const x0=Math.min(START,h.length?h[0][0]:START),x1=PLAN_END;
+ const pl=40,pr=14,pt=14,pb=26;const X=d=>pl+(W-pl-pr)*(d-x0)/(x1-x0);const lo=Math.max(0,Math.floor(Math.min(m.start,...h.map(r=>r[1]))/50)*50);const Y=v=>pt+(H-pt-pb)*(1-(v-lo)/(GOAL-lo||1));
+ let g='';for(let v=lo;v<=GOAL;v+=Math.max(50,Math.ceil((GOAL-lo)/5/50)*50))g+=`<line x1="${pl}" x2="${W-pr}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${pl-6}" y="${Y(v)+4}" text-anchor="end">${v}</text>`;
+ for(let d=new Date(Date.UTC(START.getFullYear(),START.getMonth()+1,1));d<=x1;d=new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,1)))g+=`<text x="${X(d)}" y="${H-7}" text-anchor="middle">${d.toLocaleDateString('en-GB',{month:'short'})}</text>`;
+ g+=`<line x1="${X(START)}" y1="${Y(m.start)}" x2="${X(x1)}" y2="${Y(GOAL)}" stroke="var(--mut)" stroke-width="2" stroke-dasharray="5 5"/><text x="${X(x1)-4}" y="${Y(GOAL)-6}" text-anchor="end" class="pflbl">Pace to 500</text>`;
+ const tx=Math.min(X(today()),W-pr);g+=`<line x1="${tx}" x2="${tx}" y1="${pt}" y2="${H-pb}" stroke="var(--line)" stroke-dasharray="2 3"/>`;
+ if(h.length){const pts=h.map(r=>`${X(r[0]).toFixed(1)},${Y(r[1]).toFixed(1)}`).join(' ');const L=h.at(-1);g+=`<polyline points="${pts}" fill="none" stroke="${m.col}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${X(L[0])}" cy="${Y(L[1])}" r="5" fill="${m.col}" stroke="var(--bg)" stroke-width="2"/><text x="${X(L[0])+9}" y="${Y(L[1])+4}" class="pflbl">${L[1]}</text>`}
+ g+=`<line id="pfX" y1="${pt}" y2="${H-pb}" stroke="var(--mut)" visibility="hidden"/><rect x="${pl}" y="0" width="${W-pl-pr}" height="${H}" fill="transparent" id="pfHit"/>`;svg.innerHTML=g;
+ const tip=document.getElementById('pfTip');const hit=document.getElementById('pfHit');
+ hit.addEventListener('pointermove',ev=>{const r=svg.getBoundingClientRect();const d=new Date(x0.getTime()+(ev.clientX-r.left-pl)/(W-pl-pr)*(x1-x0));const near=h.length?h.reduce((a,b)=>Math.abs(b[0]-d)<Math.abs(a[0]-d)?b:a):null;
+  const at=near&&Math.abs(near[0]-d)<3*DAY?near:null;const dd=at?at[0]:d;const pace=goalExp(m,dd);const xl=X(dd);const ln=document.getElementById('pfX');ln.setAttribute('x1',xl);ln.setAttribute('x2',xl);ln.setAttribute('visibility','visible');
+  tip.hidden=false;tip.innerHTML=`<b>${fmt(dd)}</b>${at?`<div class="r"><span><span class="sw" style="background:${m.col}"></span> Solved</span><span class="mono">${at[1]}</span></div>`:''}<div class="r"><span><span class="sw" style="background:var(--mut)"></span> Pace</span><span class="mono">${pace}</span></div>`;
+  tip.style.left=(xl+14+150>W?xl-14-tip.offsetWidth:xl+14)+'px';tip.style.top='10px'});
+ hit.addEventListener('pointerleave',()=>{tip.hidden=true;document.getElementById('pfX').setAttribute('visibility','hidden')})}
+function pfProjection(m){const h=m.history||[];if(h.length<3)return null;const last=h.at(-1),from=h[Math.max(0,h.length-15)];const days=(parse(last[0])-parse(from[0]))/DAY;const rate=days?(last[1]-from[1])/days:0;
+ if(m.total.all>=GOAL)return 'Goal reached! 🎉';if(rate<=0)return 'No solves in the last two weeks, so no finish date yet.';const fin=addDays(parse(last[0]),Math.ceil((GOAL-last[1])/rate));
+ return `At the last two weeks' speed (${(rate*7).toFixed(1)} a week) you reach 500 on <b>${fmt(fin)} ${fin.getFullYear()}</b>${fin<=PLAN_END?', before the deadline ✅':`, ${Math.ceil((fin-PLAN_END)/DAY)} days after 4 July`}.`}
+function profileRender(){const v=document.getElementById('v-profile');if(!v)return;
+ if(!SQ.data){v.innerHTML='<div class="panel"><p class="mut">Loading the squad…</p></div>';return}
+ if(!PF.user)PF.user=SQ.me||(SQ.data.members[0]||{}).username||'';
+ const m=pfFind(PF.user);if(!m){v.innerHTML=`<div class="panel"><h3 style="margin-top:0">No member called “${esc(PF.user)}”</h3><p class="small mut">Check the spelling, or pick someone below.</p><div class="row">${SQ.data.members.map(x=>`<a class="btn" href="#${encodeURIComponent(x.username)}">${av(x)} ${esc(x.name)}</a>`).join('')}</div></div>`;return}
+ if(!HP.src&&!HP.tried)hpLoad();
+ const M=SQ.data.members;const rankBy=f=>[...M].sort((a,b)=>f(b)-f(a)).indexOf(m)+1;const me=m.username===SQ.me;
+ const C=2*Math.PI*52,frac=Math.min(1,m.total.all/GOAL);const runs=pfStreaks(m);const best=[...runs].sort((a,b)=>b.len-a.len).slice(0,3);const now=Math.floor(Date.now()/DAY);
+ const wkly=[];for(let w=25;w>=0;w--){const end=now-w*7;const n=runs.reduce((s,r)=>s+Math.max(0,Math.min(r.to,end)-Math.max(r.from,end-6)+1),0);wkly.push([end,n])}
+ const feed=(m.feed||[]).slice(0,12);let lastDay='';
+ const feedRows=feed.map(f=>{const d=ymd(new Date(f[0]*1000));const o=ROADBY[f[1]]||(HP.src&&hpList().by[f[1]]);const head=d!==lastDay?`<div class="pfday">${fmt(parse(d))}</div>`:'';lastDay=d;
+  return head+`<div class="pfsolve"><a href="https://leetcode.com/problems/${f[1]}/" target="_blank" rel="noopener">${esc(f[2])}</a>${o&&o.d?` <span class="d d${o.d}">${DIFFW[o.d]}</span>`:''}${ROADBY[f[1]]?` <span class="chip">Week ${ROADBY[f[1]].w}</span>`:''}<a class="pfhelp small" href="#helper/${f[1]}" title="Open in the Solve helper">🧭</a></div>`}).join('');
+ v.innerHTML=`<div class="pfhero panel" style="--mc:${m.col}">
+  <div class="pfid">${av(m,'pfav')}<div><span class="eyebrow">${me?'Your profile':'Squad member'}</span><h2>${esc(m.name)}</h2><div class="small mut"><a href="https://leetcode.com/u/${encodeURIComponent(m.username)}/" target="_blank" rel="noopener">@${esc(m.username)} on LeetCode ↗</a>${m.ranking?` · global rank ${m.ranking.toLocaleString('en')}`:''}</div>
+  <div class="row" style="margin-top:12px;gap:8px"><button class="pri" data-pfshare="${esc(m.username)}">🔗 Share profile</button>${me?'':`<a class="btn" href="#${encodeURIComponent(SQ.me||'')}" ${SQ.me?'':'hidden'}>My profile</a>`}<a class="btn" href="#squad">Leaderboard</a></div></div></div>
+  <div class="pfring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" fill="none" stroke="var(--zone2)" stroke-width="10"/><circle cx="60" cy="60" r="52" fill="none" stroke="${m.col}" stroke-width="10" stroke-linecap="round" stroke-dasharray="${(C*frac).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 60 60)"/></svg><div><b>${m.total.all}</b><span>of 500</span></div></div></div>
+ ${m.error?`<p class="err">Last update failed: ${esc(m.error)}</p>`:''}
+ <div class="tiles pftiles">${[[m.total.E,'Easy'],[m.total.M,'Medium'],[m.total.H,'Hard'],[m.streak||0,'day streak'],[Math.max(m.maxStreak||0,m.streak||0),'best streak'],[m.wk.pts,`points this week · #${rankBy(x=>x.wk.pts)}`],[m.wins||0,'weeks won'],[m.rating||'–','contest rating']].map(t=>`<div class="tile"><b>${t[0]}</b><span>${t[1]}</span></div>`).join('')}</div>
+ <div class="g2 pfg">
+  <div class="panel"><h3>Race to 500</h3><p class="small" style="margin-top:0">${m.onGoal?`✅ On pace: ${m.total.all} solved, pace says ${m.goalExp} today.`:`${m.goalExp-m.total.all} behind pace today (${m.goalExp}).`} ${m.needPw?`Needs about <b>${m.needPw} a week</b> from now on.`:''}</p>
+   <div class="pfchartw"><svg id="pfChart" class="pfchart" role="img" aria-label="Solved total over time against the pace line to 500"></svg><div class="tip" id="pfTip" hidden></div></div>
+   <div class="pflegend small mut"><span><i style="background:${m.col}"></i>${esc(m.name)}</span><span><i class="dash"></i>Pace to 500 by 4 July</span></div><p class="small">${pfProjection(m)||'The projection appears after a few days of snapshots.'}</p></div>
+  <div class="panel"><h3>Topic strengths</h3>${pfTopics(m)}</div>
+ </div>
+ <div class="panel" style="margin-top:16px"><h3>Solve calendar</h3>${pfHeat(m)}</div>
+ <div class="g2 pfg">
+  <div class="panel"><h3>Streak history</h3><div class="pfstk"><div><b>${m.streak||0}</b><span>current</span></div><div><b>${Math.max(m.maxStreak||0,m.streak||0,best[0]?best[0].len:0)}</b><span>longest ever</span></div><div><b>${m.activeDays||0}</b><span>active days this year</span></div></div>
+   <h4 style="margin:14px 0 6px">Active days per week, last 26 weeks</h4><div class="pfweeks">${wkly.map(([e,n])=>`<i style="height:${Math.max(4,n/7*100)}%;${n?`background:${m.col}`:''}" title="Week ending ${pfDate(e)}: ${n} of 7 days"></i>`).join('')}</div>
+   ${best.length?`<h4 style="margin:14px 0 6px">Best runs in the last year</h4>${best.map((r,i)=>`<div class="pfrun"><span>${['🥇','🥈','🥉'][i]} <b>${r.len} day${r.len>1?'s':''}</b></span><span class="small mut">${pfDate(r.from)} to ${pfDate(r.to)}${r.to>=now-1?' · still going 🔥':''}</span></div>`).join('')}`:''}</div>
+  <div class="panel"><h3>Recent solves</h3>${feedRows||'<p class="small mut">No solves seen yet. They appear within an hour of an Accepted on LeetCode.</p>'}</div>
+ </div>
+ <div class="panel" style="margin-top:16px"><h3>Badges</h3>${badgeGrid(m)}</div>
+ <div class="panel" style="margin-top:16px"><h3>Roadmap by month</h3>${MONTHS.map(mo=>{const ps=P.filter(p=>p.w>=mo.w[0]&&p.w<=mo.w[1]);const s=ps.filter(p=>m.solved[p.slug]).length;return `<div class="wk"><a href="#m${mo.n}" style="color:inherit;text-decoration:none">Month ${mo.n}: ${esc(mo.title)}</a><div class="bar"><i style="width:${s/ps.length*100}%;background:${m.col}"></i></div><span class="mono small" style="text-align:right">${s}/${ps.length}</span></div>`}).join('')}
+ <p class="small mut" style="margin-top:10px">Tracked since ${esc(m.since||'–')}.</p></div>`;
+ requestAnimationFrame(()=>{pfGoalChart(m);const hw=v.querySelector('.pfheatw');if(hw)hw.scrollLeft=hw.scrollWidth})}
+document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.closest('[data-pfshare]');if(!b)return;const m=pfFind(b.dataset.pfshare);if(!m)return;const url=pfLink(m);
+ try{if(navigator.share){await navigator.share({title:m.name+' on '+(SQ.data.squadName||'the squad'),text:`${m.name}: ${m.total.all}/500 LeetCode problems`,url});return}await navigator.clipboard.writeText(url);b.textContent='✅ Link copied'}catch(_){b.textContent=url}setTimeout(()=>{b.textContent='🔗 Share profile'},2500)});
+window.addEventListener('resize',()=>{if(document.getElementById('v-profile').classList.contains('on')){const m=pfFind(PF.user);if(m)pfGoalChart(m)}});
 
 route();refresh();
 }
