@@ -121,7 +121,18 @@ function merge(cfgMember, data, prev) {
   if (m.history.length && m.history.at(-1)[0] === today) m.history[m.history.length - 1] = row;
   else m.history.push(row);
   // accepted problems: LeetCode only shows the last 20, so we keep everything we have ever seen
-  for (const s of data.recentAcSubmissionList || []) {
+  const recent = data.recentAcSubmissionList || [];
+  // Totals above always come from LeetCode's own counters, so all-time and points stay exact.
+  // Only the problem names can be missed (more than 20 accepted submissions between two checks).
+  // Count those, so the site can say so instead of silently under-counting the roadmap.
+  m.unseen = prev?.unseen || 0;
+  if (prev?.total && !prev.error && prev.updatedAt) {
+    const newUnique = new Set(recent.map((s) => s.titleSlug).filter((slug) => !prev.solved?.[slug])).size;
+    const gap = m.total.all - prev.total.all - newUnique;
+    if (gap > 0) { m.unseen += gap; m.unseenAt = today; }
+  }
+  if (prev?.unseenAt && !m.unseenAt) m.unseenAt = prev.unseenAt;
+  for (const s of recent) {
     const ts = +s.timestamp;
     const had = m.solved[s.titleSlug];
     if (!had || (had[0] && ts < had[0])) m.solved[s.titleSlug] = [ts, s.title];
