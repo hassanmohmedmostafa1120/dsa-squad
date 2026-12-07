@@ -242,13 +242,14 @@ nav.subtabs a[aria-current=page] small{color:inherit;opacity:.8}
  .hero,.howto{grid-template-columns:minmax(0,1fr)}
  .todo{grid-template-columns:auto minmax(0,1fr)}
  .todo .acts{grid-column:1/-1;justify-content:flex-start}
- .lb th:nth-child(4),.lb td:nth-child(4),.lb th:nth-child(8),.lb td:nth-child(8){display:none}
+ .lb th:nth-child(3),.lb td:nth-child(3),.lb th:nth-child(5),.lb td:nth-child(5),.lb th:nth-child(9),.lb td:nth-child(9){display:none}
  .lb .ebar{display:none}
  .lb .av{display:none}
- .lb th:nth-child(7),.lb td:nth-child(7){display:none}
- .lb td:nth-child(5) .small,.lb .who .small.mut{display:none}
- .lb td:nth-child(5) b{display:block}
- .lb[data-sort=month] :is(th,td):nth-child(4),.lb[data-sort=streak] :is(th,td):nth-child(7),.lb[data-sort=rating] :is(th,td):nth-child(8){display:table-cell}
+ .lb th:nth-child(8),.lb td:nth-child(8){display:none}
+ .lb td:nth-child(6) .small,.lb .who .small.mut{display:none}
+ .lb td:nth-child(6) b{display:block}
+ .lb[data-sort=day] :is(th,td):nth-child(3),.lb[data-sort=month] :is(th,td):nth-child(5),.lb[data-sort=streak] :is(th,td):nth-child(8),.lb[data-sort=rating] :is(th,td):nth-child(9){display:table-cell}
+ .lb[data-sort=day] :is(th,td):nth-child(4){display:none}
 }
 @media(max-width:1000px){.mcards{grid-template-columns:repeat(4,minmax(0,1fr))}.lab{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){.g2,.g3{grid-template-columns:minmax(0,1fr)}.strip .wrap{grid-template-columns:minmax(0,1fr)}.whead{grid-template-columns:minmax(0,1fr)}.whead .meta{text-align:left}}
@@ -1216,7 +1217,7 @@ function prep(data){
  const wkStart=ymd(started()?weekStart(curWeek()):mondayOf(today()));const mStart=ymd(addDays(today(),-29));
  data.members.forEach((m,i)=>{m.col=colOf(i);m.i=i;m.solved=m.solved||{};m.total=m.total||{all:0,E:0,M:0,H:0};
   m.road=Object.keys(m.solved).filter(s=>PSET[s]);m.roadN=m.road.length;
-  m.wk=delta(m,wkStart);m.mo=delta(m,mStart);m.allPts=m.total.E*PTS.E+m.total.M*PTS.M+m.total.H*PTS.H});
+  m.day=delta(m,ymd(today()));m.wk=delta(m,wkStart);m.mo=delta(m,mStart);m.allPts=m.total.E*PTS.E+m.total.M*PTS.M+m.total.H*PTS.H});
  data.champs=champions(data.members);data.members.forEach(m=>{m.wins=data.champs.filter(c=>c.top.some(t=>t[0]===m)).length;m.hours=solveHours(m,data.timezone);m.paceWeeks=paceWeeks(m);m.badges=badgesOf(m)});
  return data}
 // weekly champions: most points Monday to Sunday, from the daily snapshots
@@ -1236,7 +1237,7 @@ function champBanner(D){const M=D&&D.members||[];if(!M.length)return'';const c=D
  return `<div class="champ quiet"><div class="crown" aria-hidden="true">👑</div><div><b>Weekly champion</b><p class="small">Whoever earns the most points from Monday to Sunday is crowned here on Monday ${fmt(nextMonday())}. Easy 1, Medium 3, Hard 5.</p></div></div>`}
 function champConfetti(){const el=document.querySelector('#tdMain [data-champ]');if(!el||!document.getElementById('v-today').classList.contains('on'))return;let seen='';try{seen=localStorage.getItem('champSeen')||''}catch(e){}
  if(seen!==el.dataset.champ){try{localStorage.setItem('champSeen',el.dataset.champ)}catch(e){}const r=el.getBoundingClientRect();setTimeout(()=>confetti(r.left+60,r.top+40,160),300)}}
-const SORTS=[['week','This week',m=>m.wk.pts],['month','30 days',m=>m.mo.pts],['total','All time',m=>m.allPts],['road','Roadmap',m=>m.roadN],['streak','Streak',m=>m.streak||0],['rating','Contest',m=>m.rating||0]];
+const SORTS=[['day','Today',m=>m.day.pts],['week','This week',m=>m.wk.pts],['month','30 days',m=>m.mo.pts],['total','All time',m=>m.allPts],['road','Roadmap',m=>m.roadN],['streak','Streak',m=>m.streak||0],['rating','Contest',m=>m.rating||0]];
 function sqRender(){const D=SQ.data;
  if(!D||!D.members||!D.members.length){$('sqUpd').textContent='';$('sqBanner').innerHTML=`<div class="banner"><b>No squad data yet.</b> Add your LeetCode usernames to <code>friends.json</code>, then run the “Update squad data” workflow on GitHub (see the README). The roadmap tabs work already.</div>`;['sqTiles','sqTable','sqRace','sqFeed','sqMember','sqWk','sqHistLeg'].forEach(id=>$(id).innerHTML='');todayRender();hdrRender();return}
  const M=D.members;if(D.squadName){$('squadName').textContent=D.squadName;document.title=D.squadName+': 7-month LeetCode roadmap'}
@@ -1254,13 +1255,14 @@ function sqRender(){const D=SQ.data;
  $('sqSort').innerHTML=SORTS.map(s=>`<button data-sqs="${s[0]}" aria-pressed="${SQ.sort===s[0]}">${s[1]}</button>`).join('');
  const key=SORTS.find(s=>s[0]===SQ.sort)[2];const L=[...M].sort((a,b)=>key(b)-key(a)||b.allPts-a.allPts);
  const plus=n=>n>0?'+'+n:String(n);
- const medal=['🥇','🥈','🥉'];const unit={week:' pts',month:' pts',total:' pts',road:'/500',streak:' days',rating:''}[SQ.sort];
+ const medal=['🥇','🥈','🥉'];const unit={day:' pts',week:' pts',month:' pts',total:' pts',road:'/500',streak:' days',rating:''}[SQ.sort];
  const podOrder=L.length>=3?[1,0,2]:L.map((_,i)=>i);
  $('sqPodium').innerHTML=L.length>=2?podOrder.filter(i=>L[i]).map(i=>{const m=L[i];return `<div class="pod p${i+1}" data-sqm="${esc(m.username)}" role="button" tabindex="0"><div class="medal">${medal[i]}</div>${av(m)}<b>${esc(m.name)}</b><div class="v"><span data-count="${key(m)}">${key(m)}</span><small class="mut" style="font-size:13px">${unit}</small></div></div>`}).join(''):'';
  $('sqTable').dataset.sort=SQ.sort;
- $('sqTable').innerHTML=`<thead><tr><th class="n">#</th><th>Member</th><th class="n">This week</th><th class="n">30 days</th><th class="n">All time</th><th class="n">Roadmap</th><th class="n">Streak</th><th class="n">Contest</th></tr></thead><tbody>`+
+ $('sqTable').innerHTML=`<thead><tr><th class="n">#</th><th>Member</th><th class="n">Today</th><th class="n">This week</th><th class="n">30 days</th><th class="n">All time</th><th class="n">Roadmap</th><th class="n">Streak</th><th class="n">Contest</th></tr></thead><tbody>`+
  L.map((m,k)=>`<tr class="${m.username===SQ.me?'me':''}"><td class="n"><span class="rank">${k+1}</span></td>
  <td><div class="who" data-sqm="${esc(m.username)}" role="button" tabindex="0">${av(m)}<div><b>${esc(m.name)}</b>${badgeIcons(m)}${m.username===SQ.me?' <span class="chip b">you</span>':''}<br><span class="small mut">@${esc(m.username)}</span>${m.error?`<div class="err">Last update failed: ${esc(m.error)}</div>`:''}</div></div></td>
+ <td class="n"><b>${m.day.pts} pts</b><br><span class="small mut">${plus(m.day.all)} solved</span></td>
  <td class="n"><b>${m.wk.pts} pts</b><br><span class="small mut">${plus(m.wk.all)} solved</span></td>
  <td class="n"><b>${m.mo.pts} pts</b><br><span class="small mut">${plus(m.mo.all)} solved</span></td>
  <td class="n"><b>${m.total.all}</b><div class="ebar" style="margin-left:auto" title="${m.total.E} Easy, ${m.total.M} Medium, ${m.total.H} Hard">${['E','M','H'].map(d=>m.total[d]?`<i style="flex:${m.total[d]};background:var(--${d.toLowerCase()})"></i>`:'').join('')}</div><span class="small mut">${m.total.E} / ${m.total.M} / ${m.total.H}</span></td>
@@ -1400,7 +1402,8 @@ function todayRender(){
    ${extra?`<p class="small" data-goalhit="1" style="margin-top:12px">🎉 Goal reached for today. Feeling good? Next up: <a href="https://leetcode.com/problems/${extra.slug}/" target="_blank" rel="noopener">${esc(extra.title)}</a>.</p>`:''}
    <p class="small mut" style="margin-top:10px">Stuck for more than 20 minutes? Read the <a href="#method">How to study</a> page, or watch the idea animated in the <a href="#lab">Visual lab</a>.${catchUp>goal?` You have ${catchUp} problems from earlier weeks to catch up on.`:''}</p></div>
   <div class="plain"><h3>Squad today</h3>
-   ${M.length?(Object.keys(cnt).length?M.filter(m=>cnt[m.username]).sort((a,b)=>cnt[b.username]-cnt[a.username]).map(m=>`<div class="feed" style="grid-template-columns:auto minmax(0,1fr)">${av(m)}<span><b>${esc(m.name)}</b> solved ${cnt[m.username]} today</span></div>`).join(''):'<p class="mut small">Nobody has solved anything today yet. Be the first!</p>')
+   ${M.length?((()=>{const T=M.filter(m=>m.day&&m.day.pts>0).sort((a,b)=>b.day.pts-a.day.pts||b.day.all-a.day.all);const md=['🥇','🥈','🥉'];
+     return `<h4 style="margin:4px 0 6px">Today's top</h4>`+(T.length?T.slice(0,5).map((m,i)=>`<div class="feed" style="grid-template-columns:1.6em auto minmax(0,1fr) auto"><span>${md[i]||'<span class="rank" style="font-size:15px">'+(i+1)+'</span>'}</span>${av(m)}<b>${esc(m.name)}${m===me?' <span class="chip b">you</span>':''}</b><span class="small mono">${m.day.pts} pts · ${m.day.all}</span></div>`).join('')+`<p class="small mut" style="margin:6px 0 0">Resets at midnight. Updates every hour.</p>`:`<p class="mut small">Nobody has scored today yet. Be the first!${Object.keys(cnt).length?' (Some solves are in, but they re-solved old problems, which earn no points.)':''}</p>`)})())
    +`<h4 style="margin:18px 0 6px">Top this week</h4>${top3.map((m,i)=>`<div class="feed" style="grid-template-columns:1.5em auto minmax(0,1fr) auto"><span class="rank" style="font-size:16px">${i+1}</span>${av(m)}<b>${esc(m.name)}</b><span class="small mono">${m.wk.pts} pts</span></div>`).join('')}<p style="margin-top:12px"><a class="btn" href="#squad">See the full leaderboard</a></p>`
    :'<p class="mut small">No squad data yet. Once the site owner adds usernames, friends show up here.</p>'}
    ${me?`<p class="small mut" style="margin-top:14px">Not ${esc(me.name)}? <a href="#today" data-unskip="1">Switch</a></p>`:''}</div>
