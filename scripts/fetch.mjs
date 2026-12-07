@@ -5,6 +5,7 @@
 //
 //   node scripts/fetch.mjs          real update (needs internet access to leetcode.com)
 //   node scripts/fetch.mjs --demo   write made-up demo data (no network), to preview the site
+//   node scripts/fetch.mjs --problems   also force a fresh download of the full problem list
 //
 // No npm packages needed: Node 20+ has fetch built in.
 
@@ -31,6 +32,7 @@ try { old = JSON.parse(await readFile(OUT, 'utf8')); } catch { /* first run */ }
 const realList = (cfg.members || []).filter((m) => m.username && !/^your-|^friend-/i.test(m.username));
 if (!DEMO && !realList.length && old.demo) {
   console.log('friends.json still has the example usernames: keeping the demo data.');
+  await refreshProblems();
   process.exit(0);
 }
 if (old.demo && !DEMO) old = { members: [] }; // first real run throws demo data away
@@ -203,6 +205,85 @@ function demoMembers() {
   });
 }
 
+// ---------- full LeetCode problem list (for the Solve helper) ----------
+// Refreshed at most once a week into site/data/problems.json. Never fatal: if every
+// source fails, the old file (or none) is kept and the helper still works for the roadmap.
+// Compact format: { updatedAt, source, tags: [tagSlug...], q: [[id, slug, title, "E"|"M"|"H", paid 0/1, [tagIdx...], acRate]] }
+async function refreshProblems() {
+  const PFILE = new URL('site/data/problems.json', ROOT);
+  try {
+    const cur = JSON.parse(await readFile(PFILE, 'utf8'));
+    const age = Date.now() - Date.parse(cur.updatedAt);
+    if (age < 7 * 86400000 && cur.q?.length > 1000 && !process.argv.includes('--problems')) {
+      console.log(`problem list is ${Math.round(age / 86400000)} day(s) old: no refresh needed`);
+      return;
+    }
+  } catch { /* no file yet */ }
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  const H = {
+    'Content-Type': 'application/json', Origin: 'https://leetcode.com', Referer: 'https://leetcode.com/problemset/',
+    'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36',
+  };
+  const post = async (query, variables) => {
+    const res = await fetch('https://leetcode.com/graphql', { method: 'POST', headers: H, body: JSON.stringify({ query, variables }) });
+    const text = await res.text();
+    if (!res.ok) throw new Error(`HTTP ${res.status}: ${text.slice(0, 100)}`);
+    const j = JSON.parse(text);
+    if (j.errors?.length) throw new Error(j.errors[0].message);
+    return j.data;
+  };
+  const D = { EASY: 'E', MEDIUM: 'M', HARD: 'H', Easy: 'E', Medium: 'M', Hard: 'H', 1: 'E', 2: 'M', 3: 'H' };
+  const pages = async (fetchPage) => {
+    const all = []; const size = 100;
+    for (let skip = 0; skip < 6000; skip += size) {
+      let got;
+      for (let a = 1; a <= 3; a++) {
+        try { got = await fetchPage(skip, size); break; } catch (e) { if (a === 3) throw e; await wait(2000 * a); }
+      }
+      all.push(...got.rows);
+      if (!got.rows.length || all.length >= got.total) break;
+      await wait(400);
+    }
+    return all;
+  };
+  const sources = [
+    ['questionList', () => pages(async (skip, limit) => {
+      const d = await post(`query q($skip:Int,$limit:Int){questionList(categorySlug:"",limit:$limit,skip:$skip,filters:{}){totalNum data{questionFrontendId title titleSlug difficulty isPaidOnly acRate topicTags{slug}}}}`, { skip, limit });
+      const L = d.questionList;
+      return { total: L.totalNum, rows: L.data.map((x) => [x.questionFrontendId, x.titleSlug, x.title, D[x.difficulty], x.isPaidOnly, (x.topicTags || []).map((t) => t.slug), x.acRate]) };
+    })],
+    ['problemsetQuestionListV2', () => pages(async (skip, limit) => {
+      const d = await post(`query q($skip:Int,$limit:Int){problemsetQuestionListV2(categorySlug:"",limit:$limit,skip:$skip,filters:{filterCombineType:ALL}){totalLength hasMore questions{questionFrontendId title titleSlug difficulty paidOnly acRate topicTags{slug}}}}`, { skip, limit });
+      const L = d.problemsetQuestionListV2;
+      return { total: L.hasMore ? Infinity : skip + L.questions.length, rows: L.questions.map((x) => [x.questionFrontendId, x.titleSlug, x.title, D[x.difficulty], x.paidOnly, (x.topicTags || []).map((t) => t.slug), x.acRate]) };
+    })],
+    ['api/problems/all', async () => {
+      const res = await fetch('https://leetcode.com/api/problems/all/', { headers: H });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const j = await res.json();
+      return j.stat_status_pairs.map((p) => [String(p.stat.frontend_question_id), p.stat.question__title_slug, p.stat.question__title, D[p.difficulty.level], p.paid_only, [], p.stat.total_submitted ? (100 * p.stat.total_acs / p.stat.total_submitted) : null]);
+    }],
+  ];
+  for (const [name, run] of sources) {
+    try {
+      const rows = (await run()).filter((r) => r[1] && r[2] && r[3]);
+      if (rows.length < 1000) throw new Error(`only ${rows.length} problems`);
+      const tags = [...new Set(rows.flatMap((r) => r[5]))].sort();
+      const ti = Object.fromEntries(tags.map((t, i) => [t, i]));
+      const q = rows
+        .map((r) => [+r[0] || r[0], r[1], r[2], r[3], r[4] ? 1 : 0, r[5].map((t) => ti[t]), r[6] == null ? null : Math.round(r[6] * 10) / 10])
+        .sort((a, b) => (+a[0] || 1e9) - (+b[0] || 1e9));
+      await mkdir(new URL('site/data/', ROOT), { recursive: true });
+      await writeFile(PFILE, JSON.stringify({ updatedAt: new Date().toISOString(), source: name, tags, q }));
+      console.log(`wrote ${q.length} problems to site/data/problems.json (source: ${name})`);
+      return;
+    } catch (e) {
+      console.log(`problem list via ${name} failed: ${e.message}`);
+    }
+  }
+  console.log('::warning::Could not download the LeetCode problem list this time. The Solve helper still works for the roadmap.');
+}
+
 // ---------- main ----------
 const out = { updatedAt: new Date().toISOString(), squadName: cfg.squadName || 'DSA Squad', timezone: TZ, demo: DEMO, members: [] };
 if (DEMO) {
@@ -232,3 +313,4 @@ if (DEMO) {
 await mkdir(new URL('site/data/', ROOT), { recursive: true });
 await writeFile(OUT, JSON.stringify(out));
 console.log(`wrote ${out.members.length} members to site/data/squad.json`);
+if (!DEMO) await refreshProblems();
