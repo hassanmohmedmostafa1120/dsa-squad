@@ -2,14 +2,14 @@ name: Update squad data
 
 on:
   schedule:
-    - cron: "17 */2 * * *"   # every 2 hours (GitHub may start it a few minutes late)
-  workflow_dispatch:          # the "Run workflow" button
+    - cron: "17 * * * *"
+  workflow_dispatch:
   push:
-    branches: [main]          # editing friends.json or the site redeploys right away
+    branches: [main]
 
 permissions:
-  contents: write   # to save the new data back into the repository
-  pages: write      # to publish the site
+  contents: write
+  pages: write
   id-token: write
 
 concurrency:
