@@ -2,14 +2,14 @@ name: Update squad data
 
 on:
   schedule:
-    - cron: "17 * * * *"
-  workflow_dispatch:
+    - cron: "17 * * * *"     # every hour (GitHub may start it a few minutes late)
+  workflow_dispatch:          # the "Run workflow" button
   push:
-    branches: [main]
+    branches: [main]          # editing friends.json or the site redeploys right away
 
 permissions:
-  contents: write
-  pages: write
+  contents: write   # to save the new data back into the repository
+  pages: write      # to publish the site
   id-token: write
 
 concurrency:
@@ -36,7 +36,7 @@ jobs:
         run: |
           git config user.name "squad-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add site/data/squad.json
+          git add site/data/
           if git diff --cached --quiet; then
             echo "No changes"
           else
