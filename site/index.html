@@ -560,6 +560,8 @@ canvas.confetti{position:fixed;inset:0;pointer-events:none;z-index:50}
  .pfbar{grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 3em;font-size:13px}
  .pfchart{height:200px}
 }
+.rfbtn{min-height:30px;padding:2px 10px;font-size:13px;margin-left:6px;vertical-align:middle}
+.rfline{display:flex;align-items:center;justify-content:flex-end;gap:4px;margin:0 0 10px}
 </style>
 </head>
 <body>
@@ -1386,11 +1388,27 @@ function champBanner(D){const M=D&&D.members||[];if(!M.length)return'';const c=D
 function champConfetti(){const el=document.querySelector('#tdMain [data-champ]');if(!el||!document.getElementById('v-today').classList.contains('on'))return;let seen='';try{seen=localStorage.getItem('champSeen')||''}catch(e){}
  if(seen!==el.dataset.champ){try{localStorage.setItem('champSeen',el.dataset.champ)}catch(e){}const r=el.getBoundingClientRect();setTimeout(()=>confetti(r.left+60,r.top+40,160),300)}}
 const SORTS=[['day','Today',m=>m.day.pts],['week','This week',m=>m.wk.pts],['month','30 days',m=>m.mo.pts],['total','Goal 500',m=>m.total.all],['road','Roadmap',m=>m.roadN],['streak','Streak',m=>m.streak||0],['rating','Contest',m=>m.rating||0]];
+// warns when the data is stale: the hourly job stopped, or LeetCode refused some or all members
+function healthNote(D){if(!D||D.demo||!D.members||!D.members.length)return'';const M=D.members;const h=(Date.now()-Date.parse(D.updatedAt))/36e5;const out=[];
+ if(h>3)out.push(`<b>⚠️ No update for ${Math.round(h)} hours.</b> The hourly GitHub job has stopped or is failing. Hassan: open the repository's <b>Actions</b> tab and look at the latest “Update squad data” run.`);
+ const bad=M.filter(m=>m.error);const okT=Math.max(0,...M.map(m=>Date.parse(m.updatedAt)||0));
+ if(bad.length===M.length)out.push(`<b>⚠️ LeetCode refused the last check for everyone</b>, so these numbers are from ${okT?ago(okT/1000):'an earlier run'}. The site keeps trying every hour.`);
+ else if(bad.length)out.push(`<b>⚠️ Couldn't load ${bad.map(m=>esc(m.name)).join(', ')}</b> at the last check (${esc(bad[0].error.split(' (')[0])}). If this stays, check the username in friends.json.`);
+ return out.map(t=>`<div class="banner">${t}</div>`).join('')}
+// Refresh: reloads the newest data the site has. Starting a new LeetCode check needs GitHub access,
+// so that part is a link for the site owner (a token must never sit in this public page).
+const ghRepo=()=>{const m=location.hostname.match(/^([\w-]+)\.github\.io$/i);if(!m)return null;const seg=location.pathname.split('/').filter(Boolean)[0];return `https://github.com/${m[1]}/${seg||m[1]+'.github.io'}`};
+const refreshBtn=()=>`<button class="rfbtn" data-refresh title="Load the newest numbers">🔄 Refresh</button>`;
+async function doRefresh(btn){const before=SQ.data&&SQ.data.updatedAt;btn.disabled=true;btn.textContent='⏳ Checking…';await sqLoad();
+ const D=SQ.data;const same=D&&D.updatedAt===before;const repo=ghRepo();const ageMin=D?Math.round((Date.now()-Date.parse(D.updatedAt))/6e4):0;
+ showToast(`<b>${same?'You already have the newest numbers.':'Updated with new numbers!'}</b><p class="small" style="margin:6px 0 0">The site checks LeetCode every 30 to 60 minutes; the last check was ${ago(Date.parse(D.updatedAt)/1000)}. A solve shows up at the next check.${repo?` <br>Site owner: <a href="${repo}/actions/workflows/update.yml" target="_blank" rel="noopener">check LeetCode right now on GitHub ↗</a> (press “Run workflow”, then Refresh again in 2 minutes).`:''}</p>`)}
+function showToast(html){let t=document.getElementById('toast');if(!t){t=document.createElement('div');t.id='toast';t.className='toast';t.setAttribute('role','status');document.body.appendChild(t)}t.innerHTML=`<button class="iconbtn" data-toastx aria-label="Close" style="float:right">✕</button>${html}`;t.classList.add('show');clearTimeout(showToast.t);showToast.t=setTimeout(()=>t.classList.remove('show'),12000)}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-refresh]');if(b){doRefresh(b);return}if(e.target.closest&&e.target.closest('[data-toastx]'))document.getElementById('toast').classList.remove('show')});
 function sqRender(){const D=SQ.data;
  if(!D||!D.members||!D.members.length){$('sqUpd').textContent='';$('sqBanner').innerHTML=`<div class="banner"><b>No squad data yet.</b> Add your LeetCode usernames to <code>friends.json</code>, then run the “Update squad data” workflow on GitHub (see the README). The roadmap tabs work already.</div>`;['sqTiles','sqTable','sqRace','sqFeed','sqMember','sqWk','sqHistLeg'].forEach(id=>$(id).innerHTML='');todayRender();hdrRender();return}
  const M=D.members;if(D.squadName){$('squadName').textContent=D.squadName;document.title=D.squadName+': 7-month LeetCode roadmap'}
  $('sqBanner').innerHTML=D.demo?`<div class="banner"><b>Demo data.</b> These members are made up so you can see the site working. Put your real usernames in <code>friends.json</code> and run the workflow, and the demo data is replaced.</div>`:'';
- $('sqUpd').textContent=`Updated ${ago(Date.parse(D.updatedAt)/1000)} · ${M.length} members · refreshes every hour`;
+ $('sqUpd').innerHTML=`Checked LeetCode ${ago(Date.parse(D.updatedAt)/1000)} · ${M.length} members ${refreshBtn()}`;$('sqBanner').innerHTML+=healthNote(D);
  // me selector
  $('sqMe').innerHTML='<option value="">(choose)</option>'+M.map(m=>`<option value="${esc(m.username)}"${m.username===SQ.me?' selected':''}>${esc(m.name)}</option>`).join('');
  const me=M.find(m=>m.username===SQ.me);
@@ -1537,7 +1555,7 @@ function todayRender(){
  const C=2*Math.PI*40;const anyToday=doneT.length>0||!!(me&&(me.feed||[]).some(f=>f[0]>=startOfToday()));
  const todayFeed=M.flatMap(m=>(m.feed||[]).filter(f=>f[0]>=startOfToday()).map(f=>m));const cnt={};todayFeed.forEach(m=>cnt[m.username]=(cnt[m.username]||0)+1);
  const top3=[...M].sort((a,b)=>b.wk.pts-a.wk.pts).slice(0,3);const myRank=me?[...M].sort((a,b)=>b.wk.pts-a.wk.pts).indexOf(me)+1:0;
- $('tdMain').innerHTML=weekTop(D)+`<div class="hero">
+ $('tdMain').innerHTML=healthNote(D)+`<div class="rfline small mut">Squad numbers from ${ago(Date.parse(D.updatedAt)/1000)} ${refreshBtn()}</div>`+weekTop(D)+`<div class="hero">
   <div class="hello"><span class="eyebrow"><i></i>${new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})} · Week ${cw} of 30</span><h2 style="margin-top:14px">${greet()}${me?`, <span class="grad-t">${name}</span>`:''}</h2><p class="lead">${status}</p>
   ${me?`<div class="statrow"><span class="stat">🔥 <b>${me.streak||0}</b> day streak</span><span class="stat">🏆 <b>${myRank?'#'+myRank:'–'}</b> this week</span><span class="stat">🗺️ <b>${myRoad}</b> roadmap</span></div>`:'<p class="small"><a href="#today" data-unskip="1">Pick your name</a> to see your own progress and the squad.</p>'}</div>
   ${(()=>{const val=me?me.total.all:myRoad,of=500,p=Math.min(1,val/of);return `<div class="panel ring"><svg viewBox="0 0 100 100" role="img" aria-label="${val} of ${of}"><defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b5cf6"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs><circle cx="50" cy="50" r="40" fill="none" stroke="var(--zone2)" stroke-width="10"/>${p>0?`<circle cx="50" cy="50" r="40" fill="none" stroke="url(#rg)" stroke-width="10" stroke-linecap="round" stroke-dasharray="${C*p} ${C}" transform="rotate(-90 50 50)"/>`:''}<text x="50" y="52" text-anchor="middle" style="font:700 24px 'Space Grotesk',sans-serif;fill:var(--ink)">${val}</text><text x="50" y="68" text-anchor="middle" style="font:500 11px Inter,sans-serif;fill:var(--mut)">of 500</text></svg>
