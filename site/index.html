@@ -562,6 +562,23 @@ canvas.confetti{position:fixed;inset:0;pointer-events:none;z-index:50}
 }
 .rfbtn{min-height:30px;padding:2px 10px;font-size:13px;margin-left:6px;vertical-align:middle}
 .rfline{display:flex;align-items:center;justify-content:flex-end;gap:4px;margin:0 0 10px}
+.lcst .pill{white-space:nowrap}
+
+/* ---------- solved status chips ---------- */
+.stx{display:inline-flex;align-items:center;gap:6px;padding:4px 11px 4px 8px;border-radius:999px;font-size:13px;font-weight:650;white-space:nowrap;line-height:1.3}
+.stx svg{width:15px;height:15px;flex:none}
+.stx.ok{color:#0c3b2c;background:linear-gradient(135deg,#5ef0b4,#2fd4c9);box-shadow:0 2px 10px rgba(47,212,170,.28)}
+:root[data-theme=light] .stx.ok{color:#04382a}
+.stx.no{color:var(--mut);border:1.5px dashed color-mix(in srgb,var(--mut) 55%,transparent);background:transparent;padding:3px 11px 3px 9px}
+.stx.no i{width:9px;height:9px;border-radius:50%;border:2px solid currentColor;flex:none}
+.pt tr.done td{background:color-mix(in srgb,#2fd4aa 6%,transparent)}
+.pt tr.done td:first-child{box-shadow:inset 3px 0 0 #2fd4aa}
+.todo .meta2{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px}
+.todo.done{background:color-mix(in srgb,#2fd4aa 7%,transparent);box-shadow:inset 3px 0 0 #2fd4aa}
+.todo.done .num{background:linear-gradient(135deg,#5ef0b4,#2fd4c9);color:#0c3b2c}
+.todo.done .num svg{width:18px;height:18px}
+.todo.done .tt{text-decoration:none;color:var(--mut)}
+@media(max-width:760px){.todo .acts>.btn{flex:1;justify-content:center;white-space:nowrap}.hide-s{display:none}.todo{gap:10px}.todo .num{width:30px;height:30px;font-size:14px}.todo .meta2{gap:6px}}
 </style>
 </head>
 <body>
@@ -901,8 +918,8 @@ class MinHeap {
 
 <section class="view" id="v-tracker">
   <h2 id="trTitle">Progress tracker</h2>
-  <p class="mut small">Saved in this browser only. Use the backup box at the bottom to move your progress to another device.</p>
-  <div class="note small" id="syncBox" style="margin-top:10px"><b>Sync from LeetCode:</b> mark the roadmap problems the squad tracker has seen you solve. <button id="syncGo" style="margin-left:8px">Sync my solved problems</button> <span id="syncMsg" class="mut"></span></div>
+  <p class="mut small">Solved status comes from LeetCode. Reviews and C++/JS marks are saved in this browser; use the backup box at the bottom to move them.</p>
+  <div class="note small" id="syncBox" style="margin-top:10px"><b>Automatic:</b> a problem turns ✅ when LeetCode shows you solved it (checked every 30 to 60 minutes). It then comes back for review after 1, 3, 7, 14 and 30 days. <span id="syncMsg" class="mut"></span></div>
   <div class="tiles sec" id="trTiles"></div>
   <div class="grid g2 sec">
     <div class="plain"><h3>Review queue: due today</h3><p class="small mut">Spaced repetition at 1, 3, 7, 14 and 30 days. Re-solve from a blank editor, then mark the result.</p><div id="dueList"></div></div>
@@ -911,7 +928,7 @@ class MinHeap {
       <div class="timer" id="mockT" aria-live="polite">45:00</div><div id="mockList"></div></div>
   </div>
   <div class="grid g2 sec">
-    <div class="plain"><h3>By difficulty</h3><div id="diffBars"></div><h3 style="margin-top:18px">By how you solved it</h3><div id="howBars"></div><h3 style="margin-top:18px">Languages</h3><div id="langBars"></div></div>
+    <div class="plain"><h3>By difficulty</h3><div id="diffBars"></div><h3 style="margin-top:18px">Languages</h3><div id="langBars"></div></div>
     <div class="plain"><h3>Topics</h3><p class="small mut">A topic counts as mastered at 80% of its core problems understood.</p><div id="topicBars"></div></div>
   </div>
   <div class="sec plain"><h3>Backup</h3><div class="row"><button id="bkOut">Show my data</button><button id="bkCopy">Copy</button><button id="bkIn">Load from box</button><span class="small mut" id="bkMsg"></span></div><textarea id="bkTxt" aria-label="Backup data" style="margin-top:10px" placeholder="Your progress as text appears here. Paste a backup here and press Load."></textarea></div>
@@ -1117,8 +1134,14 @@ const save=()=>{try{localStorage.setItem('dsa7plan',JSON.stringify(S))}catch(e){
 const st=slug=>S.p[slug]||{};
 const SOLVED=['alone','hint','edit'];
 const INT=[1,3,7,14,30];
-const isSub=o=>SOLVED.includes(st(o.slug).s);
-const isUnd=o=>{const x=st(o.slug);return x.s==='alone'||(SOLVED.includes(x.s)&&(x.ok||0)>=1)};
+let LCME=null; // the member picked in "I am"; set by the squad code
+const lcAt=slug=>LCME&&LCME.solved&&LCME.solved[slug]?(LCME.solved[slug][0]||1):0; // 1 = solved before tracking (date unknown)
+const isSub=o=>!!lcAt(o.slug);
+const CHECK='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const stxChip=(t,label)=>t?`<span class="stx ok">${CHECK}${label||('Solved'+(t>1?' · '+fmt(new Date(t*1000)):''))}</span>`:`<span class="stx no"><i></i>${label||'Not yet'}</span>`;
+const isUnd=o=>isSub(o)&&(st(o.slug).ok||0)>=1;
+// every LeetCode solve starts a review schedule (1, 3, 7, 14, 30 days after the solve)
+function lcSync(){if(!LCME)return;let ch=0,k=0;P.forEach(p=>{const t=lcAt(p.slug);if(!t)return;const x=S.p[p.slug]||{};if(x.lc===LCME.username)return;x.lc=LCME.username;if(t<2){S.p[p.slug]=x;ch++;return}const d=new Date(t*1000);x.d=ymd(d);x.ok=0;x.st=0;let due=addDays(d,INT[0]);if(due<today()){due=addDays(today(),Math.floor(k/4));k++}x.due=ymd(due);S.p[p.slug]=x;ch++});if(ch)save()}
 function setStatus(slug,v){const x=S.p[slug]||{};const was=x.s;x.s=v;
  if(SOLVED.includes(v)&&!SOLVED.includes(was)){x.d=ymd(today());x.ok=0;x.st=v==='alone'?1:0;x.due=ymd(addDays(today(),INT[x.st]))}
  if(!SOLVED.includes(v)){delete x.due}
@@ -1154,7 +1177,7 @@ function weekHTML(w){const M=WEEKMETA[w];const ps=WK[w];
  <div class="meta mono">${fmt(weekStart(w))} – ${fmt(addDays(weekStart(w),6))}<br>${ps.length} problems<br><span id="wprog${w}"></span></div></div>
  <div class="scroll"><table class="pt stack"><thead><tr><th class="n">#</th><th>Problem</th><th>Level</th><th>Pattern</th><th>Why here</th><th>Status</th><th>Code</th></tr></thead><tbody>
  ${ps.map((p,i)=>`<tr data-s="${p.slug}"><td class="n" data-l="#">${i+1}</td><td class="ti" data-l=""><a href="https://leetcode.com/problems/${p.slug}/" target="_blank" rel="noopener">${esc(p.title)}</a><br>${flagChips(p.f)}<span class="sqb" data-sqb="${p.slug}"></span></td><td data-l="Level"><span class="d d${p.d}">${{E:'Easy',M:'Medium',H:'Hard'}[p.d]}</span></td><td data-l="Pattern">${esc(p.pat)}</td><td data-l="Why here" class="small">${esc(p.why)}</td>
- <td data-l="Status"><select aria-label="Status of ${esc(p.title)}" data-st="${p.slug}"><option value="">Not started</option><option value="tried">Attempted</option><option value="alone">Solved alone</option><option value="hint">Solved with hint</option><option value="edit">Needed editorial</option></select></td>
+ <td data-l="Status"><span class="lcst" data-lcst="${p.slug}">–</span></td>
  <td data-l="Code"><div class="lang"><button data-lg="c" data-s2="${p.slug}" aria-pressed="false">C++</button><button data-lg="j" data-s2="${p.slug}" aria-pressed="false">JS</button></div></td></tr>`).join('')}
  </tbody></table></div></div>`}
 document.getElementById('months').innerHTML=MONTHS.map(monthHTML).join('');
@@ -1294,28 +1317,26 @@ document.getElementById('cbC').onclick=()=>setLang('c');document.getElementById(
 vSel('two');
 // ---------- tracker ----------
 function bars(rows){return rows.map(r=>`<div class="wk"><span>${r[0]}</span><div class="bar">${r[2].map(s=>`<i style="width:${r[1]?s[0]/r[1]*100:0}%;background:${s[1]}"></i>`).join('')}</div><span class="mono small" style="text-align:right">${r[3]}</span></div>`).join('')}
-function refresh(){
+function refresh(){lcSync();
  const sub=P.filter(isSub),und=P.filter(isUnd);const cnt=s=>P.filter(p=>st(p.slug).s===s).length;
  const dueN=P.filter(p=>{const x=st(p.slug);return x.due&&x.due<=ymd(today())}).length;
  const cw=curWeek();const planned=P.filter(p=>p.w<cw).length;
  document.getElementById('kpis').innerHTML=`<div class="kpi"><b>${sub.length}</b><span>submitted of 500</span></div><div class="kpi"><b>${und.length}</b><span>understood</span></div><div class="kpi"><b>${dueN}</b><span>reviews due</span></div><div class="kpi"><b>${started()?'Wk '+cw:'7 Dec'}</b><span>${started()?esc(WEEKMETA[cw][0]):'start date'}</span></div>`;
- document.getElementById('trTitle').textContent=started()?`Week ${cw}: you have submitted ${sub.length} and understood ${und.length}; the plan expected ${planned} by now`:`Progress tracker: the plan starts Monday 7 December`;
- document.getElementById('trTiles').innerHTML=[[P.filter(p=>st(p.slug).s).length,'Attempted'],[cnt('alone'),'Solved alone'],[cnt('hint'),'With hint'],[cnt('edit'),'Needed editorial'],[cnt('tried')+P.filter(p=>{const x=st(p.slug);return SOLVED.includes(x.s)&&!isUnd(p)}).length,'Need revision'],[und.length,'Understood'],[P.filter(p=>st(p.slug).c).length,'Written in C++'],[P.filter(p=>st(p.slug).j).length,'Written in JS']].map(t=>`<div class="tile"><b>${t[0]}</b><span>${t[1]}</span></div>`).join('');
+ document.getElementById('trTitle').textContent=started()?`Week ${cw}: you have solved ${sub.length} roadmap problems and reviewed ${und.length}; the plan expected ${planned} by now`:`Progress tracker: the plan starts Monday 7 December`;
+ document.getElementById('trTiles').innerHTML=[[sub.length,'roadmap solved'],[sub.filter(p=>p.d==='E').length,'Easy'],[sub.filter(p=>p.d==='M').length,'Medium'],[sub.filter(p=>p.d==='H').length,'Hard'],[dueN,'reviews due'],[und.length,'Understood (reviewed)'],[P.filter(p=>st(p.slug).c).length,'Written in C++'],[P.filter(p=>st(p.slug).j).length,'Written in JS']].map(t=>`<div class="tile"><b>${t[0]}</b><span>${t[1]}</span></div>`).join('');
  document.getElementById('diffBars').innerHTML=bars(['E','M','H'].map(d=>{const all=P.filter(p=>p.d===d),s=all.filter(isSub).length;return [{E:'Easy',M:'Medium',H:'Hard'}[d],all.length,[[s,`var(--${d.toLowerCase()})`]],`${s}/${all.length}`]}));
- document.getElementById('howBars').innerHTML=bars([['Solved alone',cnt('alone'),'var(--ok)'],['With hint',cnt('hint'),'var(--m)'],['Editorial',cnt('edit'),'var(--h)'],['Attempted',cnt('tried'),'var(--mut)']].map(r=>[r[0],Math.max(1,sub.length+cnt('tried')),[[r[1],r[2]]],r[1]]));
  const bothN=P.filter(p=>p.f.includes('b')).length;
  document.getElementById('langBars').innerHTML=bars([['C++ (all)',500,P.filter(p=>st(p.slug).c).length],['JS (“both” set)',bothN,P.filter(p=>p.f.includes('b')&&st(p.slug).j).length]].map(r=>[r[0],r[1],[[r[2],'var(--co)']],`${r[2]}/${r[1]}`]));
  document.getElementById('topicBars').innerHTML=Object.keys(WK).map(w=>{const ps=WK[w],cr=ps.filter(p=>!p.f.includes('s')),u=cr.filter(isUnd).length,s=ps.filter(isSub).length;const mast=cr.length&&u/cr.length>=.8;
   return `<div class="wk"><a href="#m${monthOf(+w).n}" data-wk="${w}" style="text-decoration:none;color:inherit">${w}. ${esc(WEEKMETA[w][0])}${mast?' ✓':''}</a><div class="bar"><i style="width:${u/ps.length*100}%;background:var(--ok)"></i><i style="width:${(s-u)/ps.length*100}%;background:var(--m)"></i></div><span class="mono small" style="text-align:right">${s}/${ps.length}</span></div>`}).join('');
  const due=P.filter(p=>{const x=st(p.slug);return x.due&&x.due<=ymd(today())}).sort((a,b)=>st(a.slug).due<st(b.slug).due?-1:1);
- document.getElementById('dueList').innerHTML=due.length?due.slice(0,12).map(p=>`<div class="due"><div><a href="https://leetcode.com/problems/${p.slug}/" target="_blank" rel="noopener"><b>${esc(p.title)}</b></a> <span class="d d${p.d}">${p.d}</span><br><span class="small mut">${esc(p.pat)} · week ${p.w} · ${{alone:'solved alone',hint:'with hint',edit:'editorial',tried:'attempted'}[st(p.slug).s]||''}</span></div><div class="row"><button data-rv="ok" data-s3="${p.slug}">Clean</button><button data-rv="no" data-s3="${p.slug}">Struggled</button></div></div>`).join('')+(due.length>12?`<p class="small mut">+${due.length-12} more after these.</p>`:''):`<p class="mut">Nothing due today. ${sub.length?'Come back tomorrow, or re-solve a “Needed editorial” problem.':'Solve and log your first problem; it will appear here for review.'}</p>`;
+ document.getElementById('dueList').innerHTML=due.length?due.slice(0,12).map(p=>`<div class="due"><div><a href="https://leetcode.com/problems/${p.slug}/" target="_blank" rel="noopener"><b>${esc(p.title)}</b></a> <span class="d d${p.d}">${p.d}</span><br><span class="small mut">${esc(p.pat)} · week ${p.w} · ${'solved '+fmt(parse(st(p.slug).d||ymd(today())))}</span></div><div class="row"><button data-rv="ok" data-s3="${p.slug}">Clean</button><button data-rv="no" data-s3="${p.slug}">Struggled</button></div></div>`).join('')+(due.length>12?`<p class="small mut">+${due.length-12} more after these.</p>`:''):`<p class="mut">Nothing due today. ${sub.length?'Come back tomorrow, or re-solve a “Needed editorial” problem.':'Solve and log your first problem; it will appear here for review.'}</p>`;
  // month tables
- document.querySelectorAll('select[data-st]').forEach(s=>{const v=st(s.dataset.st).s||'';if(s.value!==v)s.value=v;s.closest('tr').classList.toggle('done',SOLVED.includes(v))});
+ document.querySelectorAll('[data-lcst]').forEach(el=>{const t=lcAt(el.dataset.lcst);el.innerHTML=!LCME?'<a href="#today" class="small">Pick your name</a>':stxChip(t);el.title=LCME?(t?LCME.name+' solved it on LeetCode':'Not solved by '+LCME.name+' yet'):'';el.closest('tr').classList.toggle('done',!!t)});
  document.querySelectorAll('button[data-lg]').forEach(b=>b.setAttribute('aria-pressed',!!st(b.dataset.s2)[b.dataset.lg]));
  for(const w in WK){const el=document.getElementById('wprog'+w);if(el){const s=WK[w].filter(isSub).length;el.textContent=`${s}/${WK[w].length} done`}}
- MONTHS.forEach(m=>{const ps=P.filter(p=>p.w>=m.w[0]&&p.w<=m.w[1]);document.getElementById('mprog'+m.n).textContent=`${ps.filter(isSub).length} submitted · ${ps.filter(isUnd).length} understood`});
+ MONTHS.forEach(m=>{const ps=P.filter(p=>p.w>=m.w[0]&&p.w<=m.w[1]);document.getElementById('mprog'+m.n).textContent=`${ps.filter(isSub).length} solved · ${ps.filter(isUnd).length} reviewed`});
  drawClimb()}
-document.addEventListener('change',e=>{const s=e.target.closest('select[data-st]');if(s)setStatus(s.dataset.st,s.value)});
 document.addEventListener('click',e=>{
  const b=e.target.closest('button[data-lg]');if(b){const x=S.p[b.dataset.s2]||{};x[b.dataset.lg]=!x[b.dataset.lg];S.p[b.dataset.s2]=x;save();refresh();return}
  const r=e.target.closest('button[data-rv]');if(r){const x=S.p[r.dataset.s3];if(!x)return;if(r.dataset.rv==='ok'){x.ok=(x.ok||0)+1;if(x.s==='tried')x.s='alone';x.st=Math.min((x.st||0)+1,5);x.due=x.st>=5?null:ymd(addDays(today(),INT[x.st]));if(!x.due)delete x.due}else{x.st=0;x.due=ymd(addDays(today(),1))}save();refresh();return}
@@ -1404,7 +1425,7 @@ async function doRefresh(btn){const before=SQ.data&&SQ.data.updatedAt;btn.disabl
  showToast(`<b>${same?'You already have the newest numbers.':'Updated with new numbers!'}</b><p class="small" style="margin:6px 0 0">The site checks LeetCode every 30 to 60 minutes; the last check was ${ago(Date.parse(D.updatedAt)/1000)}. A solve shows up at the next check.${repo?` <br>Site owner: <a href="${repo}/actions/workflows/update.yml" target="_blank" rel="noopener">check LeetCode right now on GitHub ↗</a> (press “Run workflow”, then Refresh again in 2 minutes).`:''}</p>`)}
 function showToast(html){let t=document.getElementById('toast');if(!t){t=document.createElement('div');t.id='toast';t.className='toast';t.setAttribute('role','status');document.body.appendChild(t)}t.innerHTML=`<button class="iconbtn" data-toastx aria-label="Close" style="float:right">✕</button>${html}`;t.classList.add('show');clearTimeout(showToast.t);showToast.t=setTimeout(()=>t.classList.remove('show'),12000)}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-refresh]');if(b){doRefresh(b);return}if(e.target.closest&&e.target.closest('[data-toastx]'))document.getElementById('toast').classList.remove('show')});
-function sqRender(){const D=SQ.data;
+function sqRender(){const D=SQ.data;LCME=(D&&D.members&&D.members.find(m=>m.username===SQ.me))||null;refresh();
  if(!D||!D.members||!D.members.length){$('sqUpd').textContent='';$('sqBanner').innerHTML=`<div class="banner"><b>No squad data yet.</b> Add your LeetCode usernames to <code>friends.json</code>, then run the “Update squad data” workflow on GitHub (see the README). The roadmap tabs work already.</div>`;['sqTiles','sqTable','sqRace','sqFeed','sqMember','sqWk','sqHistLeg'].forEach(id=>$(id).innerHTML='');todayRender();hdrRender();return}
  const M=D.members;if(D.squadName){$('squadName').textContent=D.squadName;document.title=D.squadName+': 7-month LeetCode roadmap'}
  $('sqBanner').innerHTML=D.demo?`<div class="banner"><b>Demo data.</b> These members are made up so you can see the site working. Put your real usernames in <code>friends.json</code> and run the workflow, and the demo data is replaced.</div>`:'';
@@ -1500,9 +1521,6 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('keydown',e=>{const m=e.target.closest&&e.target.closest('[data-sqm]');if(m&&(e.key==='Enter'||e.key===' ')){e.preventDefault();m.click()}});
 $('sqMe').addEventListener('change',e=>{SQ.me=e.target.value;try{localStorage.setItem('squadMe',SQ.me)}catch(_){}if(SQ.me)SQ.sel=SQ.me;sqRender()});
-$('syncGo').onclick=()=>{const me=SQ.data&&SQ.data.members.find(m=>m.username===SQ.me);if(!me){$('syncMsg').textContent='Pick who you are on the Squad tab first.';return}
- let n=0;for(const slug of me.road){const x=S.p[slug]||{};if(SOLVED.includes(x.s))continue;const ts=me.solved[slug][0];x.s='alone';x.d=ts?ymd(new Date(ts*1000)):ymd(today());x.ok=0;x.st=1;x.due=ymd(addDays(today(),3));S.p[slug]=x;n++}
- save();refresh();$('syncMsg').textContent=n?`Marked ${n} problem${n>1?'s':''} as “Solved alone”. Change any you solved with a hint or the editorial.`:'Already up to date.'};
 window.addEventListener('resize',()=>{if(SQ.data)drawHist()});
 window.addEventListener('hashchange',()=>{if(location.hash==='#squad'||location.hash===''||location.hash==='#')setTimeout(()=>SQ.data&&drawHist(),0)});
 sqLoad();setInterval(sqLoad,10*60*1000);
@@ -1511,7 +1529,7 @@ const skipped=()=>{try{return localStorage.getItem('squadSkip')==='1'}catch(e){r
 const meMember=()=>SQ.data&&SQ.data.members.find(m=>m.username===SQ.me);
 const startOfToday=()=>today().getTime()/1000;
 const solvedByMe=(p,me)=>isSub(p)||!!(me&&me.solved[p.slug]);
-const solvedToday=(p,me)=>{const x=st(p.slug);if(SOLVED.includes(x.s)&&x.d===ymd(today()))return true;const s=me&&me.solved[p.slug];return !!(s&&s[0]>=startOfToday())};
+const solvedToday=(p,me)=>{const s=me&&me.solved[p.slug];return !!(s&&s[0]>=startOfToday())};
 const DIFFW={E:'Easy',M:'Medium',H:'Hard'};
 function greet(){const h=new Date().getHours();return h<5?'Up late':h<12?'Good morning':h<18?'Good afternoon':'Good evening'}
 function hdrRender(){const me=meMember();const el=$('hdrMe');if(!el)return;
@@ -1548,10 +1566,10 @@ function todayRender(){
   :`Week ${cw} of 30: <b>${esc(WEEKMETA[cw][0])}</b>. ${me?'You\'re on pace for 500. Nice work.':'Here are the next roadmap problems.'}`;
  const whoSolved=p=>M.filter(m=>m.solved&&m.solved[p.slug]&&m!==me);
  const todoRow=(p,i)=>{const d=solvedToday(p,me)||solvedByMe(p,me);const w=whoSolved(p);
-  return `<div class="todo${d?' done':''}"><span class="num">${d?'✓':i+1}</span><div><a class="tt" href="https://leetcode.com/problems/${p.slug}/" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">${esc(p.title)}</a>
-  <div class="small mut" style="margin-top:3px"><span class="d d${p.d}">${DIFFW[p.d]}</span> · ${esc(p.pat)}${p.w<cw?` · <span class="pill bad">from week ${p.w}</span>`:''}</div>
+  return `<div class="todo${d?' done':''}"><span class="num">${d?CHECK:i+1}</span><div><a class="tt" href="https://leetcode.com/problems/${p.slug}/" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">${esc(p.title)}</a>
+  <div class="meta2 small mut">${d?stxChip(1,solvedToday(p,me)?'Solved today 🎉':'Solved'):stxChip(0,'Not solved yet')}<span class="d d${p.d}">${DIFFW[p.d]}</span><span>${esc(p.pat)}</span>${p.w<cw?`<span class="pill bad">from week ${p.w}</span>`:''}</div>
   ${w.length?`<div class="small mut" style="margin-top:6px;display:flex;gap:6px;align-items:center">${w.slice(0,4).map(m=>av(m)).join('')} <span>${w.length===1?esc(w[0].name)+' solved this. Ask them for a hint.':w.length+' friends solved this'}</span></div>`:''}</div>
-  <div class="acts">${d?'<span class="pill ok">Done</span>':`<a class="btn go" href="https://leetcode.com/problems/${p.slug}/" target="_blank" rel="noopener">Open on LeetCode ↗</a><a class="btn" href="#helper/${p.slug}" title="Step-by-step help: pattern, animation, hints">🧭 Help me</a><button data-donetoday="${p.slug}" title="Mark it solved now. LeetCode will confirm it within an hour.">I solved it</button>`}</div></div>`};
+  <div class="acts">${d?`<a class="btn" href="#helper/${p.slug}">🔁 Review it</a>`:`<a class="btn go" href="https://leetcode.com/problems/${p.slug}/" target="_blank" rel="noopener"><span class="hide-s">Open on&nbsp;</span>LeetCode ↗</a><a class="btn" href="#helper/${p.slug}" title="Step-by-step help: pattern, animation, hints">🧭 Help me</a>`}</div></div>`};
  const C=2*Math.PI*40;const anyToday=doneT.length>0||!!(me&&(me.feed||[]).some(f=>f[0]>=startOfToday()));
  const todayFeed=M.flatMap(m=>(m.feed||[]).filter(f=>f[0]>=startOfToday()).map(f=>m));const cnt={};todayFeed.forEach(m=>cnt[m.username]=(cnt[m.username]||0)+1);
  const top3=[...M].sort((a,b)=>b.wk.pts-a.wk.pts).slice(0,3);const myRank=me?[...M].sort((a,b)=>b.wk.pts-a.wk.pts).indexOf(me)+1:0;
@@ -1733,7 +1751,7 @@ function hpFilter(){const L=hpList();const q=HP.q.trim().toLowerCase();const f=H
   R=R.filter(o=>(num&&String(o.id)===num)||words.every(w=>o.title.toLowerCase().includes(w)||o.slug.includes(w)));
   R.sort((a,b)=>((num&&String(b.id)===num)-(num&&String(a.id)===num))||(b.title.toLowerCase().startsWith(q)-a.title.toLowerCase().startsWith(q))||(!!b.road-!!a.road))}
  return R}
-const hpRow=o=>{const mine=hpMine(o);return `<a class="hprow${o.slug===HP.slug?' on':''}" href="#helper/${o.slug}"><span class="hpid mono">${o.id!=null?o.id:'·'}</span><span class="hpt">${esc(o.title)}${o.paid?' <span title="Premium only">🔒</span>':''}</span><span class="hpm">${o.road?`<span class="chip">Week ${o.road.w}</span>`:''}<span class="d d${o.d}">${DIFFW[o.d]||o.d}</span>${mine?'<span class="pill ok">✓</span>':''}</span></a>`};
+const hpRow=o=>{const mine=hpMine(o);return `<a class="hprow${o.slug===HP.slug?' on':''}" href="#helper/${o.slug}"><span class="hpid mono">${o.id!=null?o.id:'·'}</span><span class="hpt">${esc(o.title)}${o.paid?' <span title="Premium only">🔒</span>':''}</span><span class="hpm">${o.road?`<span class="chip">Week ${o.road.w}</span>`:''}<span class="d d${o.d}">${DIFFW[o.d]||o.d}</span>${mine?stxChip(1,'Solved'):''}</span></a>`};
 function hpSearchRender(){const box=document.getElementById('hpRes');if(!box)return;const R=hpFilter();
  const show=HP.q||!HP.slug||HP.open;
  box.hidden=!show;if(!show)return;
@@ -1775,8 +1793,8 @@ function hpGuideRender(o){const box=document.getElementById('hpGuide');
  const s6=x.ps?`<p class="small mut">General template for ${esc(g.n)}${g.key?`. Adapt it for: <b>${esc(g.key)}</b>`:''}. Compare it with your plan, then write the real code yourself.</p><pre class="hpcode">${esc(g.pseudo)}</pre>`:`<p>Last step before coding. Compare the template with your plan, then close it and write the code yourself.</p><button data-hpps>👀 Show the pseudocode</button>`;
  const pi=p?P.indexOf(p):0;const sim=P.slice(pi+1).concat(P.slice(0,pi)).filter(q=>q.slug!==o.slug&&roadFam(q)===g.fam&&!solvedByMe(q,meMember())).slice(0,3);
  const s7=`<div class="hpgrid"><div><h4>Expected complexity</h4><p class="small">${esc(g.cx)}</p></div><div><h4>Common traps</h4><ul class="small">${g.traps.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div></div>
- <div class="row" style="margin-top:10px"><a class="btn go" href="${url}" target="_blank" rel="noopener">Code it on LeetCode ↗</a>${p?(isSub(p)?'<span class="pill ok">Solved ✓</span>':`<button data-hpdone="${o.slug}">I solved it</button>`):''}</div>
- ${p?'':'<p class="small mut">When you get Accepted, it counts toward your 500 at the next hourly update.</p>'}
+ <div class="row" style="margin-top:10px"><a class="btn go" href="${url}" target="_blank" rel="noopener">Code it on LeetCode ↗</a>${hpMine(o)?stxChip(1,'Solved on LeetCode'):stxChip(0,'Not solved yet')+'<span class="small mut">turns green within the hour after you get Accepted</span>'}</div>
+ 
  ${sim.length?`<h4 style="margin-top:14px">Practice the same pattern</h4>${sim.map(q=>hpRow(hpList().by[q.slug])).join('')}`:''}`;
  box.innerHTML=`<div class="panel hptop"><div class="hptl"><div><div class="small mut">${o.id!=null?'#'+o.id+' · ':''}${p?`Roadmap week ${p.w}`:'Not in the roadmap'}${o.paid?' · 🔒 Premium':''}</div>
  <h3 class="hptitle"><a href="${url}" target="_blank" rel="noopener">${esc(o.title)} ↗</a></h3>
