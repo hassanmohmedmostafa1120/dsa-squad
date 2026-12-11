@@ -579,6 +579,88 @@ canvas.confetti{position:fixed;inset:0;pointer-events:none;z-index:50}
 .todo.done .num svg{width:18px;height:18px}
 .todo.done .tt{text-decoration:none;color:var(--mut)}
 @media(max-width:760px){.todo .acts>.btn{flex:1;justify-content:center;white-space:nowrap}.hide-s{display:none}.todo{gap:10px}.todo .num{width:30px;height:30px;font-size:14px}.todo .meta2{gap:6px}}
+/* ---------- visualizer ---------- */
+.vz{border:1px solid var(--line);border-radius:16px;background:var(--zone);padding:14px}
+.vz-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.vz-stage{min-height:120px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:10px 0;overflow-x:auto}
+.vz-row{display:flex;gap:6px;flex-wrap:nowrap;max-width:100%;overflow-x:auto;padding:2px}
+.vz-col{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:38px}
+.vz-p{font:700 11px/1.2 ui-monospace,monospace;color:var(--co);min-height:14px;white-space:nowrap}
+.vz-c{min-width:38px;height:40px;padding:0 6px;box-sizing:border-box;border-radius:10px;display:grid;place-items:center;font:600 15px "Space Grotesk",sans-serif;background:var(--card);border:1.5px solid var(--card-b);transition:all .25s}
+.vz-i{font-size:10px;color:var(--mut)}
+.vz-c.hot{background:var(--co);color:var(--co-ink);border-color:var(--co);transform:translateY(-3px);box-shadow:0 6px 16px color-mix(in srgb,var(--co) 40%,transparent)}
+.vz-c.sel{border-color:var(--co);border-style:dashed}
+.vz-c.win{background:color-mix(in srgb,var(--co) 22%,var(--card));border-color:color-mix(in srgb,var(--co) 50%,transparent)}
+.vz-c.good{background:linear-gradient(135deg,#5ef0b4,#2fd4c9);color:#0c3b2c;border-color:transparent}
+.vz-c.bad{background:#ff6b8b;color:#fff;border-color:#ff6b8b}
+.vz-c.dim{opacity:.32}
+.vz-side{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.vz-box{border:1px solid var(--line);border-radius:12px;padding:8px 10px;background:var(--card);min-width:120px}
+.vz-box>b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);margin-bottom:6px}
+.vz-kv{display:flex;flex-wrap:wrap;gap:5px}
+.vz-kv span,.vz-stk span{font:600 13px ui-monospace,monospace;padding:3px 8px;border-radius:8px;background:var(--zone);border:1px solid var(--line)}
+.vz-kv span.hot,.vz-stk span.hot{background:var(--co);color:var(--co-ink);border-color:var(--co)}
+.vz-kv i,.vz-stk i{font-size:12px;color:var(--mut)}
+.vz-stk{display:flex;flex-direction:column-reverse;gap:4px;align-items:stretch;text-align:center}
+.vz-stat{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;font-size:14px;color:var(--mut)}
+.vz-stat b{color:var(--ink);font-family:"Space Grotesk",sans-serif;font-size:16px}
+.vz-msg{min-height:3em;margin:6px 0 10px;padding:10px 12px;border-radius:12px;background:var(--card);border-left:3px solid var(--co);font-size:15px}
+.vz-ctl{display:flex;gap:8px;align-items:center}
+.vz-ctl button{min-height:38px}
+.vz-step{margin-left:auto;color:var(--mut)}
+.vz-own{margin-top:10px}.vz-own summary{cursor:pointer;color:var(--co)}
+.vz-in{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-top:8px}
+.vz-in label{display:flex;flex-direction:column;gap:3px;flex:1;min-width:140px}
+.vz-in input{width:100%;box-sizing:border-box}
+.vz-ll{display:flex;align-items:center;gap:4px;flex-wrap:wrap;justify-content:center}
+.vz-node{position:relative;min-width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font:600 15px "Space Grotesk",sans-serif;background:var(--card);border:1.5px solid var(--card-b)}
+.vz-node small{position:absolute;top:44px;font:700 10px ui-monospace,monospace;color:var(--co);white-space:nowrap}
+.vz-node.hot{background:var(--co);color:var(--co-ink)}.vz-node.sel{border:2px dashed var(--co)}.vz-node.good{background:linear-gradient(135deg,#5ef0b4,#2fd4c9);color:#0c3b2c}
+.vz-ll{padding-bottom:18px}.vz-arw{color:var(--mut);font-size:16px}
+.vz-tree{width:100%;height:auto}
+.vz-tree line{stroke:var(--line);stroke-width:2}
+.vz-tree circle{fill:var(--card);stroke:var(--card-b);stroke-width:1.5}
+.vz-tree text{fill:var(--ink);font:600 13px "Space Grotesk",sans-serif;text-anchor:middle}
+.vz-tree text.rv{fill:var(--co);font-size:12px;text-anchor:start}
+.vz-tree .hot circle{fill:var(--co);stroke:var(--co)}.vz-tree .hot text:not(.rv){fill:var(--co-ink)}
+.vz-tree .good circle{fill:#2fd4aa;stroke:#2fd4aa}.vz-tree .good text:not(.rv){fill:#0c3b2c}
+.vz-grid{display:grid;gap:4px}
+.vz-grid i{width:32px;height:32px;border-radius:7px;background:color-mix(in srgb,#3b82f6 25%,var(--card));display:grid;place-items:center;font:700 12px "Space Grotesk",sans-serif;font-style:normal;color:#0c1d2c}
+.vz-grid i.land{background:#c9b27c}.vz-grid i.is0{background:#5ef0b4}.vz-grid i.is1{background:#f7b955}.vz-grid i.is2{background:#a78bfa}.vz-grid i.is3{background:#f472b6}
+.vz-grid i.hot{outline:3px solid var(--co);outline-offset:1px}
+.vz-iv{width:100%;max-width:520px;display:flex;flex-direction:column;gap:6px}
+.vz-iv>div{position:relative;height:26px}
+.vz-iv span{position:absolute;top:0;height:24px;border-radius:7px;background:var(--card);border:1px solid var(--card-b);font:600 11px ui-monospace,monospace;display:grid;place-items:center;white-space:nowrap;min-width:34px}
+.vz-iv span.hot{background:var(--co);color:var(--co-ink)}
+.vz-iv .out{margin-top:6px;border-top:1px dashed var(--line);padding-top:6px;height:30px}
+.vz-iv .out span{background:linear-gradient(135deg,#5ef0b4,#2fd4c9);color:#0c3b2c;border:0}
+.vz-tab{border-collapse:collapse;font:600 13px ui-monospace,monospace}
+.vz-tab th,.vz-tab td{border:1px solid var(--line);padding:6px 9px;text-align:center}
+.vz-tab th{color:var(--mut);font-weight:600;text-transform:none;letter-spacing:0}
+.vz-tab td.hot{background:var(--co);color:var(--co-ink)}.vz-tab td.sel{background:color-mix(in srgb,var(--co) 25%,transparent)}.vz-tab td.good{background:#2fd4aa;color:#0c3b2c}
+.vz-bits{display:flex;flex-direction:column;align-items:flex-end;font:600 15px ui-monospace,monospace;gap:2px}.vz-bits .r{border-top:1px solid var(--line);color:var(--co)}
+.vz-trie{font:600 15px ui-monospace,monospace;min-width:160px}.vz-trie>div{padding:2px 6px;border-radius:6px}.vz-trie .hot{background:color-mix(in srgb,var(--co) 25%,transparent);color:var(--ink)}.vz-trie b{color:#2fd4aa}
+.vz-calls{font:600 14px ui-monospace,monospace;min-width:180px}.vz-calls>div{padding:2px 6px;border-radius:6px}.vz-calls .hot{background:var(--co);color:var(--co-ink)}
+.hpgoal{padding:12px 14px;border-radius:14px;margin-bottom:12px;background:linear-gradient(135deg,color-mix(in srgb,var(--co) 16%,var(--card)),var(--card));border:1px solid var(--card-b)}
+.hpgoal p{margin:8px 0 6px;font-size:16px;font-weight:600}
+.hpchips{display:flex;flex-wrap:wrap;gap:4px}.hpchips .chip{text-decoration:none;color:var(--ink);font-size:13px;padding:4px 10px}
+@media(max-width:760px){.vz{padding:10px}.vz-c{min-width:32px;height:36px;font-size:13px}.vz-col{min-width:32px}.vz-ctl button{flex:1}.vz-step{flex-basis:100%;text-align:right;order:5}.vz-ctl{flex-wrap:wrap}}
+/* ---------- problem picture ---------- */
+.hpunder{display:flex;flex-direction:column;gap:10px}
+.hpgoal1{margin:0;font-size:17px;font-weight:600;line-height:1.5}
+.hpgoal1 .eyebrow{margin-right:6px;vertical-align:2px}
+.io{display:flex;flex-direction:column;align-items:center;gap:6px;padding:16px;border-radius:16px;background:var(--zone);border:1px solid var(--line)}
+.io-in{display:flex;flex-direction:column;gap:12px;width:100%;align-items:center}
+.io-row{display:flex;flex-direction:column;align-items:center;gap:4px;max-width:100%}
+.io-v{max-width:100%;overflow-x:auto;display:flex;justify-content:center}
+.io-l{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}
+.io-arrow{font-size:20px;color:var(--co)}
+.io-out{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}
+.io-ans{font:700 20px/1.3 "Space Grotesk",sans-serif;padding:8px 16px;border-radius:14px;background:linear-gradient(135deg,#5ef0b4,#2fd4c9);color:#0c3b2c;box-shadow:0 4px 16px rgba(47,212,170,.25)}
+.vz-txt{font:600 15px ui-monospace,monospace;padding:8px 12px;border-radius:10px;background:var(--card);border:1px solid var(--card-b);max-width:100%;overflow-wrap:anywhere}
+.io .vz-tree{max-width:320px}
+.hpsk{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px}.hpsk label{display:flex;flex-direction:column;gap:4px;flex:1;min-width:180px}.hpsk input{width:100%;box-sizing:border-box}
+.hpmore2 summary{cursor:pointer;color:var(--co);margin:4px 0 8px}
 </style>
 </head>
 <body>
@@ -1727,6 +1809,7 @@ function hpList(){ // merged problem list: roadmap + full LeetCode list (when lo
  P.forEach(p=>{const o={slug:p.slug,title:p.title,d:p.d,id:null,paid:0,tags:[],ac:null,road:p,fam:roadFam(p)};by[p.slug]=o;L.push(o)});
  if(HP.src){const T=HP.src.tags;HP.src.q.forEach(r=>{const tags=(r[5]||[]).map(i=>T[i]);let o=by[r[1]];if(o){o.id=r[0];o.tags=tags;o.ac=r[6];o.paid=r[4];return}
   const fs=tagFams(tags);o={slug:r[1],title:r[2],d:r[3],id:r[0],paid:r[4],tags,ac:r[6],road:null,fam:fs[0]||(tags.length?'basics':null),fams:fs};by[r[1]]=o;L.push(o)})}
+ Object.keys(GUIDES).forEach(k=>{const G=GUIDES[k];if(!by[k]&&G.t){const o={slug:k,title:G.t,d:G.d||'M',id:null,paid:0,tags:[],ac:null,road:null,fam:G.fam||null};by[k]=o;L.push(o)}});
  L.forEach(o=>{if(GUIDES[o.slug]&&GUIDES[o.slug].fam)o.fam=GUIDES[o.slug].fam});
  L.sort((a,b)=>(a.id==null?1e9:+a.id||1e9)-(b.id==null?1e9:+b.id||1e9)||(a.road&&b.road?a.road.w-b.road.w:0));
  L._full=!!HP.src;L.by=by;HP.list=L;return L}
@@ -1746,12 +1829,12 @@ function hpGuide(o){const fam=o.fam||'basics';const F=FAM[fam];const g={fam,n:F.
 const hpSolvedBy=slug=>SQ.data?SQ.data.members.filter(m=>m.solved&&m.solved[slug]):[];
 const hpMine=o=>{const me=meMember();return (o.road&&isSub(o.road))||!!(me&&me.solved&&me.solved[o.slug])};
 function hpFilter(){const L=hpList();const q=HP.q.trim().toLowerCase();const f=HP.flt;
- let R=L.filter(o=>f==='all'||(f==='road'&&o.road)||(f===o.d)||(f==='sql'&&o.fam==='sql')||(f==='todo'&&!hpMine(o)&&!o.paid));
+ let R=L.filter(o=>f==='all'||(f==='road'&&o.road)||(f===o.d)||(f==='sql'&&o.fam==='sql')||(f==='todo'&&!hpMine(o)&&!o.paid)||(f==='full'&&GUIDES[o.slug]&&GUIDES[o.slug].goal));
  if(q){const num=/^#?\d+$/.test(q)?q.replace('#',''):null;const words=q.split(/\s+/);
   R=R.filter(o=>(num&&String(o.id)===num)||words.every(w=>o.title.toLowerCase().includes(w)||o.slug.includes(w)));
   R.sort((a,b)=>((num&&String(b.id)===num)-(num&&String(a.id)===num))||(b.title.toLowerCase().startsWith(q)-a.title.toLowerCase().startsWith(q))||(!!b.road-!!a.road))}
  return R}
-const hpRow=o=>{const mine=hpMine(o);return `<a class="hprow${o.slug===HP.slug?' on':''}" href="#helper/${o.slug}"><span class="hpid mono">${o.id!=null?o.id:'·'}</span><span class="hpt">${esc(o.title)}${o.paid?' <span title="Premium only">🔒</span>':''}</span><span class="hpm">${o.road?`<span class="chip">Week ${o.road.w}</span>`:''}<span class="d d${o.d}">${DIFFW[o.d]||o.d}</span>${mine?stxChip(1,'Solved'):''}</span></a>`};
+const hpRow=o=>{const mine=hpMine(o);return `<a class="hprow${o.slug===HP.slug?' on':''}" href="#helper/${o.slug}"><span class="hpid mono">${o.id!=null?o.id:'·'}</span><span class="hpt">${esc(o.title)}${o.paid?' <span title="Premium only">🔒</span>':''}${GUIDES[o.slug]&&GUIDES[o.slug].goal?' <span title="Full walkthrough">✍️</span>':''}</span><span class="hpm">${o.road?`<span class="chip">Week ${o.road.w}</span>`:''}<span class="d d${o.d}">${DIFFW[o.d]||o.d}</span>${mine?stxChip(1,'Solved'):''}</span></a>`};
 function hpSearchRender(){const box=document.getElementById('hpRes');if(!box)return;const R=hpFilter();
  const show=HP.q||!HP.slug||HP.open;
  box.hidden=!show;if(!show)return;
@@ -1759,8 +1842,8 @@ function hpSearchRender(){const box=document.getElementById('hpRes');if(!box)ret
  box.innerHTML=(n?shown.map(hpRow).join(''):`<p class="small mut" style="padding:10px">No problem matches “${esc(HP.q)}”${HP.src?'':' in the roadmap yet. The full LeetCode list loads after the next site update'}.</p>`)+(n>HP.lim?`<button class="hpmore" data-hpmore>Show more (${n-HP.lim} left)</button>`:'');
  document.getElementById('hpCount').textContent=`${n.toLocaleString()} problem${n===1?'':'s'}`}
 function helperRender(){const v=document.getElementById('v-helper');if(!v)return;hpLoad();const L=hpList();
- const flts=[['all','All'],['road','Roadmap'],['E','Easy'],['M','Medium'],['H','Hard'],['sql','SQL'],['todo','Not solved']];
- if(!v.dataset.built){v.dataset.built=1;v.innerHTML=`<div class="hphead"><div><span class="eyebrow">🧭 Solve helper</span><h2 style="margin:10px 0 4px">Get unstuck <span class="grad-t">before</span> you code</h2><p class="lead mut" style="margin:0">Pick any LeetCode problem. Walk through 7 short steps: understand it, guess the pattern, watch it run, open hints one by one, then plan it in words.</p></div></div>
+ const flts=[['all','All'],['full','✍️ Full walkthrough'],['road','Roadmap'],['E','Easy'],['M','Medium'],['H','Hard'],['sql','SQL'],['todo','Not solved']];
+ if(!v.dataset.built){v.dataset.built=1;v.innerHTML=`<div class="hphead"><div><span class="eyebrow">🧭 Solve helper</span><h2 style="margin:10px 0 4px">Get unstuck <span class="grad-t">before</span> you code</h2><p class="lead mut" style="margin:0">Pick any LeetCode problem. First you <b>see</b> the problem as a picture: an example going in and the answer coming out. Then guess the pattern, open hints one by one, and watch the solution run step by step.</p></div></div>
  <div class="panel hpsearch"><div class="hpbar"><input type="search" id="hpQ" placeholder="Name or number, e.g. two sum" autocomplete="off" aria-label="Search problems"><button id="hpRand" title="Pick a random problem">🎲 Random</button></div>
  <div class="hpflt" id="hpFlt">${flts.map(f=>`<button data-hpf="${f[0]}" aria-pressed="${HP.flt===f[0]}">${f[1]}</button>`).join('')}</div>
  <div class="small mut" style="margin-top:8px"><span id="hpCount"></span> · <span id="hpSrc"></span></div><div class="hpres" id="hpRes"></div></div><div id="hpGuide"></div>`;
@@ -1775,19 +1858,23 @@ function helperRender(){const v=document.getElementById('v-helper');if(!v)return
 function hpGuideRender(o){const box=document.getElementById('hpGuide');
  if(!o){if(HP.slug&&!o)box.innerHTML=`<div class="panel"><p>We couldn't find <b>${esc(HP.slug)}</b>. <a href="https://leetcode.com/problems/${encodeURIComponent(HP.slug)}/" target="_blank" rel="noopener">Open it on LeetCode ↗</a> or search for it above.</p></div>`;
   else{const me=meMember();const cw=curWeek();const next=P.filter(p=>p.w<=cw&&!solvedByMe(p,me)).slice(0,4);
-   box.innerHTML=`<div class="panel"><h3 style="margin-top:0">Start here</h3><p class="small mut">Your next roadmap problems. Or search for any problem above.</p>${next.map(p=>hpRow(hpList().by[p.slug])).join('')}</div>`}
+   box.innerHTML=`<div class="panel"><h3 style="margin-top:0">Start here</h3><p class="small mut">Your next roadmap problems. Or search for any problem above.</p>${next.map(p=>hpRow(hpList().by[p.slug])).join('')}<h3 style="margin:18px 0 4px">✍️ Full walkthroughs</h3><p class="small mut">Our own summary, problem-specific hints and an animation of the problem's example.</p><div class="hpchips">${Object.keys(GUIDES).filter(k=>GUIDES[k].goal&&hpList().by[k]).map(k=>`<a class="chip" href="#helper/${k}">${esc(hpList().by[k].title)}</a>`).join('')}</div></div>`}
   labHome();return}
  const x=hpState(o.slug);if(!o.fam&&x.pick)o.fam=x.pick;if(o.fam&&!o.road&&!(o.fams||[]).length&&!o.tags.length&&!x.pick)o.fam=null;const g=hpGuide(o);const p=o.road;const url=`https://leetcode.com/problems/${o.slug}/`;
  const who=hpSolvedBy(o.slug);const F=FAM[g.fam];
  const opts=hpOpts(o,g);
  const step=(i,t,body,done)=>`<div class="hpstep${x.s===i?' cur':''}${x.s>i?' done':''}${x.s<i?' lock':''}" data-step="${i}"><button class="hpsh" data-hpgo="${i}" ${x.s<i?'disabled':''}><span class="hpn">${x.s>i?'✓':i+1}</span><span>${t}</span></button>${x.s>=i?`<div class="hpsb">${body}${x.s===i&&done!==false?`<div class="row" style="margin-top:12px"><button class="pri" data-hpnext="${i}">${done||'Next step'} →</button></div>`:''}</div>`:''}</div>`;
  const quizDone=x.quiz!=null;const right=quizDone&&(x.quiz===g.fam||(o.fams||[]).includes(x.quiz));
- const s1=`<ol class="hpchk"><li><a href="${url}" target="_blank" rel="noopener">Open the problem on LeetCode ↗</a> and read it twice.</li><li>Say it in one line: “Given ___, return ___.”</li><li>Solve example 1 by hand on paper, slowly. Write every step.</li><li>Make 2 tiny tests of your own: the smallest input and a weird one (empty, one item, all the same, negatives).</li><li>Read the constraints. The size of n tells you how fast your idea must be:</li></ol>
- <div class="hpcx"><span><b>n ≤ 20</b>try everything, 2ⁿ</span><span><b>n ≤ 500</b>O(n³) is fine</span><span><b>n ≤ 5,000</b>O(n²)</span><span><b>n ≤ 10⁵ to 10⁶</b>O(n log n) or O(n)</span><span><b>n ≤ 10⁹</b>O(log n) or math</span></div>`;
+ const s1=`<div class="hpunder">${g.goal?`<p class="hpgoal1"><span class="eyebrow">✍️ The task in short</span> ${esc(g.goal)}</p>`:''}
+ ${g.io?ioPanel(g.io[0],g.io[1],g.io[2])+`<p class="small mut" style="margin:8px 0 0">Our own example. LeetCode's full statement and examples are <a href="${url}" target="_blank" rel="noopener">here ↗</a>.</p>`
+ :`<p style="margin-top:0"><a href="${url}" target="_blank" rel="noopener">Open the problem on LeetCode ↗</a>, copy example 1's input below, and see it drawn. Then type the expected output.</p>
+ <div class="hpsk"><label class="small">Example input <input type="text" id="hpSk" value="${esc(x.sk||'')}" placeholder="paste it as LeetCode shows it, e.g. nums = [2,7,11,15], target = 9"></label><label class="small">Expected output <input type="text" id="hpSkO" value="${esc(x.sko||'')}" placeholder="e.g. [0,1]"></label></div><div id="hpSkV">${hpSketch(x)}</div>`}</div>
+ <details class="hpmore2"><summary class="small">Before you move on: 4 quick checks</summary><ol class="hpchk"><li>Say it in one line: “Given ___, return ___.”</li><li>Work the example by hand on paper, slowly.</li><li>Make 2 tiny tests: the smallest input and a weird one (empty, one item, all the same, negatives).</li><li>Read the constraints. The size of n tells you how fast your idea must be:</li></ol>
+ <div class="hpcx"><span><b>n ≤ 20</b>try everything, 2ⁿ</span><span><b>n ≤ 500</b>O(n³) is fine</span><span><b>n ≤ 5,000</b>O(n²)</span><span><b>n ≤ 10⁵ to 10⁶</b>O(n log n) or O(n)</span><span><b>n ≤ 10⁹</b>O(log n) or math</span></div></details>`;
  const s2=g.fam==='sql'&&!g.hand?`<p>This is a database problem, so the pattern is <b>SQL</b>. Think in tables: which rows, which joins, which groups?</p>`+hpReveal(g,o,true):
   !quizDone?`<p>Which pattern do you think fits? Guessing first trains the skill that matters most in interviews.</p><div class="hpquiz">${opts.map(k=>`<button data-hpq="${k}">${FAM[k].e} ${FAM[k].n}</button>`).join('')}</div>${o.fam?'':`<p class="small mut">LeetCode has no topic tags for this one in our list, so pick the pattern you think fits and we'll use that guide.</p>`}`:
   x.pick?`<p class="hpverdict ok">👍 Good choice. Here is the <b>${g.e} ${esc(g.n)}</b> guide.</p>`+hpReveal(g,o,true):`<p class="hpverdict ${right?'ok':'no'}">${right?'✅ Yes! ':x.quiz&&o.fam?`🤔 Not quite: you picked ${FAM[x.quiz].n}. `:''}It's <b>${g.e} ${esc(g.n)}</b>.</p>`+hpReveal(g,o,right);
- const s3=(g.viz?`<p>Watch the pattern run step by step. Press <b>Play</b> or <b>Next</b>, and change the input to test your own case.</p><div id="hpLab"></div>`:`<p>This pattern has no animation yet, so you'll draw it. That's even better practice.</p>`)+`<div class="note" style="margin-top:12px"><b>✏️ Draw it:</b> ${esc(g.draw)}</div>`;
+ const s3=`<p>Now watch the solution work, one step at a time. Press <b>Play</b> or <b>▶|</b>. ${g.ex?'It starts with this problem\'s own example.':'This is the pattern on a small example.'} Then open <b>Try your own input</b> and test the cases you wrote in step 1.</p><div id="hpViz"></div><div class="note" style="margin-top:12px"><b>✏️ Then draw it yourself:</b> ${esc(g.draw)}</div>`;
  const s4=`<div class="hphints">${g.hints.map((h,i)=>i<x.h?`<div class="hphint"><b>Hint ${i+1}</b><div>${h}</div></div>`:i===x.h?`<button class="hplock" data-hphint="${i}">🔒 Show hint ${i+1}${i?'':' (try 5 minutes on your own first)'}</button>`:`<div class="hplock off">🔒 Hint ${i+1}</div>`).join('')}</div>`;
  const s5=`<p>Before any code, write your plan in 3 to 5 short lines of plain words. If you can't write it, go back to the hints. Your note stays on this device.</p><textarea id="hpNote" rows="5" placeholder="1. Make a map from…&#10;2. Walk the array…&#10;3. Return…">${esc(x.note||'')}</textarea>`;
  const s6=x.ps?`<p class="small mut">General template for ${esc(g.n)}${g.key?`. Adapt it for: <b>${esc(g.key)}</b>`:''}. Compare it with your plan, then write the real code yourself.</p><pre class="hpcode">${esc(g.pseudo)}</pre>`:`<p>Last step before coding. Compare the template with your plan, then close it and write the code yourself.</p><button data-hpps>👀 Show the pseudocode</button>`;
@@ -1800,8 +1887,9 @@ function hpGuideRender(o){const box=document.getElementById('hpGuide');
  <h3 class="hptitle"><a href="${url}" target="_blank" rel="noopener">${esc(o.title)} ↗</a></h3>
  <div class="row" style="gap:6px;margin-top:6px"><span class="d d${o.d}">${DIFFW[o.d]||o.d}</span>${o.ac!=null?`<span class="chip">${o.ac}% accepted</span>`:''}${g.hand?'<span class="chip">✍️ hand-written guide</span>':''}${who.length?`<span class="small mut" style="display:inline-flex;gap:6px;align-items:center">${who.slice(0,4).map(m=>av(m)).join('')} solved by ${who.length===1?esc(who[0].name):who.length+' friends'}</span>`:''}</div></div>
  <div class="hpdots">${[0,1,2,3,4,5,6].map(i=>`<span class="${x.s>i?'d1':x.s===i?'d2':''}"></span>`).join('')}<button class="hpreset" data-hpreset title="Start this problem's steps again">↺</button></div></div></div>
- <div class="hpsteps">${step(0,'Understand it',s1,'I understand it')}${step(1,'Spot the pattern',s2,quizDone||(g.fam==='sql'&&!g.hand)?'Next step':false)}${step(2,'See it run',s3)}${step(3,'Hints, one at a time',s4,x.h>=3?'Next step':'I have an idea, next')}${step(4,'Plan it in words',s5,'My plan is ready')}${step(5,'Pseudocode',s6,x.ps?'Next step':false)}${step(6,'Code it, then check',s7,false)}</div>`;
- if(g.viz&&x.s>=2){const lab=document.querySelector('.lab');const h=document.getElementById('hpLab');if(lab&&h){h.appendChild(lab);vSel(g.viz)}}else labHome();
+ <div class="hpsteps">${step(0,'See the problem',s1,'I get what it asks')}${step(1,'Spot the pattern',s2,quizDone||(g.fam==='sql'&&!g.hand)?'Next step':false)}${step(2,'Hints, one at a time',s4,x.h>=3?'Next step':'Show me the solution running')}${step(3,'Watch the solution',s3)}${step(4,'Plan it in words',s5,'My plan is ready')}${step(5,'Pseudocode',s6,x.ps?'Next step':false)}${step(6,'Code it, then check',s7,false)}</div>`;
+ labHome();if(x.s>=3){const h=document.getElementById('hpViz');if(h)vzMount(h,vzPick(o,g),g.ex)}
+ const sk=document.getElementById('hpSk'),sko=document.getElementById('hpSkO');if(sk){const up=()=>{const y=hpState(o.slug);y.sk=sk.value;y.sko=sko.value;hpSave(o.slug,y);document.getElementById('hpSkV').innerHTML=hpSketch(y)};sk.addEventListener('input',up);sko.addEventListener('input',up)}
  const n=document.getElementById('hpNote');if(n)n.addEventListener('input',()=>{const y=hpState(o.slug);y.note=n.value;hpSave(o.slug,y)})}
 function hpReveal(g,o,right){return `<div class="hpidea"><p>${esc(g.idea)}</p><p class="small mut" style="margin:6px 0 0"><b>Signals that point here:</b> ${g.sig.map(esc).join(' · ')}</p>${o.tags&&o.tags.length?`<p class="small mut" style="margin:6px 0 0"><b>LeetCode tags:</b> ${o.tags.map(t=>`<span class="chip">${esc(t.replace(/-/g,' '))}</span>`).join('')}</p>`:''}</div>`}
 function hpOpts(o,g){if(!o.fam)return ['hash','two','win','bs','stack','tree','graph','dp','greedy','basics'];const ok=[g.fam].concat(o.fams||[]);const pool=FAMK.filter(k=>!ok.includes(k)&&k!=='sql');let h=hashStr(o.slug);const pick=[];while(pick.length<3){h=(h*1103515245+12345)>>>0;const k=pool[h%pool.length];if(!pick.includes(k))pick.push(k)}const all=[g.fam].concat(pick);h=hashStr(o.slug+'x');for(let i=all.length-1;i>0;i--){h=(h*1103515245+12345)>>>0;const j=h%(i+1);[all[i],all[j]]=[all[j],all[i]]}return all}
@@ -1818,7 +1906,319 @@ document.addEventListener('click',e=>{const t=e.target;if(!t.closest||!t.closest
  if(t.closest('[data-hpreset]')){hpSave(o.slug,{s:0,h:0,note:x.note});hpGuideRender(o);return}
  const dn=t.closest('[data-hpdone]');if(dn){const r=dn.getBoundingClientRect();setStatus(dn.dataset.hpdone,'alone');confetti(r.left+r.width/2,r.top,80);hpGuideRender(o);return}
 });
-function helperRoute(h){if(h==='helper'){if(HP.slug!==HP.lastSlug){HP.open=false;HP.lastSlug=HP.slug}if(HP.slug){try{localStorage.setItem('hpLast',HP.slug)}catch(e){}}helperRender()}else labHome()}
+function helperRoute(h){if(h==='helper'){if(HP.slug!==HP.lastSlug){HP.open=false;HP.lastSlug=HP.slug;if(HP.slug)setTimeout(()=>{const t=document.querySelector('.hptop');if(t){const y=t.getBoundingClientRect().top+scrollY-(innerWidth<761?130:120);scrollTo(0,Math.max(0,y))}},30)}if(HP.slug){try{localStorage.setItem('hpLast',HP.slug)}catch(e){}}helperRender()}else labHome()}
+
+function hpSketch(x){if(!x.sk)return '<p class="small mut">Your example will be drawn here.</p>';return ioPanel(lcParse(x.sk),x.sko||'?','')}
+
+// ================= VISUALIZER =================
+// Step-by-step animations for every pattern. Each animation takes a small text input,
+// so a hand-written guide can feed it the problem's own example (GUIDES[slug].ex).
+// Frame = {h: html of the stage, m: caption}. No problem statements are copied.
+const VZ_H={ // tiny renderers
+ arr(a,o={}){const hi=o.hi||{},ptr=o.ptr||{},lab=o.lab||{};return `<div class="vz-row">${a.map((v,i)=>`<div class="vz-col"><div class="vz-p">${ptr[i]||'&nbsp;'}</div><div class="vz-c ${hi[i]||''}">${esc(String(v))}</div><div class="vz-i">${lab[i]!=null?lab[i]:o.noidx?'':i}</div></div>`).join('')}</div>`},
+ kv(title,obj,hot){const ks=Object.keys(obj);return `<div class="vz-box"><b>${title}</b><div class="vz-kv">${ks.length?ks.map(k=>`<span class="${String(k)===String(hot)?'hot':''}">${esc(k)} → ${esc(String(obj[k]))}</span>`).join(''):'<i>empty</i>'}</div></div>`},
+ list(title,a,hot){return `<div class="vz-box"><b>${title}</b><div class="vz-kv">${a.length?a.map((v,i)=>`<span class="${i===hot?'hot':''}">${esc(String(v))}</span>`).join(''):'<i>empty</i>'}</div></div>`},
+ stat(pairs){return `<div class="vz-stat">${pairs.map(p=>`<span>${p[0]} <b>${esc(String(p[1]))}</b></span>`).join('')}</div>`},
+ stack(title,a,hot){return `<div class="vz-box"><b>${title}</b><div class="vz-stk">${a.length?a.map((v,i)=>`<span class="${i===a.length-1&&hot?'hot':''}">${esc(String(v))}</span>`).join(''):'<i>empty</i>'}</div></div>`},
+ side(...x){return `<div class="vz-side">${x.join('')}</div>`}
+};
+const vzNums=s=>String(s).split(/[\s,]+/).filter(Boolean).map(Number).filter(x=>!isNaN(x));
+const VZ={
+scan:{t:'Scan once, keep a running best',in:[['Array','3,1,4,1,5,9,2,6']],run([s]){const a=vzNums(s).slice(0,14);const F=[];let best=-Infinity,sum=0;
+ a.forEach((x,i)=>{sum+=x;const nb=Math.max(best,x);F.push({h:VZ_H.arr(a,{hi:Object.fromEntries(a.map((_,j)=>[j,j<i?'dim':j===i?'hot':''])),ptr:{[i]:'i'}})+VZ_H.stat([['running sum',sum],['max so far',nb]]),m:`Look at ${x}. ${x>best?`It beats the old max${best===-Infinity?'':' ('+best+')'}, so max = ${x}.`:`Max stays ${best}.`} Sum is now ${sum}.`});best=nb});
+ F.push({h:VZ_H.arr(a,{hi:{[a.indexOf(best)]:'good'}})+VZ_H.stat([['sum',sum],['max',best]]),m:`One pass, O(n). Each element was looked at once and we only kept two variables.`});return F}},
+stock:{t:'Track the cheapest day so far',in:[['Prices','7,1,5,3,6,4']],run([s]){const a=vzNums(s).slice(0,14);const F=[];let lo=Infinity,li=-1,best=0,bi=[-1,-1];
+ a.forEach((x,i)=>{let m;if(x<lo){lo=x;li=i;m=`${x} is the cheapest price so far, so it becomes the best day to buy.`}else{const p=x-lo;m=`Selling today earns ${x} − ${lo} = ${p}. ${p>best?'New best profit!':'Not better than '+best+'.'}`;if(p>best){best=p;bi=[li,i]}}
+  F.push({h:VZ_H.arr(a,{hi:{[li]:'sel',[i]:'hot'},ptr:{[li]:'buy',[i]:li===i?'buy':'sell?'}})+VZ_H.stat([['cheapest so far',lo],['best profit',best]]),m})});
+ F.push({h:VZ_H.arr(a,{hi:bi[0]>=0?{[bi[0]]:'good',[bi[1]]:'good'}:{},ptr:bi[0]>=0?{[bi[0]]:'buy',[bi[1]]:'sell'}:{}})+VZ_H.stat([['answer',best]]),m:`Answer ${best}. Remembering the minimum turns the O(n²) "try every pair" into one pass.`});return F}},
+hash2sum:{t:'Hash map: have I seen the partner?',in:[['Array','2,7,11,15'],['Target','9']],run([s,t]){const a=vzNums(s).slice(0,12),T=+t||0;const F=[];const mp={};
+ for(let i=0;i<a.length;i++){const need=T-a[i];if(need in mp){F.push({h:VZ_H.arr(a,{hi:{[mp[need]]:'good',[i]:'good'},ptr:{[i]:'i'}})+VZ_H.side(VZ_H.kv('seen: value → index',mp,need)),m:`Need ${T} − ${a[i]} = ${need}. It's in the map at index ${mp[need]}. Answer: [${mp[need]}, ${i}].`});return F}
+  F.push({h:VZ_H.arr(a,{hi:{[i]:'hot'},ptr:{[i]:'i'}})+VZ_H.side(VZ_H.kv('seen: value → index',mp)),m:`At ${a[i]} we need ${need}. Not in the map yet, so store ${a[i]} → ${i} and move on.`});mp[a[i]]=i}
+ F.push({h:VZ_H.arr(a)+VZ_H.side(VZ_H.kv('seen',mp)),m:'No pair adds up to the target.'});return F}},
+count:{t:'Count with a hash map',in:[['Items (letters or numbers)','anagram']],run([s]){const a=(String(s).includes(',')?String(s).split(','):[...String(s).replace(/\s/g,'')]).slice(0,16);const F=[];const c={};
+ a.forEach((x,i)=>{c[x]=(c[x]||0)+1;F.push({h:VZ_H.arr(a,{hi:Object.fromEntries(a.map((_,j)=>[j,j<i?'dim':j===i?'hot':''])),ptr:{[i]:'i'}})+VZ_H.side(VZ_H.kv('count',{...c},x)),m:c[x]>1?`“${x}” again: count ${c[x]}. A repeat! (this is how you spot duplicates).`:`First “${x}”: count 1.`})});
+ F.push({h:VZ_H.arr(a)+VZ_H.side(VZ_H.kv('final counts',c)),m:`One pass builds every count. Two strings are anagrams when their counts match.`});return F}},
+prefix:{t:'Prefix sums + map of earlier sums',in:[['Array','1,2,3,-2,2'],['k','3']],run([s,k]){const a=vzNums(s).slice(0,12),K=+k||0;const F=[];const c={0:1};let run=0,ans=0;
+ F.push({h:VZ_H.arr(a)+VZ_H.side(VZ_H.kv('prefix sum → times seen',{...c}),VZ_H.stat([['run',0],['answer',0]])),m:`Start with sum 0 seen once (an empty prefix). We want subarrays that add up to ${K}.`});
+ a.forEach((x,i)=>{run+=x;const need=run-K;const got=c[need]||0;ans+=got;c[run]=(c[run]||0)+1;
+  F.push({h:VZ_H.arr(a,{hi:Object.fromEntries(a.map((_,j)=>[j,j<=i?'win':''])),ptr:{[i]:'i'}})+VZ_H.side(VZ_H.kv('prefix sum → times seen',{...c},need),VZ_H.stat([['run',run],['answer',ans]])),m:`Running sum ${run}. A subarray ending here sums to ${K} if an earlier prefix was ${run} − ${K} = ${need}: seen ${got} time${got===1?'':'s'}. Answer ${ans}.`})});return F}},
+two:{t:'Two pointers on sorted data',in:[['Sorted array','1,2,4,6,8,11,15'],['Target','14']],run([s,t]){const a=vzNums(s).slice(0,14).sort((x,y)=>x-y),T=+t||0;const F=[];let l=0,r=a.length-1;
+ while(l<r){const sm=a[l]+a[r];const hi={};a.forEach((_,j)=>{if(j<l||j>r)hi[j]='dim'});hi[l]='hot';hi[r]='hot';
+  if(sm===T){hi[l]=hi[r]='good';F.push({h:VZ_H.arr(a,{hi,ptr:{[l]:'L',[r]:'R'}})+VZ_H.stat([['sum',sm]]),m:`${a[l]} + ${a[r]} = ${T}. Found it!`});return F}
+  F.push({h:VZ_H.arr(a,{hi,ptr:{[l]:'L',[r]:'R'}})+VZ_H.stat([['sum',sm],['target',T]]),m:sm<T?`${a[l]} + ${a[r]} = ${sm} is too small. Only a bigger left value can help, so L moves right.`:`${a[l]} + ${a[r]} = ${sm} is too big. Only a smaller right value can help, so R moves left.`});if(sm<T)l++;else r--}
+ F.push({h:VZ_H.arr(a),m:'The pointers met: no pair works. Each step threw away one element for good: O(n).'});return F}},
+pal:{t:'Two pointers from both ends',in:[['Text','racecar']],run([s]){const a=[...String(s).toLowerCase().replace(/[^a-z0-9]/g,'')].slice(0,16);const F=[];let l=0,r=a.length-1;
+ while(l<r){const ok=a[l]===a[r];const hi={};a.forEach((_,j)=>{if(j<l||j>r)hi[j]='good'});hi[l]=hi[r]=ok?'hot':'bad';F.push({h:VZ_H.arr(a,{hi,ptr:{[l]:'L',[r]:'R'}}),m:ok?`“${a[l]}” = “${a[r]}”. Move both inward.`:`“${a[l]}” ≠ “${a[r]}”: not a palindrome.`});if(!ok)return F;l++;r--}
+ F.push({h:VZ_H.arr(a,{hi:Object.fromEntries(a.map((_,j)=>[j,'good']))}),m:'All pairs matched: it is a palindrome.'});return F}},
+win:{t:'Sliding window: grow right, shrink left',in:[['Text','abcabcbb']],run([s]){const a=[...String(s)].slice(0,16);const F=[];const set=new Set();let l=0,best=0;
+ for(let r=0;r<a.length;r++){while(set.has(a[r])){F.push({h:VZ_H.arr(a,{hi:Object.fromEntries(a.map((_,j)=>[j,j===r?'bad':j>=l&&j<r?'win':''])),ptr:{[l]:'L',[r]:'R'}})+VZ_H.side(VZ_H.list('in window',[...set]),VZ_H.stat([['best',best]])),m:`“${a[r]}” is already in the window. Drop “${a[l]}” from the left.`});set.delete(a[l]);l++}
+  set.add(a[r]);best=Math.max(best,r-l+1);F.push({h:VZ_H.arr(a,{hi:Object.fromEntries(a.map((_,j)=>[j,j>=l&&j<=r?'win':''])),ptr:l===r?{[l]:'LR'}:{[l]:'L',[r]:'R'}})+VZ_H.side(VZ_H.list('in window',[...set]),VZ_H.stat([['length',r-l+1],['best',best]])),m:`Add “${a[r]}”. Window [${l}..${r}] has no repeats, length ${r-l+1}.`})}
+ F.push({h:VZ_H.arr(a)+VZ_H.stat([['answer',best]]),m:`Longest window without repeats: ${best}. Each letter entered and left once: O(n).`});return F}},
+bs:{t:'Binary search: halve every step',in:[['Sorted array','1,3,5,7,9,11,13,15,17'],['Target','13']],run([s,t]){const a=vzNums(s).slice(0,16).sort((x,y)=>x-y),T=+t;const F=[];let lo=0,hi=a.length-1;
+ while(lo<=hi){const mid=lo+((hi-lo)>>1);const h={};a.forEach((_,j)=>{if(j<lo||j>hi)h[j]='dim'});h[mid]=a[mid]===T?'good':'hot';const ptr={[lo]:'lo',[hi]:'hi'};ptr[mid]=(ptr[mid]?ptr[mid]+' ':'')+'mid';
+  F.push({h:VZ_H.arr(a,{hi:h,ptr}),m:a[mid]===T?`a[mid] = ${T}. Found at index ${mid}.`:a[mid]<T?`a[mid] = ${a[mid]} < ${T}: the answer must be to the right. lo = mid + 1.`:`a[mid] = ${a[mid]} > ${T}: the answer must be to the left. hi = mid − 1.`});if(a[mid]===T)return F;if(a[mid]<T)lo=mid+1;else hi=mid-1}
+ F.push({h:VZ_H.arr(a,{hi:Object.fromEntries(a.map((_,j)=>[j,'dim']))}),m:`lo passed hi: ${T} is not here. Only ${F.length} checks for ${a.length} numbers.`});return F}},
+mono:{t:'Monotonic stack: next greater element',in:[['Array','73,74,75,71,69,72,76,73']],run([s]){const a=vzNums(s).slice(0,12);const F=[];const st=[];const ans=a.map(()=>'?');
+ a.forEach((x,i)=>{while(st.length&&a[st.at(-1)]<x){const j=st.pop();ans[j]=i-j;F.push({h:VZ_H.arr(a,{hi:{[i]:'hot',[j]:'good'},ptr:{[i]:'i'}})+VZ_H.arr(ans,{noidx:true,lab:Object.fromEntries(ans.map((_,k)=>[k,'']))})+VZ_H.side(VZ_H.stack('stack (indexes)',st)),m:`${x} is bigger than ${a[j]} (index ${j}). Pop it: its answer is ${i} − ${j} = ${i-j}.`})}
+  st.push(i);F.push({h:VZ_H.arr(a,{hi:{[i]:'hot'},ptr:{[i]:'i'}})+VZ_H.arr(ans,{noidx:true,lab:{}})+VZ_H.side(VZ_H.stack('stack (indexes)',st,1)),m:`Push index ${i} (${x}). It waits until something bigger comes.`})});
+ F.push({h:VZ_H.arr(a)+VZ_H.arr(ans.map(v=>v==='?'?0:v),{noidx:true,lab:{}}),m:'Left on the stack = nothing bigger after them, so 0. Each index was pushed and popped once: O(n).'});return F}},
+paren:{t:'Stack: match the brackets',in:[['Brackets','({[]})[]']],run([s]){const a=[...String(s)].filter(c=>'()[]{}'.includes(c)).slice(0,16);const F=[];const st=[];const pair={')':'(',']':'[','}':'{'};
+ for(let i=0;i<a.length;i++){const c=a[i];if('([{'.includes(c)){st.push(c);F.push({h:VZ_H.arr(a,{hi:{[i]:'hot'},ptr:{[i]:'i'}})+VZ_H.side(VZ_H.stack('stack',st,1)),m:`“${c}” opens. Push it and wait for its partner.`})}
+  else{const top=st.pop();const ok=top===pair[c];F.push({h:VZ_H.arr(a,{hi:{[i]:ok?'good':'bad'},ptr:{[i]:'i'}})+VZ_H.side(VZ_H.stack('stack',st)),m:ok?`“${c}” closes the newest open “${top}”. Pop.`:`“${c}” doesn't match ${top?'“'+top+'”':'anything'}: invalid.`});if(!ok)return F}}
+ F.push({h:VZ_H.arr(a)+VZ_H.side(VZ_H.stack('stack',st)),m:st.length?'Some brackets were never closed: invalid.':'Stack is empty at the end: valid!'});return F}},
+revlist:{t:'Linked list: reverse the arrows',in:[['List','1,2,3,4,5']],run([s]){const a=vzNums(s).slice(0,8);const F=[];const nx=a.map((_,i)=>i+1<a.length?i+1:null);let prev=null,cur=0;
+ const draw=(m)=>F.push({h:`<div class="vz-ll">${a.map((v,i)=>`<span class="vz-node ${i===cur?'hot':i===prev?'sel':''}">${v}<small>${i===prev?'prev':i===cur?'cur':''}</small></span><span class="vz-arw">${nx[i]===i+1?'→':nx[i]===i-1?'←':'∅'}</span>`).join('')}</div>`,m});
+ draw('cur starts at the head, prev = null. Each node points to the next.');
+ while(cur!==null&&cur<a.length){const nxt=nx[cur];nx[cur]=prev;draw(`Save next, then point ${a[cur]} back to ${prev===null?'null':a[prev]}.`);prev=cur;cur=nxt;if(cur!==null)draw(`Move prev to ${a[prev]} and cur to ${a[cur]}.`)}
+ draw(`cur is null. prev (${a[prev]}) is the new head. Three pointers, O(n), O(1) memory.`);return F}},
+tree:{t:'Tree recursion: answers flow up',in:[['Tree (level order, null = empty)','3,9,20,null,null,15,7']],run([s]){const T=vzTree(s);if(!T)return[{h:'',m:'Give a tree like 1,2,3,null,4'}];const F=[];const val={};
+ const go=(i,d)=>{if(i==null)return 0;F.push({h:vzTreeSvg(T,{[i]:'hot'},val),m:`Visit ${T.v[i]} (depth ${d}). First ask the children.`});const L=go(T.l[i],d+1),R=go(T.r[i],d+1);val[i]=1+Math.max(L,R);F.push({h:vzTreeSvg(T,{[i]:'good'},val),m:`${T.v[i]}: left gave ${L}, right gave ${R}, so it returns 1 + max = ${val[i]}.`});return val[i]};
+ const d=go(0,1);F.push({h:vzTreeSvg(T,{},val),m:`The root returns ${d}: the depth. Every node did the same small job.`});return F}},
+bfs:{t:'Tree BFS: level by level with a queue',in:[['Tree (level order)','3,9,20,null,null,15,7']],run([s]){const T=vzTree(s);if(!T)return[];const F=[];let q=[0];const out=[];const seen={};
+ while(q.length){const lv=[];const nq=[];F.push({h:vzTreeSvg(T,Object.fromEntries(q.map(i=>[i,'hot'])),seen)+VZ_H.side(VZ_H.list('queue',q.map(i=>T.v[i])),VZ_H.list('levels',out.map(x=>'['+x+']'))),m:`The queue holds one whole level: ${q.map(i=>T.v[i]).join(', ')}.`});
+  q.forEach(i=>{lv.push(T.v[i]);seen[i]='✓';if(T.l[i]!=null)nq.push(T.l[i]);if(T.r[i]!=null)nq.push(T.r[i])});out.push(lv.join(','));q=nq}
+ F.push({h:vzTreeSvg(T,{},seen)+VZ_H.side(VZ_H.list('levels',out.map(x=>'['+x+']'))),m:'Done: one list per level. Queue = first in, first out.'});return F}},
+grid:{t:'Grid BFS/DFS: flood each island',in:[['Grid (rows split by /)','11000/11000/00100/00011']],run([s]){const g=String(s).split('/').map(r=>[...r.trim()].map(c=>c==='1'?1:0)).slice(0,8);const R=g.length,C=g[0]?g[0].length:0;const F=[];const mark=g.map(r=>r.map(()=>0));let n=0;
+ const draw=(hot,m)=>F.push({h:`<div class="vz-grid" style="grid-template-columns:repeat(${C},32px)">${g.map((r,i)=>r.map((v,j)=>`<i class="${mark[i][j]?'is'+((mark[i][j]-1)%4):v?'land':''}${hot&&hot[0]===i&&hot[1]===j?' hot':''}">${mark[i][j]||''}</i>`).join('')).join('')}</div>`,m});
+ draw(null,'1 = land, 0 = water. Scan every cell; a new unmarked land cell starts a new island.');
+ for(let i=0;i<R;i++)for(let j=0;j<C;j++)if(g[i][j]&&!mark[i][j]){n++;const q=[[i,j]];mark[i][j]=n;draw([i,j],`New island #${n} at (${i},${j}). Flood it with BFS.`);
+  while(q.length){const [x,y]=q.shift();for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const a=x+dx,b=y+dy;if(a>=0&&b>=0&&a<R&&b<C&&g[a][b]&&!mark[a][b]){mark[a][b]=n;q.push([a,b]);draw([a,b],`(${a},${b}) touches it: same island #${n}. Mark it so we never count it again.`)}}}}
+ draw(null,`${n} island${n===1?'':'s'}. Every cell is visited once: O(rows × cols).`);return F}},
+heap:{t:'Min-heap of size k: the k-th largest',in:[['Array','3,2,1,5,6,4'],['k','2']],run([s,k]){const a=vzNums(s).slice(0,12),K=Math.max(1,+k||1);const F=[];const h=[];
+ a.forEach((x,i)=>{h.push(x);h.sort((p,q)=>p-q);let m=`Push ${x}.`;if(h.length>K){const out=h.shift();m+=` Heap is bigger than k=${K}, so pop the smallest (${out}).`}
+  F.push({h:VZ_H.arr(a,{hi:{[i]:'hot'},ptr:{[i]:'i'}})+VZ_H.side(VZ_H.list('min-heap (smallest first)',h,0)),m})});
+ F.push({h:VZ_H.arr(a)+VZ_H.side(VZ_H.list('heap',h,0)),m:`The heap keeps the ${K} largest; its top (${h[0]}) is the ${K}-th largest. O(n log k).`});return F}},
+subsets:{t:'Backtracking: choose, explore, undo',in:[['Items (3 or 4)','1,2,3']],run([s]){const a=vzNums(s).slice(0,4);const F=[];const res=[];const path=[];
+ const go=i=>{if(i===a.length){res.push('['+path.join(',')+']');F.push({h:VZ_H.arr(a,{hi:Object.fromEntries(a.map((v,j)=>[j,path.includes(v)?'good':'dim']))})+VZ_H.side(VZ_H.list('path',path),VZ_H.list('results',res,res.length-1)),m:`Decided all items: save [${path.join(',')}].`});return}
+  path.push(a[i]);F.push({h:VZ_H.arr(a,{hi:{[i]:'hot'},ptr:{[i]:'take'}})+VZ_H.side(VZ_H.list('path',path),VZ_H.list('results',res)),m:`Take ${a[i]}.`});go(i+1);path.pop();
+  F.push({h:VZ_H.arr(a,{hi:{[i]:'sel'},ptr:{[i]:'skip'}})+VZ_H.side(VZ_H.list('path',path),VZ_H.list('results',res)),m:`Undo: remove ${a[i]}, now try without it.`});go(i+1)};
+ go(0);F.push({h:VZ_H.side(VZ_H.list('all subsets',res)),m:`${res.length} subsets = 2^${a.length}. Each item: take it or skip it.`});return F}},
+jump:{t:'Greedy: farthest reach so far',in:[['Max jump at each index','2,3,1,1,4']],run([s]){const a=vzNums(s).slice(0,14);const F=[];let far=0;
+ for(let i=0;i<a.length;i++){if(i>far){F.push({h:VZ_H.arr(a,{hi:{[i]:'bad'}})+VZ_H.stat([['farthest',far]]),m:`Index ${i} is past the farthest reach (${far}): stuck. Answer false.`});return F}
+  far=Math.max(far,i+a[i]);F.push({h:VZ_H.arr(a,{hi:Object.fromEntries(a.map((_,j)=>[j,j===i?'hot':j<=far?'win':''])),ptr:{[i]:'i'}})+VZ_H.stat([['farthest',far]]),m:`From ${i} you can reach ${i+a[i]}. Farthest reach is now ${far}.`});if(far>=a.length-1)break}
+ F.push({h:VZ_H.arr(a,{hi:{[a.length-1]:'good'}}),m:'The last index is reachable. One pass, no need to try every path.'});return F}},
+merge:{t:'Intervals: sort, then merge overlaps',in:[['Intervals (start-end)','1-3,2-6,8-10,15-18']],run([s]){const iv=String(s).split(',').map(x=>x.split('-').map(Number)).filter(x=>x.length===2&&!isNaN(x[0])).slice(0,8).sort((a,b)=>a[0]-b[0]);const F=[];const mx=Math.max(...iv.map(x=>x[1]),1);
+ const bars=(hot,out)=>`<div class="vz-iv">${iv.map((x,i)=>`<div><span style="left:${x[0]/mx*100}%;width:${Math.max(2,(x[1]-x[0])/mx*100)}%" class="${i===hot?'hot':''}">${x[0]}–${x[1]}</span></div>`).join('')}<div class="out">${out.map(x=>`<span style="left:${x[0]/mx*100}%;width:${Math.max(2,(x[1]-x[0])/mx*100)}%">${x[0]}–${x[1]}</span>`).join('')}</div></div>`;
+ const out=[];iv.forEach((x,i)=>{const last=out.at(-1);let m;if(last&&x[0]<=last[1]){last[1]=Math.max(last[1],x[1]);m=`${x[0]}–${x[1]} starts before ${last[1]} ends: merge into ${last[0]}–${last[1]}.`}else{out.push([...x]);m=`${x[0]}–${x[1]} doesn't overlap: start a new block.`}F.push({h:bars(i,out),m})});
+ F.push({h:bars(-1,out),m:`Merged: ${out.map(x=>'['+x+']').join(' ')}. Sorting by start is what makes one pass enough.`});return F}},
+climb:{t:'DP: build big answers from small ones',in:[['n (steps)','6']],run([s]){const n=Math.min(15,Math.max(1,+s||5));const dp=Array(n+1).fill('');const F=[];dp[0]=1;dp[1]=1;
+ F.push({h:VZ_H.arr(dp,{hi:{0:'good',1:'good'}}),m:'dp[i] = ways to reach step i. Base cases: dp[0] = 1, dp[1] = 1.'});
+ for(let i=2;i<=n;i++){dp[i]=dp[i-1]+dp[i-2];F.push({h:VZ_H.arr(dp,{hi:{[i]:'hot',[i-1]:'sel',[i-2]:'sel'}}),m:`The last move was 1 step or 2 steps, so dp[${i}] = dp[${i-1}] + dp[${i-2}] = ${dp[i]}.`})}
+ F.push({h:VZ_H.arr(dp,{hi:{[n]:'good'}}),m:`Answer dp[${n}] = ${dp[n]}. Each value computed once: O(n).`});return F}},
+coin:{t:'DP table: fewest coins',in:[['Coins','1,2,5'],['Amount','11']],run([s,t]){const c=vzNums(s).slice(0,5),A=Math.min(20,Math.max(0,+t||0));const dp=Array(A+1).fill('∞');dp[0]=0;const F=[{h:VZ_H.arr(dp,{hi:{0:'good'}}),m:'dp[x] = fewest coins to make x. dp[0] = 0, the rest unknown (∞).'}];
+ for(let x=1;x<=A;x++){let best=Infinity,from=-1,coin=0;c.forEach(k=>{if(k<=x&&dp[x-k]!=='∞'&&dp[x-k]+1<best){best=dp[x-k]+1;from=x-k;coin=k}});if(best<Infinity)dp[x]=best;F.push({h:VZ_H.arr(dp,{hi:{[x]:'hot',...(from>=0?{[from]:'sel'}:{})}}),m:best<Infinity?`For ${x}: try every coin. Best is coin ${coin} on top of dp[${from}] = ${dp[from]}, so dp[${x}] = ${best}.`:`${x} can't be made yet.`})}
+ F.push({h:VZ_H.arr(dp,{hi:{[A]:'good'}}),m:`Answer: ${dp[A]==='∞'?-1:dp[A]}. O(amount × coins).`});return F}},
+kadane:{t:'Kadane: extend or restart',in:[['Array','-2,1,-3,4,-1,2,1,-5,4']],run([s]){const a=vzNums(s).slice(0,14);const F=[];let cur=0,best=-Infinity,st=0,bs=[0,0];
+ a.forEach((x,i)=>{let m;if(cur+x<x){cur=x;st=i;m=`Carrying ${cur-x+x===x?'a negative sum':'it'} only hurts, so restart at ${x}.`}else{cur+=x;m=`Extend: current sum ${cur}.`}if(cur>best){best=cur;bs=[st,i];m+=' New best!'}
+  F.push({h:VZ_H.arr(a,{hi:Object.fromEntries(a.map((_,j)=>[j,j>=st&&j<=i?'win':''])),ptr:{[i]:'i'}})+VZ_H.stat([['current',cur],['best',best]]),m})});
+ F.push({h:VZ_H.arr(a,{hi:Object.fromEntries(a.map((_,j)=>[j,j>=bs[0]&&j<=bs[1]?'good':'dim']))})+VZ_H.stat([['answer',best]]),m:`Best subarray sum ${best}. At each step: is it better to extend or start fresh?`});return F}},
+lcs:{t:'2D DP table over two strings',in:[['Text 1','abcde'],['Text 2','ace']],run([s,t]){const A=[...String(s)].slice(0,8),B=[...String(t)].slice(0,8);const dp=Array.from({length:A.length+1},()=>Array(B.length+1).fill(0));const F=[];
+ const tb=(hi)=>`<table class="vz-tab"><tr><th></th><th>·</th>${B.map(c=>`<th>${esc(c)}</th>`).join('')}</tr>${dp.map((r,i)=>`<tr><th>${i?esc(A[i-1]):'·'}</th>${r.map((v,j)=>`<td class="${hi[i+','+j]||''}">${v}</td>`).join('')}</tr>`).join('')}</table>`;
+ for(let i=1;i<=A.length;i++)for(let j=1;j<=B.length;j++){if(A[i-1]===B[j-1]){dp[i][j]=dp[i-1][j-1]+1;F.push({h:tb({[i+','+j]:'hot',[(i-1)+','+(j-1)]:'sel'}),m:`“${A[i-1]}” = “${B[j-1]}”: diagonal + 1 = ${dp[i][j]}.`})}else{dp[i][j]=Math.max(dp[i-1][j],dp[i][j-1]);F.push({h:tb({[i+','+j]:'hot',[(i-1)+','+j]:'sel',[i+','+(j-1)]:'sel'}),m:`Different letters: take the bigger of up and left = ${dp[i][j]}.`})}}
+ F.push({h:tb({[A.length+','+B.length]:'good'}),m:`Bottom-right cell = ${dp[A.length][B.length]}: the answer.`});return F}},
+xor:{t:'XOR cancels pairs',in:[['Array','4,1,2,1,2']],run([s]){const a=vzNums(s).slice(0,12);const F=[];let x=0;const b=v=>(v>>>0).toString(2).padStart(4,'0');
+ a.forEach((v,i)=>{const o=x;x^=v;F.push({h:VZ_H.arr(a,{hi:{[i]:'hot'},ptr:{[i]:'i'}})+`<div class="vz-bits"><span>${b(o)}</span><span>^ ${b(v)}</span><span class="r">= ${b(x)} (${x})</span></div>`,m:`${o} XOR ${v} = ${x}. Equal numbers cancel to 0.`})});
+ F.push({h:VZ_H.arr(a)+VZ_H.stat([['answer',x]]),m:`Everything that appeared twice cancelled out. Left: ${x}. O(n), O(1) memory.`});return F}},
+trie:{t:'Trie: words share their prefixes',in:[['Words','car,cat,cart,dog']],run([s]){const W=String(s).split(/[,\s]+/).filter(Boolean).slice(0,5);const root={c:{},e:0};const F=[];
+ const draw=(hot)=>{const L=[];const walk=(n,pre,d)=>{Object.keys(n.c).sort().forEach(k=>{const p=pre+k;L.push(`<div style="padding-left:${d*18}px" class="${hot&&hot.startsWith(p)&&hot.length>=p.length?'hot':''}">${k}${n.c[k].e?' <b>●</b>':''}</div>`);walk(n.c[k],p,d+1)})};walk(root,'',0);return `<div class="vz-trie"><div class="mut">root</div>${L.join('')}</div>`};
+ W.forEach(w=>{let n=root,made=0;for(const ch of w){if(!n.c[ch]){n.c[ch]={c:{},e:0};made++}n=n.c[ch]}n.e=1;F.push({h:draw(w),m:`Insert “${w}”: ${w.length-made} letters reused, ${made} new node${made===1?'':'s'}. ● marks a word end.`})});
+ F.push({h:draw(''),m:'A prefix search just walks down the letters: O(length), however many words there are.'});return F}},
+lru:{t:'LRU cache: hash map + ordered list',in:[['Capacity','2'],['Operations','put 1, put 2, get 1, put 3, get 2, put 4, get 1, get 3']],run([c,o]){const cap=Math.max(1,+c||2);const ops=String(o).split(',').map(x=>x.trim().split(/\s+/)).slice(0,12);let L=[];const F=[];
+ ops.forEach(([op,k])=>{let m;if(op==='get'){if(L.includes(k)){L=L.filter(x=>x!==k);L.unshift(k);m=`get ${k}: found. Move it to the front (most recently used).`}else m=`get ${k}: not in the cache (−1).`}else{L=L.filter(x=>x!==k);L.unshift(k);m=`put ${k}: goes to the front.`;if(L.length>cap){const out=L.pop();m+=` Over capacity, so evict the least recently used: ${out}.`}}
+  F.push({h:VZ_H.side(VZ_H.list('most recent → least recent',L,0)),m})});return F}},
+digits:{t:'Peel digits with % 10 and / 10',in:[['Number','1234']],run([s]){let n=Math.abs(parseInt(s)||0);const F=[];let r=0;
+ if(!n)return[{h:'',m:'0 reversed is 0.'}];while(n>0){const d=n%10;r=r*10+d;n=Math.floor(n/10);F.push({h:VZ_H.stat([['digit = n % 10',d],['result',r],['n = n / 10',n]]),m:`Take the last digit ${d} and append it: result = result × 10 + ${d} = ${r}.`})}
+ F.push({h:VZ_H.stat([['answer',r]]),m:'O(number of digits). In C++ check overflow before result × 10.'});return F}},
+fib:{t:'Recursion: the call tree',in:[['n (2 to 5)','4']],run([s]){const n=Math.min(5,Math.max(1,+s||4));const F=[];const memo={};const lines=[];
+ const go=(k,d)=>{lines.push({k,d,v:null});const me=lines.length-1;F.push({h:vzCalls(lines,me),m:`Call f(${k}).${k<2?' Base case.':' It needs f('+(k-1)+') and f('+(k-2)+').'}`});
+  const v=k<2?k:go(k-1,d+1)+go(k-2,d+1);lines[me].v=v;F.push({h:vzCalls(lines,me),m:`f(${k}) returns ${v}.${memo[k]!==undefined?' (computed before! Memo would skip this.)':''}`});memo[k]=v;return v};
+ go(n,0);F.push({h:vzCalls(lines,-1),m:`${lines.length} calls for n=${n}. Many repeat: storing them (memo) turns this into DP.`});return F}},
+sql:{t:'SQL: join, group, count',in:[],run(){const P2=[['1','Ali'],['2','Mona'],['3','Omar']],O=[['1','pen'],['1','book'],['3','cup']];const F=[];
+ const tb=(h,rows,hi)=>`<table class="vz-tab"><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${rows.map((r,i)=>`<tr>${r.map(c=>`<td class="${hi&&hi.includes(i)?'hot':''}">${c}</td>`).join('')}</tr>`).join('')}</table>`;
+ F.push({h:`<div class="vz-side">${tb(['id','name'],P2)}${tb(['person_id','item'],O)}</div>`,m:'Two tables: people and their orders.'});
+ const J=P2.flatMap(p=>{const m=O.filter(o=>o[0]===p[0]);return m.length?m.map(o=>[p[1],o[1]]):[[p[1],'NULL']]});
+ F.push({h:tb(['name','item'],J,[J.length-1]),m:'LEFT JOIN orders ON id = person_id: every person stays, Mona gets NULL because she has no orders.'});
+ F.push({h:tb(['name','COUNT(item)'],[['Ali','2'],['Mona','0'],['Omar','1']]),m:'GROUP BY name and COUNT(item): one row per person. COUNT ignores NULL, so Mona has 0.'});return F}}
+};
+function vzTree(s){const t=String(s).split(/[,\s]+/).filter(Boolean).slice(0,15);if(!t.length||t[0]==='null')return null;const v=[],l=[],r=[];const q=[];v.push(t[0]);l.push(null);r.push(null);q.push(0);let k=1;
+ while(q.length&&k<t.length){const i=q.shift();for(const side of [l,r]){if(k>=t.length)break;const x=t[k++];if(x!=='null'){v.push(x);l.push(null);r.push(null);side[i]=v.length-1;q.push(v.length-1)}}}
+ const pos={};let c=0;const dep={};const ino=(i,d)=>{if(i==null)return;ino(l[i],d+1);pos[i]=c++;dep[i]=d;ino(r[i],d+1)};ino(0,0);return {v,l,r,pos,dep,n:c,h:Math.max(...Object.values(dep))+1}}
+function vzTreeSvg(T,hi,val){const W=Math.max(220,T.n*44),H=T.h*62+10;const X=i=>22+T.pos[i]*(W-44)/Math.max(1,T.n-1),Y=i=>26+T.dep[i]*62;let g='';
+ T.v.forEach((_,i)=>{[T.l[i],T.r[i]].forEach(c=>{if(c!=null)g+=`<line x1="${X(i)}" y1="${Y(i)}" x2="${X(c)}" y2="${Y(c)}"/>`})});
+ T.v.forEach((x,i)=>{g+=`<g class="${hi[i]||''}"><circle cx="${X(i)}" cy="${Y(i)}" r="17"/><text x="${X(i)}" y="${Y(i)+5}">${esc(x)}</text>${val&&val[i]!=null?`<text class="rv" x="${X(i)+22}" y="${Y(i)-12}">${val[i]}</text>`:''}</g>`});
+ return `<svg class="vz-tree" viewBox="0 0 ${W} ${H}" style="max-width:${W}px">${g}</svg>`}
+function vzCalls(lines,hot){return `<div class="vz-calls">${lines.map((x,i)=>`<div style="padding-left:${x.d*22}px" class="${i===hot?'hot':''}">f(${x.k})${x.v!=null?` = <b>${x.v}</b>`:' …'}</div>`).join('')}</div>`}
+// which animation each pattern family uses when a problem has no hand-written guide
+const FAMVZ={basics:'scan',hash:'count',prefix:'prefix',two:'two',win:'win',bs:'bs',stack:'mono',list:'revlist',tree:'tree',graph:'grid',heap:'heap',back:'subsets',greedy:'jump',interval:'merge',dp:'climb',bits:'xor',trie:'trie',design:'lru',math:'digits',rec:'fib',sql:'sql'};
+// smarter default from the problem's own words (title/slug), still without copying anything
+const VZHINT=[[/parenthes|bracket/,'paren'],[/palindrom/,'pal'],[/stock/,'stock'],[/two.?sum|pair.*sum/,'hash2sum'],[/maximum.?subarray/,'kadane'],[/subarray.*sum|sum.*subarray/,'prefix'],[/coin/,'coin'],[/common.?subsequence|edit.?distance/,'lcs'],[/level.?order|right.?side/,'bfs'],[/island|flood|region/,'grid'],[/merge.?interval|insert.?interval|overlap/,'merge'],[/jump/,'jump'],[/reverse.*list/,'revlist'],[/single.?number|xor/,'xor'],[/subset|combination|permutation/,'subsets'],[/kth|k-th|top.?k/,'heap'],[/temperature|next.?greater/,'mono'],[/climb|stairs|tribonacci/,'climb'],[/fibonacci/,'fib'],[/robber/,'rob'],[/container.*water/,'water'],[/course.?schedule|topolog|alien/,'topo'],[/cycle/,'cycle'],[/merge.*sorted.*list/,'merge2'],[/min.?stack/,'minstack'],[/product.*except/,'prodex'],[/anagram|duplicate|frequen/,'count'],[/lru|cache/,'lru'],[/trie|prefix.?tree|word.?dictionary/,'trie']];
+function vzPick(o,g){if(g.vz&&VZ[g.vz])return g.vz;const t=(o.slug+' '+o.title).toLowerCase();const h=VZHINT.find(([re])=>re.test(t));if(h)return h[1];return FAMVZ[g.fam]||'scan'}
+// player
+const VP={k:null,F:[],i:0,timer:null,inp:null};
+function vzMount(el,key,ex){VP.k=key;const Z=VZ[key];const vals=Z.in.map((x,i)=>ex&&ex[i]!=null?ex[i]:x[1]);VP.inp=vals;
+ el.innerHTML=`<div class="vz"><div class="vz-head"><b>${esc(Z.t)}</b></div><div class="vz-stage" id="vzStage"></div><p class="vz-msg" id="vzMsg" aria-live="polite"></p>
+ <div class="vz-ctl"><button data-vz="prev" aria-label="Previous step">◀</button><button class="pri" data-vz="play">▶ Play</button><button data-vz="next" aria-label="Next step">▶|</button><span class="vz-step mono small" id="vzStep"></span></div>
+ ${Z.in.length?`<details class="vz-own"><summary class="small">✏️ Try your own input</summary><div class="vz-in">${Z.in.map((x,i)=>`<label class="small">${esc(x[0])}<input type="text" data-vzin="${i}" value="${esc(String(vals[i]))}"></label>`).join('')}<button data-vz="run">Run</button></div></details>`:''}</div>`;
+ vzBuild()}
+function vzBuild(){vzStop();try{VP.F=VZ[VP.k].run(VP.inp)}catch(e){VP.F=[{h:'',m:'That input did not work. Try the example format.'}]}if(!VP.F.length)VP.F=[{h:'',m:'Nothing to show for that input.'}];VP.i=0;vzShow()}
+function vzShow(){const f=VP.F[VP.i];const st=document.getElementById('vzStage');if(!st)return vzStop();st.innerHTML=f.h;document.getElementById('vzMsg').innerHTML=esc(f.m);document.getElementById('vzStep').textContent=`step ${VP.i+1} / ${VP.F.length}`}
+function vzStop(){clearInterval(VP.timer);VP.timer=null;const b=document.querySelector('[data-vz="play"]');if(b)b.textContent='▶ Play'}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-vz]');if(!b)return;const a=b.dataset.vz;
+ if(a==='prev'){vzStop();VP.i=Math.max(0,VP.i-1);vzShow()}else if(a==='next'){vzStop();VP.i=Math.min(VP.F.length-1,VP.i+1);vzShow()}
+ else if(a==='play'){if(VP.timer){vzStop();return}if(VP.i>=VP.F.length-1)VP.i=0;vzShow();b.textContent='⏸ Pause';VP.timer=setInterval(()=>{if(VP.i<VP.F.length-1){VP.i++;vzShow()}else vzStop()},1300)}
+ else if(a==='run'){VP.inp=[...document.querySelectorAll('[data-vzin]')].map(x=>x.value);vzBuild()}});
+Object.assign(VZ,{
+topo:{t:'Topological order (Kahn): take what has no blockers',in:[['Edges (a>b = a before b)','0>1,0>2,1>3,2>3'],['Number of items','4']],run([s,n]){const N=Math.min(10,Math.max(1,+n||4));const E=String(s).split(',').map(x=>x.split('>').map(Number)).filter(x=>x.length===2&&x[0]<N&&x[1]<N);const ind=Array(N).fill(0);const adj=Array.from({length:N},()=>[]);E.forEach(([a,b])=>{adj[a].push(b);ind[b]++});const F=[];const q=[];const order=[];
+ ind.forEach((d,i)=>{if(!d)q.push(i)});const lab=Object.fromEntries(ind.map((_,i)=>[i,'item '+i]));
+ F.push({h:VZ_H.arr([...ind],{lab})+VZ_H.side(VZ_H.list('ready (0 blockers)',q),VZ_H.list('order',order)),m:'Top row = how many things must come before each item. Items with 0 are ready.'});
+ while(q.length){const u=q.shift();order.push(u);const freed=[];adj[u].forEach(v=>{ind[v]--;if(!ind[v]){q.push(v);freed.push(v)}});
+  F.push({h:VZ_H.arr([...ind],{lab,hi:{[u]:'good',...Object.fromEntries(adj[u].map(v=>[v,'hot']))}})+VZ_H.side(VZ_H.list('ready',q),VZ_H.list('order',order,order.length-1)),m:`Take ${u}. Its followers lose one blocker${freed.length?`; ${freed.join(', ')} become ready`:''}.`})}
+ F.push({h:VZ_H.side(VZ_H.list('order',order)),m:order.length===N?`All ${N} items ordered: possible.`:`Only ${order.length} of ${N} could be taken: there is a cycle, so it's impossible.`});return F}},
+cycle:{t:'Fast and slow pointers',in:[['List','3,2,0,-4'],['Tail links back to index (−1 = no cycle)','1']],run([s,p]){const a=vzNums(s).slice(0,8);const pos=+p;const nx=i=>i+1<a.length?i+1:(pos>=0?pos:null);const F=[];let sl=0,fa=0;
+ const draw=m=>F.push({h:`<div class="vz-ll">${a.map((v,i)=>`<span class="vz-node ${i===sl&&i===fa?'good':i===fa?'hot':i===sl?'sel':''}">${v}<small>${[i===sl?'slow':'',i===fa?'fast':''].filter(Boolean).join('+')}</small></span><span class="vz-arw">${i+1<a.length?'→':pos>=0?'↩'+pos:'∅'}</span>`).join('')}</div>`,m});
+ draw('Both start at the head. Slow moves 1 step, fast moves 2.');
+ for(let k=0;k<20;k++){sl=nx(sl);const f1=nx(fa);fa=f1==null?null:nx(f1);if(fa==null||sl==null){draw('Fast fell off the end: no cycle.');return F}if(sl===fa){draw('They met: there is a cycle!');return F}draw(`slow at ${a[sl]}, fast at ${a[fa]}.`)}return F}},
+merge2:{t:'Merge two sorted lists',in:[['List A','1,2,4'],['List B','1,3,4']],run([s,t]){const A=vzNums(s).slice(0,8).sort((x,y)=>x-y),B=vzNums(t).slice(0,8).sort((x,y)=>x-y);const F=[];const out=[];let i=0,j=0;
+ const d=(m,w)=>F.push({h:VZ_H.arr(A,{hi:{[i]:w==='a'?'good':'hot'},ptr:{[i]:'a'}})+VZ_H.arr(B,{hi:{[j]:w==='b'?'good':'hot'},ptr:{[j]:'b'}})+VZ_H.side(VZ_H.list('merged',out,out.length-1)),m});
+ while(i<A.length&&j<B.length){if(A[i]<=B[j]){out.push(A[i]);d(`${A[i]} ≤ ${B[j]}: take ${A[i]} from A.`,'a');i++}else{out.push(B[j]);d(`${B[j]} < ${A[i]}: take ${B[j]} from B.`,'b');j++}}
+ while(i<A.length)out.push(A[i++]);while(j<B.length)out.push(B[j++]);F.push({h:VZ_H.side(VZ_H.list('merged',out)),m:'One list ran out: attach the rest of the other. O(n + m).'});return F}},
+minstack:{t:'Min stack: a second stack of minimums',in:[['Pushes','5,3,7,2,8']],run([s]){const a=vzNums(s).slice(0,8);const st=[],mn=[];const F=[];
+ a.forEach(x=>{st.push(x);mn.push(mn.length?Math.min(x,mn.at(-1)):x);F.push({h:VZ_H.side(VZ_H.stack('stack',[...st],1),VZ_H.stack('min so far',[...mn],1)),m:`push ${x}. Min stack gets min(${x}, previous min) = ${mn.at(-1)}. getMin() = ${mn.at(-1)}.`})});
+ while(st.length>1){const x=st.pop();mn.pop();F.push({h:VZ_H.side(VZ_H.stack('stack',[...st],1),VZ_H.stack('min so far',[...mn],1)),m:`pop ${x}. Both stacks pop, and the minimum is instantly ${mn.at(-1)} again.`})}return F}},
+prodex:{t:'Left products × right products',in:[['Array','1,2,3,4']],run([s]){const a=vzNums(s).slice(0,10);const ans=a.map(()=>1);const F=[];let L=1;
+ a.forEach((x,i)=>{ans[i]=L;F.push({h:VZ_H.arr(a,{hi:Object.fromEntries(a.map((_,j)=>[j,j<i?'win':j===i?'hot':'']))})+VZ_H.arr([...ans],{noidx:true,lab:{}})+VZ_H.stat([['left product',L]]),m:`Left pass: answer[${i}] = product of everything left of it = ${L}.`});L*=x});
+ let R=1;for(let i=a.length-1;i>=0;i--){ans[i]*=R;F.push({h:VZ_H.arr(a,{hi:Object.fromEntries(a.map((_,j)=>[j,j>i?'win':j===i?'hot':'']))})+VZ_H.arr([...ans],{noidx:true,lab:{}})+VZ_H.stat([['right product',R]]),m:`Right pass: multiply by everything right of it (${R}) → ${ans[i]}.`});R*=a[i]}return F}},
+rob:{t:'DP: take this house or skip it',in:[['Money per house','2,7,9,3,1']],run([s]){const a=vzNums(s).slice(0,12);const dp=a.map(()=>'');const F=[];
+ a.forEach((x,i)=>{const take=(i>=2?dp[i-2]:0)+x,skip=i>=1?dp[i-1]:0;dp[i]=Math.max(take,skip);F.push({h:VZ_H.arr(a,{hi:{[i]:'hot'}})+VZ_H.arr([...dp],{noidx:true,lab:{},hi:{[i]:take>=skip?'good':'sel'}}),m:`House ${i}: take it (${i>=2?dp[i-2]:0} + ${x} = ${take}) or skip it (${skip}). Best so far ${dp[i]}.`})});
+ F.push({h:VZ_H.arr(dp,{hi:{[a.length-1]:'good'}}),m:`Answer ${dp.at(-1)}. Only the last two values are needed.`});return F}},
+water:{t:'Two pointers: move the shorter wall',in:[['Heights','1,8,6,2,5,4,8,3,7']],run([s]){const a=vzNums(s).slice(0,14);const F=[];let l=0,r=a.length-1,best=0;
+ while(l<r){const ar=(r-l)*Math.min(a[l],a[r]);best=Math.max(best,ar);const hi={};a.forEach((_,j)=>{if(j<l||j>r)hi[j]='dim';else if(j>l&&j<r)hi[j]='win'});hi[l]=hi[r]='hot';
+  F.push({h:VZ_H.arr(a,{hi,ptr:{[l]:'L',[r]:'R'}})+VZ_H.stat([['area',`${r-l} × ${Math.min(a[l],a[r])} = ${ar}`],['best',best]]),m:`Width ${r-l}, shorter wall ${Math.min(a[l],a[r])}. ${a[l]<a[r]?'Left':'Right'} wall is shorter, so it moves: keeping it can only make things worse.`});if(a[l]<a[r])l++;else r--}
+ F.push({h:VZ_H.arr(a)+VZ_H.stat([['answer',best]]),m:`Most water: ${best}. O(n).`});return F}}
+});
+// ---------- problem picture: show an example input and its expected output ----------
+function ioShow(v,l){const s=String(v).trim();
+ if(/→/.test(s)&&!/[a-z]{3,}/i.test(s.replace(/\(.*\)/,'')))return `<div class="vz-ll">${s.split('→').map(x=>`<span class="vz-node">${esc(x.trim())}</span>`).join('<span class="vz-arw">→</span>')}</div>${/\(/.test(s)?`<div class="small mut">${esc(s.match(/\(.*\)/)[0])}</div>`:''}`;
+ if(/^[^/]+(\/[^/]+)+$/.test(s)&&/,/.test(s)){const g=s.split('/').map(r=>r.split(',').map(x=>x.trim()));const bin=g.every(r=>r.every(c=>c==='0'||c==='1'));
+  return bin?`<div class="vz-grid" style="grid-template-columns:repeat(${g[0].length},28px)">${g.map(r=>r.map(c=>`<i class="${c==='1'?'land':''}" style="width:28px;height:28px">${c}</i>`).join('')).join('')}</div>`:`<table class="vz-tab">${g.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</table>`}
+ if(/^[01]+(\/[01]+)+$/.test(s)){const g=s.split('/');return `<div class="vz-grid" style="grid-template-columns:repeat(${g[0].length},28px)">${g.map(r=>[...r].map(c=>`<i class="${c==='1'?'land':''}" style="width:28px;height:28px">${c}</i>`).join('')).join('')}</div>`}
+ if(/null/.test(s)||(l==='root'&&/^-?\d+(,-?\d+)*$/.test(s))){const T=vzTree(s);if(T)return vzTreeSvg(T,{},null)}
+ if(/^\d+-\d+(,\s*\d+-\d+)+$/.test(s)){const iv=s.split(',').map(x=>x.split('-').map(Number));const mx=Math.max(...iv.map(x=>x[1]));return `<div class="vz-iv">${iv.map(x=>`<div><span style="left:${x[0]/mx*100}%;width:${Math.max(2,(x[1]-x[0])/mx*100)}%">${x[0]}–${x[1]}</span></div>`).join('')}</div>`}
+ if(/^-?\d+(\.\d+)?(\s*,\s*-?\d+(\.\d+)?)+$/.test(s))return VZ_H.arr(s.split(',').map(x=>x.trim()));
+ if(/^-?\d+$/.test(s))return `<div class="vz-row"><div class="vz-c">${esc(s)}</div></div>`;
+ if(/^[\w]+(\s*,\s*[\w]+)+$/.test(s)&&s.split(',').length<=12)return VZ_H.arr(s.split(',').map(x=>x.trim()));
+ if(s.length<=16&&!/\s/.test(s))return VZ_H.arr([...s]);
+ return `<div class="vz-txt">${esc(s)}</div>`}
+function ioPanel(ins,out,why){ins=ins.filter(x=>x[1]!=='');return `<div class="io"><div class="io-in">${ins.map(([l,v])=>`<div class="io-row"><span class="io-l">${esc(l)}</span><div class="io-v">${ioShow(v,l)}</div></div>`).join('')}</div>
+ <div class="io-arrow" aria-hidden="true">⬇</div><div class="io-out"><span class="io-l">Expected output</span><div class="io-ans">${esc(out)}</div>${why?`<div class="small mut">${esc(why)}</div>`:''}</div></div>`}
+
+// read LeetCode-style input ("nums = [2,7], target = 9", "[[1,2],[3,4]]", "\"abc\"") into named parts
+function lcParse(raw){const s=String(raw).trim();if(!s)return[];const parts=s.split(/,\s*(?=[A-Za-z_]\w*\s*=)/);
+ return parts.map((p,i)=>{const m=p.match(/^\s*([A-Za-z_]\w*)\s*=\s*([\s\S]*)$/);let l=m?m[1]:(parts.length>1?'input '+(i+1):'input'),v=(m?m[2]:p).trim();
+  try{if(/^\[/.test(v)){const j=JSON.parse(v);if(Array.isArray(j)&&j.length&&Array.isArray(j[0]))v=j.map(r=>r.join(',')).join('/');else if(Array.isArray(j)){if(j.some(x=>x===null)&&/root|tree/i.test(l+' null'))l=l==='input'?'root':l;v=j.map(x=>x===null?'null':x).join(',');if(!v)v='(empty)'}}
+   else if(/^".*"$/.test(v))v=JSON.parse(v)}catch(e){}
+  return [l,v]})}
+
+// ================= HAND-WRITTEN GUIDES, BATCH 1 =================
+// Own-words summaries (never LeetCode's text), problem-specific hints, pseudocode and the
+// example fed to the animation. Add more batches the same way, or in site/data/guides.json.
+// Fields: goal, vz (animation id), ex ([inputs]), key, hints[3], pseudo, cx, traps[]
+Object.assign(GUIDES,{
+'two-sum':{goal:'Find the two positions whose values add up to a target. Exactly one pair works.',vz:'hash2sum',ex:['3,8,4,11,5','9'],key:'remember each value’s index; look up target − x',hints:['For each number x, which exact value would complete it?','Store values you have already passed in a map: value → index.','Check the map for target − x before you insert x, so a number never pairs with itself.'],pseudo:'seen = {}\nfor i, x in nums:\n    if target - x in seen: return [seen[target - x], i]\n    seen[x] = i',cx:'O(n) time, O(n) space'},
+'valid-parentheses':{goal:'Decide whether every bracket in a string is closed by the right kind, in the right order.',vz:'paren',ex:['({[]})[]'],key:'push openers, pop on closers',hints:['Which open bracket must the next closing bracket match: the first one or the newest one?','The newest unmatched opener is exactly what a stack top gives you.','Push openers; on a closer, the top must be its partner or it fails. At the end the stack must be empty.'],pseudo:'stack = []\nfor c in s:\n    if c is an opener: push c\n    else if stack empty or pop() != partner(c): return false\nreturn stack is empty'},
+'best-time-to-buy-and-sell-stock':{goal:'Pick one day to buy and a later day to sell to make the most profit (or 0).',vz:'stock',ex:['7,1,5,3,6,4'],key:'track the cheapest price so far',hints:['If you sell on day i, which buy day is best?','The best buy day for any sell day is the cheapest day before it.','Walk once: update the minimum, and the best of price − minimum.'],pseudo:'lo = +inf; best = 0\nfor p in prices:\n    lo = min(lo, p)\n    best = max(best, p - lo)\nreturn best'},
+'contains-duplicate':{goal:'Say whether any value appears at least twice.',vz:'count',ex:['1,2,3,1'],key:'set membership',hints:['Sorting works in O(n log n). Can you do one pass?','Keep a set of values you have seen.','If a value is already in the set, return true.'],pseudo:'seen = set()\nfor x in nums:\n    if x in seen: return true\n    seen.add(x)\nreturn false'},
+'valid-anagram':{goal:'Check whether two strings use exactly the same letters the same number of times.',vz:'count',ex:['anagram'],key:'letter counts must match',hints:['Different lengths can never be anagrams.','Count each letter of the first string (26 slots are enough).','Subtract the counts with the second string; any non-zero slot means no.'],pseudo:'if len differ: return false\ncnt[26] = 0\nfor i: cnt[s[i]]++, cnt[t[i]]--\nreturn all cnt == 0'},
+'group-anagrams':{goal:'Put words that are rearrangements of each other into the same group.',vz:'count',ex:['eat'],key:'same signature → same bucket',hints:['What do all anagrams have in common?','Their sorted letters (or their 26 letter counts) are identical. Use that as a key.','Map key → list of words, then return the lists.'],pseudo:'groups = {}\nfor w in words:\n    key = sorted(w)\n    groups[key].append(w)\nreturn groups.values()'},
+'top-k-frequent-elements':{goal:'Return the k values that appear most often.',vz:'heap',ex:['1,1,1,2,2,3','2'],key:'count, then keep the top k',hints:['First count every value with a map.','Keep a min-heap of size k ordered by count, popping the weakest when it grows past k.','Or bucket by count (index = frequency) for O(n).'],pseudo:'cnt = counts(nums)\nheap = min-heap by count\nfor v, c in cnt:\n    push (c, v); if size > k: pop\nreturn values in heap'},
+'product-of-array-except-self':{goal:'For each position, the product of all other values, without using division.',vz:'prodex',ex:['1,2,3,4'],key:'prefix products × suffix products',hints:['Product of everything except i = product of the left part × product of the right part.','Build the left products in one pass from the left.','Multiply in the right products in a second pass from the right, using one running variable.'],pseudo:'ans[i] = product of nums[0..i-1]   (left pass)\nright = 1\nfor i from n-1 down to 0:\n    ans[i] *= right; right *= nums[i]'},
+'longest-consecutive-sequence':{goal:'Length of the longest run of consecutive integers that can be formed from the values (any order).',vz:'count',ex:['100,4,200,1,3,2'],key:'start counting only at run starts',hints:['Put all values in a set for O(1) lookups.','A value starts a run only if value − 1 is not in the set.','From each start, count up while value + 1 exists. Each value is visited once.'],pseudo:'S = set(nums); best = 0\nfor x in S:\n    if x - 1 not in S:\n        y = x; while y + 1 in S: y++\n        best = max(best, y - x + 1)'},
+'valid-palindrome':{goal:'Ignoring case and non-letters/digits, does the text read the same both ways?',vz:'pal',ex:['A man, a plan, a canal: Panama'],key:'pointers from both ends',hints:['Compare the first and last useful characters.','Skip characters that are not letters or digits.','Move both pointers inward until they meet.'],pseudo:'L = 0; R = n - 1\nwhile L < R:\n    skip non-alnum on both sides\n    if lower(s[L]) != lower(s[R]): return false\n    L++; R--\nreturn true'},
+'3sum':{goal:'List all different triples that add up to zero.',vz:'two',ex:['-4,-1,-1,0,1,2','1'],key:'fix one, two pointers on the rest',hints:['Sort first. Duplicates become neighbours.','Fix nums[i] and look for a pair summing to −nums[i] in the part to its right.','Use two pointers for the pair; skip equal values for i, L and R to avoid repeats.'],pseudo:'sort nums\nfor i in 0..n-3:\n    if i > 0 and nums[i] == nums[i-1]: continue\n    L, R = i+1, n-1\n    two-pointer for sum == -nums[i], skipping duplicates'},
+'container-with-most-water':{goal:'Choose two vertical lines that hold the most water between them.',vz:'water',ex:['1,8,6,2,5,4,8,3,7'],key:'move the shorter wall',hints:['Area = width × the shorter height.','Start with the widest pair: both ends.','Moving the taller wall can never help, so always move the shorter one inward.'],pseudo:'L = 0; R = n - 1; best = 0\nwhile L < R:\n    best = max(best, (R - L) * min(h[L], h[R]))\n    if h[L] < h[R]: L++ else: R--'},
+'longest-substring-without-repeating-characters':{goal:'Length of the longest stretch of a string where no character repeats.',vz:'win',ex:['abcabcbb'],key:'window + set of letters inside',hints:['The answer is one contiguous piece. Think of a window [L, R].','Grow R. When the new letter is already inside, shrink from L until it is not.','Track the best R − L + 1. (Faster: jump L using a map of last positions.)'],pseudo:'L = 0; inside = set(); best = 0\nfor R in 0..n-1:\n    while s[R] in inside: inside.remove(s[L]); L++\n    inside.add(s[R]); best = max(best, R - L + 1)'},
+'minimum-window-substring':{goal:'Shortest piece of one string that contains every character of another (with counts).',vz:'win',ex:['ADOBECODEBANC'],key:'expand until valid, shrink while valid',hints:['Count what you need from the second string.','Expand R until the window covers everything (track how many needs are met).','Then shrink L while it still covers, recording the shortest window.'],pseudo:'need = counts(t); have = 0\nfor R: add s[R]; update have\n    while have == len(need):\n        record window; remove s[L]; L++'},
+'binary-search':{goal:'Find the index of a target in a sorted array, or −1.',vz:'bs',ex:['-1,0,3,5,9,12','9'],key:'classic lo / hi / mid',hints:['Compare the target with the middle value.','If the middle is smaller, the target can only be to the right; otherwise left.','Loop while lo ≤ hi; return −1 when they cross.'],pseudo:'lo = 0; hi = n - 1\nwhile lo <= hi:\n    mid = lo + (hi - lo) / 2\n    if a[mid] == t: return mid\n    if a[mid] < t: lo = mid + 1 else hi = mid - 1\nreturn -1'},
+'search-in-rotated-sorted-array':{goal:'Find a target in a sorted array that was rotated at an unknown point, in O(log n).',vz:'bs',ex:['4,5,6,7,0,1,2','0'],key:'one half is always sorted',hints:['After picking mid, at least one side [lo..mid] or [mid..hi] is in sorted order.','Check whether the target lies inside the sorted side’s range.','If yes search that side, otherwise the other one.'],pseudo:'while lo <= hi:\n    mid = ...\n    if a[mid] == t: return mid\n    if a[lo] <= a[mid]:  (left sorted)\n        if a[lo] <= t < a[mid]: hi = mid-1 else lo = mid+1\n    else: (right sorted) mirror it'},
+'find-minimum-in-rotated-sorted-array':{goal:'Smallest value of a rotated sorted array, in O(log n).',vz:'bs',ex:['3,4,5,1,2','1'],key:'compare mid with the right end',hints:['The minimum is where the order “drops”.','If a[mid] > a[hi], the drop is to the right of mid.','Otherwise the minimum is at mid or to its left: hi = mid.'],pseudo:'lo = 0; hi = n - 1\nwhile lo < hi:\n    mid = lo + (hi - lo) / 2\n    if a[mid] > a[hi]: lo = mid + 1 else: hi = mid\nreturn a[lo]'},
+'daily-temperatures':{goal:'For each day, how many days until a warmer one (0 if never).',vz:'mono',ex:['73,74,75,71,69,72,76,73'],key:'stack of days still waiting',hints:['Days waiting for a warmer day form a decreasing sequence.','Keep their indexes on a stack.','When a warmer day comes, pop every colder day and record the distance.'],pseudo:'stack = []\nfor i, t in temps:\n    while stack and temps[top] < t:\n        j = pop(); ans[j] = i - j\n    push i'},
+'min-stack':{goal:'Design a stack that also returns its minimum in O(1).',vz:'minstack',ex:['5,3,7,2,8'],key:'second stack of minimums',hints:['A single “min” variable breaks when you pop the minimum.','Keep a second stack where each level stores the minimum up to that level.','push: push min(x, current min); pop: pop both.'],pseudo:'push(x): st.push(x); mins.push(min(x, mins.top or x))\npop(): st.pop(); mins.pop()\ngetMin(): mins.top'},
+'reverse-linked-list':{goal:'Reverse a singly linked list and return the new head.',vz:'revlist',ex:['1,2,3,4,5'],key:'prev, cur, next',hints:['Each node’s arrow must point backwards.','Before turning an arrow, save the next node so you don’t lose the list.','Loop: next = cur.next; cur.next = prev; prev = cur; cur = next.'],pseudo:'prev = null; cur = head\nwhile cur:\n    nxt = cur.next\n    cur.next = prev\n    prev = cur; cur = nxt\nreturn prev'},
+'merge-two-sorted-lists':{goal:'Join two sorted linked lists into one sorted list.',vz:'merge2',ex:['1,2,4','1,3,4'],key:'dummy head + take the smaller',hints:['A dummy node avoids a special case for the first node.','Compare the two heads and attach the smaller one.','When one list ends, attach the rest of the other.'],pseudo:'dummy; tail = dummy\nwhile a and b:\n    take smaller of a, b; tail.next = it; advance\ntail.next = a or b\nreturn dummy.next'},
+'linked-list-cycle':{goal:'Say whether following next pointers ever loops back.',vz:'cycle',ex:['3,2,0,-4','1'],key:'fast and slow pointers',hints:['A set of visited nodes works but uses memory.','Move one pointer 1 step and another 2 steps.','If there is a cycle the fast one laps the slow one; if not, fast reaches null.'],pseudo:'slow = fast = head\nwhile fast and fast.next:\n    slow = slow.next; fast = fast.next.next\n    if slow == fast: return true\nreturn false'},
+'maximum-depth-of-binary-tree':{goal:'Number of nodes on the longest path from the root down to a leaf.',vz:'tree',ex:['3,9,20,null,null,15,7'],key:'1 + max(left, right)',hints:['If you knew the depth of both subtrees, what is the depth here?','An empty tree has depth 0.','Return 1 + max(depth(left), depth(right)).'],pseudo:'depth(node):\n    if not node: return 0\n    return 1 + max(depth(node.left), depth(node.right))'},
+'invert-binary-tree':{goal:'Mirror a binary tree: every left and right child swap places.',vz:'tree',ex:['4,2,7,1,3,6,9'],key:'swap children, recurse',hints:['What does mirroring do at a single node?','Swap its two children.','Do the same for each child (recursively or with a queue).'],pseudo:'invert(node):\n    if not node: return null\n    swap(node.left, node.right)\n    invert(node.left); invert(node.right)\n    return node'},
+'binary-tree-level-order-traversal':{goal:'List the node values level by level, top to bottom.',vz:'bfs',ex:['3,9,20,null,null,15,7'],key:'queue, one level at a time',hints:['Which data structure hands nodes back in the order you found them?','A queue. Before each level, read its current size.','Pop exactly that many nodes, record them, push their children.'],pseudo:'q = [root]\nwhile q:\n    level = []\n    repeat len(q) times: node = pop; level.add(node.val); push children\n    out.add(level)'},
+'diameter-of-binary-tree':{goal:'Longest path (in edges) between any two nodes of the tree.',vz:'tree',ex:['1,2,3,4,5'],key:'height up, best path in a global',hints:['The longest path bends at some node: down its left side and down its right side.','At each node, left height + right height is a candidate.','Return the height to the parent, but keep the best candidate in an outside variable.'],pseudo:'best = 0\nh(node):\n    if not node: return 0\n    L = h(node.left); R = h(node.right)\n    best = max(best, L + R)\n    return 1 + max(L, R)'},
+'validate-binary-search-tree':{goal:'Check that every node is bigger than everything on its left and smaller than everything on its right.',vz:'tree',ex:['5,1,7,null,null,6,8'],key:'pass allowed (low, high) bounds down',hints:['Comparing a node only with its parent is not enough.','Each node has an allowed range from its ancestors.','Go left with high = node.val, right with low = node.val. (Or: inorder must be strictly increasing.)'],pseudo:'ok(node, lo, hi):\n    if not node: return true\n    if not (lo < node.val < hi): return false\n    return ok(left, lo, node.val) and ok(right, node.val, hi)'},
+'number-of-islands':{goal:'Count separate groups of connected land cells (up, down, left, right) in a grid.',vz:'grid',ex:['11000/11000/00100/00011'],key:'flood fill each new island',hints:['Scan every cell. Land you have not marked starts a new island.','From it, visit all connected land with DFS or BFS.','Mark visited cells (or turn them to water) so they are not counted again.'],pseudo:'count = 0\nfor each cell:\n    if land and not visited:\n        count++; flood(cell)   (BFS/DFS over 4 neighbours)\nreturn count'},
+'course-schedule':{goal:'Given prerequisite pairs, can all courses be finished (no circular dependency)?',vz:'topo',ex:['0>1,0>2,1>3,2>3','4'],key:'topological sort (Kahn)',hints:['Model courses as nodes and “a needs b” as an edge b → a.','A cycle means it is impossible. Count incoming edges for each node.','Repeatedly take nodes with 0 incoming edges; if you take them all, it is possible.'],pseudo:'indeg, adj from pairs\nq = nodes with indeg 0; taken = 0\nwhile q: u = pop; taken++\n    for v in adj[u]: indeg[v]--; if 0: push v\nreturn taken == n'},
+'kth-largest-element-in-an-array':{goal:'The value that would be k-th from the top if the array were sorted.',vz:'heap',ex:['3,2,1,5,6,4','2'],key:'min-heap of size k',hints:['Sorting is O(n log n). Do you need the whole order?','Keep only the k largest values seen so far in a min-heap.','When it grows past k, pop the smallest. The top is the answer.'],pseudo:'heap = []\nfor x in nums:\n    push x; if size > k: pop\nreturn heap.top'},
+'subsets':{goal:'Every possible subset of a list of different numbers.',vz:'subsets',ex:['1,2,3'],key:'take it or skip it',hints:['Each item has two choices.','Recurse over the index: one branch with the item, one without.','At the end of the list, save a copy of the current path.'],pseudo:'dfs(i):\n    if i == n: save copy(path); return\n    path.add(nums[i]); dfs(i+1); path.pop()\n    dfs(i+1)'},
+'combination-sum':{goal:'All combinations of candidate numbers (reusable) that add up to a target.',vz:'subsets',ex:['2,3,6'],key:'choose, recurse with remaining target, undo',hints:['Sort the candidates so you can stop early.','dfs(start, remaining): try each candidate from start on (reuse allowed, so pass i, not i+1).','Save the path when remaining is 0; stop when a candidate is bigger than remaining.'],pseudo:'dfs(start, rem):\n    if rem == 0: save copy(path); return\n    for i from start: if c[i] > rem: break\n        path.add(c[i]); dfs(i, rem - c[i]); path.pop()'},
+'jump-game':{goal:'Starting at index 0, where each value is a maximum jump length, can you reach the last index?',vz:'jump',ex:['2,3,1,1,4'],key:'farthest reachable index',hints:['You don’t need to try every path.','Track the farthest index reachable so far.','If you stand on an index beyond it, you are stuck.'],pseudo:'far = 0\nfor i in 0..n-1:\n    if i > far: return false\n    far = max(far, i + nums[i])\nreturn true'},
+'merge-intervals':{goal:'Combine all overlapping ranges into the fewest ranges.',vz:'merge',ex:['1-3,2-6,8-10,15-18'],key:'sort by start, extend the last',hints:['Sort by start time.','Compare each interval with the last merged one.','Overlap → extend its end with max(); otherwise start a new one.'],pseudo:'sort by start\nout = []\nfor iv: if out and iv.start <= out.last.end: out.last.end = max(...)\n        else: out.add(iv)'},
+'climbing-stairs':{goal:'Number of different ways to climb n steps taking 1 or 2 at a time.',vz:'climb',ex:['6'],key:'ways(n) = ways(n−1) + ways(n−2)',hints:['Think about your very last move.','It was a 1-step or a 2-step, so add those two counts.','Fill from the bottom; two variables are enough.'],pseudo:'a, b = 1, 1\nrepeat n - 1 times: a, b = b, a + b\nreturn b'},
+'house-robber':{goal:'Pick houses with the most money in total, never two next to each other.',vz:'rob',ex:['2,7,9,3,1'],key:'take = prev2 + x, skip = prev1',hints:['At each house you either take it or skip it.','Taking it means the best up to two houses back plus its money.','dp[i] = max(dp[i−1], dp[i−2] + money[i]).'],pseudo:'p2 = 0; p1 = 0\nfor x in money:\n    p2, p1 = p1, max(p1, p2 + x)\nreturn p1'},
+'coin-change':{goal:'Fewest coins (unlimited of each kind) to make an amount, or −1.',vz:'coin',ex:['1,2,5','11'],key:'dp[x] = 1 + min dp[x − coin]',hints:['Greedy (largest coin first) fails on some sets. Try 1,3,4 for 6.','Let dp[x] be the fewest coins for amount x; dp[0] = 0.','For x from 1 up, try every coin and keep the best.'],pseudo:'dp = [inf] * (amount+1); dp[0] = 0\nfor x in 1..amount:\n    for c in coins: if c <= x: dp[x] = min(dp[x], dp[x-c] + 1)\nreturn dp[amount] or -1'},
+'maximum-subarray':{goal:'Largest sum of any contiguous piece of the array.',vz:'kadane',ex:['-2,1,-3,4,-1,2,1,-5,4'],key:'extend or restart (Kadane)',hints:['For a piece ending at i, should it include the best piece ending at i − 1?','Only if that sum is positive; otherwise start fresh at i.','cur = max(x, cur + x); best = max(best, cur).'],pseudo:'cur = best = nums[0]\nfor x in nums[1:]:\n    cur = max(x, cur + x)\n    best = max(best, cur)\nreturn best'},
+'longest-common-subsequence':{goal:'Length of the longest sequence of characters that appears in both strings in order (gaps allowed).',vz:'lcs',ex:['abcde','ace'],key:'2D table over prefixes',hints:['Compare the last characters of the two prefixes.','Equal → 1 + answer without both. Different → best of dropping one from either side.','Fill dp[i][j] row by row; the answer is the bottom-right cell.'],pseudo:'for i in 1..m: for j in 1..n:\n    if a[i-1] == b[j-1]: dp[i][j] = dp[i-1][j-1] + 1\n    else: dp[i][j] = max(dp[i-1][j], dp[i][j-1])'},
+'single-number':{goal:'Every value appears twice except one. Find it with O(1) extra memory.',vz:'xor',ex:['4,1,2,1,2'],key:'XOR everything',hints:['What operation turns a pair of equal numbers into nothing?','x ^ x = 0 and x ^ 0 = x.','XOR all values; the pairs cancel.'],pseudo:'ans = 0\nfor x in nums: ans ^= x\nreturn ans'},
+'implement-trie-prefix-tree':{goal:'Build a structure with insert, search for a whole word, and check a prefix.',vz:'trie',ex:['apple,app,apt,bat'],key:'node with children[26] + isEnd',hints:['Store words one letter per level.','Insert creates missing children; mark the last node as a word end.','search needs isEnd; startsWith only needs the path to exist.'],pseudo:'insert(w): node = root; for c in w: node = node.child[c] or new; node.end = true\nsearch(w): walk; return node.end\nstartsWith(p): walk; return true if path exists'},
+'lru-cache':{goal:'A fixed-size key–value cache that throws out the least recently used key when full, with O(1) get and put.',vz:'lru',ex:['2','put 1, put 2, get 1, put 3, get 2, put 4, get 1, get 3'],key:'hash map + doubly linked list',hints:['Which structure finds a key in O(1)? Which keeps an order you can update in O(1)?','A map key → list node, and a doubly linked list from most to least recent.','get/put move the node to the front; when over capacity remove the tail node and its key.'],pseudo:'get(k): if k in map: move node to front; return value\nput(k, v): update or insert at front\n    if size > cap: remove tail; delete its key'},
+'reverse-integer':{t:'Reverse Integer',d:'M',fam:'math',goal:'Reverse the digits of a 32-bit integer; return 0 if the result would overflow.',vz:'digits',ex:['1234'],key:'pop digit, push digit, check overflow',hints:['Get the last digit with % 10 and drop it with / 10.','Build the answer with ans = ans × 10 + digit.','Before multiplying, check that ans is not already past INT_MAX / 10.'],pseudo:'ans = 0\nwhile x != 0:\n    d = x % 10; x /= 10\n    if ans would overflow: return 0\n    ans = ans * 10 + d'},
+'fibonacci-number':{goal:'The n-th Fibonacci number.',vz:'fib',ex:['5'],key:'recursion → memo → loop',hints:['f(n) = f(n−1) + f(n−2) with f(0)=0, f(1)=1.','Plain recursion recomputes the same calls many times (watch the call tree).','Keep two variables and loop up to n.'],pseudo:'a, b = 0, 1\nrepeat n times: a, b = b, a + b\nreturn a'},
+'combine-two-tables':{t:'Combine Two Tables',d:'E',fam:'sql',goal:'Show every person with their city and state, even people with no address.',vz:'sql',key:'LEFT JOIN keeps unmatched rows',hints:['Which table must keep all its rows?','A LEFT JOIN from the person table keeps people without an address (NULL columns).','Join on the person id.'],pseudo:'SELECT p.firstName, p.lastName, a.city, a.state\nFROM Person p LEFT JOIN Address a ON p.personId = a.personId;'}
+});
+// example input → expected output for the "understand it first" picture (own examples where possible)
+const GIO={
+'two-sum':[[['nums','3,8,4,11,5'],['target','9']],'[2, 4]','4 + 5 = 9, at positions 2 and 4'],
+'valid-parentheses':[[['s','({[]})[]']],'true','every closing bracket matches the newest open one'],
+'best-time-to-buy-and-sell-stock':[[['prices','7,1,5,3,6,4']],'5','buy on day 1 at 1, sell on day 4 at 6'],
+'contains-duplicate':[[['nums','1,2,3,1']],'true','1 appears twice'],
+'valid-anagram':[[['s','listen'],['t','silent']],'true','same letters, same counts'],
+'group-anagrams':[[['words','eat,tea,tan,ate,nat,bat']],'[eat, tea, ate]  [tan, nat]  [bat]','words with the same letters go together'],
+'top-k-frequent-elements':[[['nums','1,1,1,2,2,3'],['k','2']],'[1, 2]','1 appears 3 times, 2 appears twice'],
+'product-of-array-except-self':[[['nums','1,2,3,4']],'[24, 12, 8, 6]','position 0 is 2 × 3 × 4 = 24'],
+'longest-consecutive-sequence':[[['nums','100,4,200,1,3,2']],'4','1, 2, 3, 4 can be lined up'],
+'valid-palindrome':[[['s','Was it a car or a cat I saw?']],'true','"wasitacaroracatisaw" reads the same backwards'],
+'3sum':[[['nums','-1,0,1,2,-1,-4']],'[-1, -1, 2]  [-1, 0, 1]','each triple adds to 0, no repeated triple'],
+'container-with-most-water':[[['height','1,8,6,2,5,4,8,3,7']],'49','walls 8 and 7 are 7 apart: 7 × 7'],
+'longest-substring-without-repeating-characters':[[['s','abcabcbb']],'3','"abc" is the longest piece with no repeats'],
+'minimum-window-substring':[[['s','ADOBECODEBANC'],['t','ABC']],'"BANC"','the shortest piece that has an A, a B and a C'],
+'binary-search':[[['nums','-1,0,3,5,9,12'],['target','9']],'4','9 sits at index 4'],
+'search-in-rotated-sorted-array':[[['nums','4,5,6,7,0,1,2'],['target','0']],'4','0 sits at index 4'],
+'find-minimum-in-rotated-sorted-array':[[['nums','3,4,5,1,2']],'1','the drop happens at 1'],
+'daily-temperatures':[[['temps','73,74,75,71,69,72,76,73']],'[1, 1, 4, 2, 1, 1, 0, 0]','75 waits 4 days for 76; the last two never get warmer'],
+'min-stack':[[['calls','push 5, push 3, getMin, pop, getMin']],'3, then 5','after 3 is popped the minimum is 5 again'],
+'reverse-linked-list':[[['list','1 → 2 → 3 → 4 → 5']],'5 → 4 → 3 → 2 → 1',''],
+'merge-two-sorted-lists':[[['list 1','1 → 2 → 4'],['list 2','1 → 3 → 4']],'1 → 1 → 2 → 3 → 4 → 4',''],
+'linked-list-cycle':[[['list','3 → 2 → 0 → -4 (the last node points back to 2)']],'true','you can walk around forever'],
+'maximum-depth-of-binary-tree':[[['root','3,9,20,null,null,15,7']],'3','3 → 20 → 15 has 3 nodes'],
+'invert-binary-tree':[[['root','4,2,7,1,3,6,9']],'4,7,2,9,6,3,1','the mirror image, read level by level'],
+'binary-tree-level-order-traversal':[[['root','3,9,20,null,null,15,7']],'[3]  [9, 20]  [15, 7]','one list per level'],
+'diameter-of-binary-tree':[[['root','1,2,3,4,5']],'3','4 → 2 → 1 → 3 uses 3 edges'],
+'validate-binary-search-tree':[[['root','5,1,7,null,null,6,8']],'true','everything left of a node is smaller, right is bigger'],
+'number-of-islands':[[['grid','11000/11000/00100/00011']],'3','three separate groups of 1s'],
+'course-schedule':[[['courses','2'],['rule','to take 1 you first need 0']],'true','take 0, then 1'],
+'kth-largest-element-in-an-array':[[['nums','3,2,1,5,6,4'],['k','2']],'5','from the top: 6, then 5'],
+'subsets':[[['nums','1,2,3']],'[] [1] [2] [3] [1,2] [1,3] [2,3] [1,2,3]','2³ = 8 subsets'],
+'combination-sum':[[['candidates','2,3,6,7'],['target','7']],'[2, 2, 3]  [7]','numbers may be reused'],
+'jump-game':[[['nums','2,3,1,1,4']],'true','jump 0 → 1 → 4'],
+'merge-intervals':[[['intervals','1-3,2-6,8-10,15-18']],'[1,6] [8,10] [15,18]','1–3 and 2–6 overlap'],
+'climbing-stairs':[[['n','4']],'5','1+1+1+1, 1+1+2, 1+2+1, 2+1+1, 2+2'],
+'house-robber':[[['money','2,7,9,3,1']],'12','houses 0, 2 and 4: 2 + 9 + 1'],
+'coin-change':[[['coins','1,2,5'],['amount','11']],'3','5 + 5 + 1'],
+'maximum-subarray':[[['nums','-2,1,-3,4,-1,2,1,-5,4']],'6','the piece 4, −1, 2, 1'],
+'longest-common-subsequence':[[['text1','abcde'],['text2','ace']],'3','"ace" appears in both, in order'],
+'single-number':[[['nums','4,1,2,1,2']],'4','every other number has a twin'],
+'implement-trie-prefix-tree':[[['calls','insert apple, search apple, search app, startsWith app']],'true, false, true','"app" is a prefix but was never inserted as a word'],
+'lru-cache':[[['capacity','2'],['calls','put 1, put 2, get 1, put 3, get 2']],'get 1 → found, get 2 → −1','2 was the least recently used when 3 arrived'],
+'reverse-integer':[[['x','-123']],'-321','sign stays, digits flip'],
+'fibonacci-number':[[['n','5']],'5','0, 1, 1, 2, 3, 5'],
+'combine-two-tables':[[['tables','Person, Address']],'every person once, with city and state (empty if no address)','']
+};
+for(const k in GIO)if(GUIDES[k])GUIDES[k].io=GIO[k];
 
 // ================= PROFILE PAGE =================
 // One page per member. Share link: site/#username (site/#u/username also works).
