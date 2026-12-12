@@ -1003,6 +1003,161 @@ h1,h2,h3{letter-spacing:-.02em}
  .trip .kpis b{font-size:26px}
 }
 @media(prefers-reduced-motion:reduce){.rpin,.pod.mban,.mrow::after,.mcloth::after,.mdisc::after{animation:none!important}.pod.mban:hover{animation:none}}
+
+/* ================= PRACTICE: review stop + mock interview ================= */
+.tdrev .rvrow{display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:12px;align-items:center;padding:14px 4px;border-top:1px dashed color-mix(in srgb,var(--ink) 16%,transparent)}
+.tdrev .rvrow:first-of-type{border-top:0}
+#dueList .rvrow{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.rvic{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;border:3px dashed var(--co);color:var(--co);background:var(--card)}
+#dueList .rvic{width:40px;height:40px;border-width:2px}
+.rvic svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.rvrow.marked .rvic{border-style:solid;border-color:var(--e);color:var(--e)}
+.rvrow .tt{font-weight:650;font-size:17px;color:inherit;text-decoration:none}
+.rvrow .tt:hover{text-decoration:underline}
+.rvrow .meta2{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:4px}
+.rvrow .acts{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;align-items:center}
+.rvstep{font-weight:600;color:var(--co)}
+.stx.hard{color:var(--m);border-color:color-mix(in srgb,var(--m) 45%,transparent);background:color-mix(in srgb,var(--m) 10%,transparent)}
+.tdrev,#dueList{container-type:inline-size}
+@container (max-width:640px){.rvrow{grid-template-columns:auto minmax(0,1fr)!important}.rvrow .acts{grid-column:2;justify-content:flex-start}}
+@container (max-width:420px){.rvrow .acts{display:grid;grid-template-columns:1fr 1fr;width:100%}.rvrow .acts>a.btn{grid-column:1/-1}.rvrow .acts .btn{white-space:nowrap;justify-content:center}.rvrow.marked .acts{display:flex}}
+@media(max-width:999px){.tdrev{order:3}.tdmock{order:5}}
+.tdmock .mkmini{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--bg);border-radius:14px;padding:10px 12px 10px 16px}
+.tdmock .mkmini b{font:800 30px/1 "Bricolage Grotesque",sans-serif;letter-spacing:-.03em;color:var(--co);font-variant-numeric:tabular-nums}
+/* mock page */
+.mkhero{margin-bottom:22px}
+.mkhero .r9lede{margin-top:4px}
+.mkset{max-width:640px}
+.mkopt{display:grid;grid-template-columns:70px minmax(0,1fr);gap:12px;align-items:center;margin-top:10px}
+.mkopt:first-child{margin-top:0}
+.mkgo{margin-top:16px;font-size:16px;padding:12px 20px}
+.mklog{max-width:640px;margin-top:22px}
+.mkl{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.mkl:first-of-type{border-top:0}
+.mkl a{color:inherit;text-decoration:none}
+.mkrun{display:grid;grid-template-columns:260px minmax(0,1fr);gap:36px;align-items:center;padding:26px 0 10px}
+.mkclock{position:relative;width:260px;height:260px}
+.mkclock svg{width:100%;height:100%;transform:rotate(-90deg)}
+.mktrack{fill:none;stroke:var(--road);stroke-width:16}
+.mkprog{fill:none;stroke:var(--co);stroke-width:16;stroke-linecap:round;transition:stroke-dashoffset 1s linear}
+.mkprog.late{animation:mklate 1s ease-in-out infinite}
+@keyframes mklate{50%{opacity:.45}}
+.mkclock>div{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.mkclock b{font:800 56px/1 "Bricolage Grotesque",sans-serif;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.mkclock span{color:var(--mut);font-weight:600;text-transform:uppercase;letter-spacing:.14em;font-size:12px;margin-top:6px}
+.mkprob h2{font:800 clamp(30px,4vw,44px)/1.05 "Bricolage Grotesque",sans-serif;letter-spacing:-.03em;margin:8px 0 8px}
+.mkprob h2 a{color:inherit;text-decoration:none}
+.mkprob h2 a:hover{color:var(--co)}
+.mkrules{margin:16px 0 18px;padding-left:1.3em;color:var(--mut);max-width:40em}
+.mkrules li{margin:6px 0}
+.mkres{max-width:760px}
+.mkres .mkbig{display:inline-block;font:800 13px "Instrument Sans",sans-serif;letter-spacing:.14em;text-transform:uppercase;padding:4px 10px;border-radius:8px;background:var(--red-soft);color:var(--co)}
+.mkres.ok .mkbig{background:color-mix(in srgb,var(--e) 16%,transparent);color:var(--e)}
+.mkres h2{font:800 30px/1.1 "Bricolage Grotesque",sans-serif;letter-spacing:-.03em;margin:12px 0 4px}
+.mkres h2 a{color:inherit;text-decoration:none}
+.mkstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0}
+.mkstats>div{background:var(--bg);border-radius:14px;padding:12px 14px}
+.mkstats b{display:block;font:800 28px/1.1 "Bricolage Grotesque",sans-serif;letter-spacing:-.03em}
+.mkstats span{color:var(--mut);font-size:13px}
+#mkLock{display:none;max-width:640px;margin:30px 0}
+body.mklocked #mkLock{display:block}
+body.mklocked #v-helper,body.mklocked #v-lab{display:none!important}
+#mkLock h2{font:800 34px/1.1 "Bricolage Grotesque",sans-serif;letter-spacing:-.03em;margin:8px 0}
+#mkBar{position:fixed;right:20px;bottom:20px;z-index:40;display:flex;align-items:center;gap:10px;padding:10px 16px;border-radius:999px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:600;box-shadow:0 12px 30px -12px rgba(0,0,0,.6)}
+#mkBar[hidden]{display:none}
+#mkBar b{font:800 18px "Bricolage Grotesque",sans-serif;font-variant-numeric:tabular-nums}
+#mkBar .mut{color:color-mix(in srgb,var(--bg) 70%,transparent)}
+#mkBar .dot{width:9px;height:9px;border-radius:50%;background:var(--co);animation:mklate 1.4s ease-in-out infinite}
+@media(max-width:760px){
+ #mkBar{right:12px;bottom:calc(78px + env(safe-area-inset-bottom))}
+ .mkrun{grid-template-columns:minmax(0,1fr);gap:18px;justify-items:center;padding-top:14px}
+ .mkclock{width:210px;height:210px}.mkclock b{font-size:46px}
+ .mkprob{justify-self:stretch}
+ .mkopt{grid-template-columns:minmax(0,1fr);gap:6px}
+ .mkstats b{font-size:22px}
+ .rvrow .acts{display:grid;grid-template-columns:1fr 1fr;width:100%}
+ .rvrow .acts>a.btn{grid-column:1/-1}
+ .rvrow .acts .btn{white-space:nowrap;justify-content:center;text-align:center}
+ .rvrow.marked .acts{display:flex}
+ .rvic{width:38px;height:38px;border-width:2px}
+}
+@media(prefers-reduced-motion:reduce){.mkprog,.mkprog.late,#mkBar .dot{animation:none;transition:none}}
+
+/* quick review (recall check) */
+.tdrev .rvrow{grid-template-columns:46px minmax(0,1fr)}
+#dueList .rvrow{grid-template-columns:40px minmax(0,1fr)}
+.rvrow .rvq{grid-column:2/-1;min-width:0}
+.tdrev .rvrow,#dueList .rvrow{align-items:start}
+.rvask{margin:6px 0 10px;font-weight:600}
+.rvopts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.rvopts button{display:flex;align-items:center;gap:8px;justify-content:flex-start;text-align:left;padding:10px 12px;border-radius:12px;background:var(--bg);border:1.5px solid var(--line);font-weight:600;min-height:44px;transition:border-color .15s,transform .15s}
+.rvopts button:hover{border-color:var(--co);transform:translateY(-1px)}
+.rvidk{margin-top:8px;background:none;border:0;padding:4px 0;color:var(--mut);text-decoration:underline;font-size:13.5px;min-height:0}
+.rvv{margin:6px 0 8px;font-weight:500}
+.rvv svg{width:15px;height:15px;vertical-align:-2px}
+.rvv.ok{color:var(--e)}.rvv.ok b{color:var(--ink)}
+.rvv.no{color:var(--co)}.rvv.no b{color:var(--ink)}
+.rvidea{background:var(--bg);border-radius:14px;padding:12px 14px}
+.rvidea p{margin:0 0 6px}.rvidea p:last-of-type{margin-bottom:4px}
+.rvidea .eyebrow{display:block;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--co);font-weight:700;margin-bottom:2px}
+.rvidea details{margin-top:4px}.rvidea summary{cursor:pointer;color:var(--co);font-weight:600}
+.rvidea pre{margin:8px 0 0;font-size:12.5px;white-space:pre-wrap}
+.rvlinks{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px}
+.rvrow.marked .rvic{border-style:solid}
+@container (max-width:640px){.rvrow .rvq{grid-column:1/-1}}
+@container (max-width:420px){.rvopts button{font-size:13.5px;padding:8px 10px;gap:6px}}
+
+/* ================= REVIEW tab: fast recaps ================= */
+#tabs a{position:relative}
+#tabs a .cnt{font-style:normal;font:700 11px/1 "Instrument Sans",sans-serif;background:var(--co);color:#fff;border-radius:999px;padding:3px 6px;margin-left:2px}
+#tabs a .cnt[hidden]{display:none}
+.rvhero{margin-bottom:18px}
+.rvhero .r9h1{font-size:clamp(34px,4.6vw,54px);max-width:14em}
+.rvprog{display:flex;align-items:center;gap:14px;margin-top:18px;max-width:520px}
+.rvprog .bar{flex:1;height:8px;border-radius:8px;background:var(--road);overflow:hidden}
+.rvprog .bar i{display:block;height:100%;background:var(--co);border-radius:8px;transition:width .5s}
+.rclist{display:flex;flex-direction:column;gap:18px}
+.rcard{background:var(--card);border:1px solid var(--card-b);border-radius:20px;padding:20px 22px;box-shadow:var(--shadow);animation:rcin .4s ease both}
+@keyframes rcin{from{opacity:0;transform:translateY(8px)}}
+.rchead{display:flex;gap:14px;align-items:center}
+.rchead h3{margin:0;font:700 21px/1.2 "Bricolage Grotesque",sans-serif;letter-spacing:-.02em}
+.rchead h3 a{color:inherit;text-decoration:none}.rchead h3 a:hover{color:var(--co)}
+.rchead .meta2{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:5px}
+.rcgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:16px;margin-top:16px}
+.rcgrid section{background:var(--bg);border-radius:16px;padding:14px 16px;min-width:0}
+.rcgrid h4{margin:0 0 8px;font:800 11.5px "Instrument Sans",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--co)}
+.rcgoal{font-size:17px;font-weight:600;margin:0 0 10px;line-height:1.45}
+.rcgrid .io{margin-top:4px;transform-origin:0 0}
+.rckey{margin:0 0 8px;font-weight:650;font-size:16.5px}
+.rckey .eyebrow{display:block;font:700 11px "Instrument Sans",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin-bottom:2px}
+.rcsteps{margin:0 0 8px;padding-left:1.25em;font-size:14.5px}.rcsteps li{margin:4px 0}
+.rcps summary{cursor:pointer;color:var(--co);font-weight:600}
+.rcps pre{margin:8px 0 0;font-size:12.5px;white-space:pre-wrap}
+.rcfoot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px}
+.rclinks{display:flex;gap:16px;flex-wrap:wrap}
+.rcard.done{padding:14px 20px;opacity:.85;animation:none}
+.rcard.done .rvic{border-style:solid;border-color:var(--e);color:var(--e)}
+.rcok{order:3;margin-left:auto;display:inline-flex;align-items:center;gap:5px;font-weight:700;font-size:13px;padding:4px 10px;border-radius:999px;white-space:nowrap}
+.rcok svg{width:14px;height:14px}
+.rcok.ok{background:color-mix(in srgb,var(--e) 14%,transparent);color:var(--e)}
+.rcok.again{background:color-mix(in srgb,var(--m) 14%,transparent);color:var(--m)}
+.rcnext{margin:6px 0 0 60px}
+.tdrevlink{display:flex;align-items:center;gap:14px;padding:16px 18px;text-decoration:none;color:var(--ink);transition:transform .2s}
+.tdrevlink:hover{transform:translateY(-2px)}
+.tdrevlink>span:nth-child(2){flex:1;display:flex;flex-direction:column;gap:2px}
+.tdrevlink b{font:700 18px "Bricolage Grotesque",sans-serif}
+@media(max-width:999px){.tdrevlink{order:3}}
+@media(max-width:760px){
+ .rcgrid{grid-template-columns:minmax(0,1fr)}
+ .rcard{padding:16px}
+ .rchead h3{font-size:18px}
+ .rcfoot .row{width:100%;display:grid;grid-template-columns:1fr 1fr}
+ .rcfoot .row .btn{justify-content:center;white-space:nowrap;font-size:14px}
+ .rcnext{margin-left:0}
+ .tdrevlink{flex-wrap:wrap}.tdrevlink .btn{width:100%;justify-content:center}
+ #tabs a{font-size:10.5px!important;padding:7px 0!important}
+ #tabs a .cnt{position:absolute;top:2px;left:calc(50% + 6px);margin:0;padding:2px 5px;font-size:10px}
+}
 </style>
 </head>
 <body>
@@ -1018,6 +1173,7 @@ h1,h2,h3{letter-spacing:-.02em}
   <div id="tdWelcome"></div>
   <div id="tdMain"></div>
 </section>
+<section class="view" id="v-review"></section>
 <section class="view" id="v-squad">
   <div id="sqBanner"></div>
   <div class="whead"><div><h2 id="sqTitle">Squad leaderboard</h2><p class="small mut" id="sqUpd">Loading squad data…</p></div>
@@ -1340,16 +1496,15 @@ class MinHeap {
 
 <div id="months"></div>
 
+<section class="view" id="v-mock"></section>
 <section class="view" id="v-tracker">
   <h2 id="trTitle">Progress tracker</h2>
   <p class="mut small">Solved status comes from LeetCode. Reviews and C++/JS marks are saved in this browser; use the backup box at the bottom to move them.</p>
-  <div class="note small" id="syncBox" style="margin-top:10px"><b>Automatic:</b> a problem turns ✅ when LeetCode shows you solved it (checked every 30 to 60 minutes). It then comes back for review after 1, 3, 7, 14 and 30 days. <span id="syncMsg" class="mut"></span></div>
+  <div class="note small" id="syncBox" style="margin-top:10px"><b>Automatic:</b> a problem turns ✅ when LeetCode shows you solved it (checked every 30 to 60 minutes). It then comes back for review about 3, 7 and 30 days after you solve it (see the Review tab). <span id="syncMsg" class="mut"></span></div>
   <div class="tiles sec" id="trTiles"></div>
   <div class="grid g2 sec">
-    <div class="plain"><h3>Review queue: due today</h3><p class="small mut">Spaced repetition at 1, 3, 7, 14 and 30 days. Re-solve from a blank editor, then mark the result.</p><div id="dueList"></div></div>
-    <div class="plain"><h3>Timed mock</h3><p class="small mut">Two problems from weeks you have reached: one new “Sun mock” problem and one you already solved. 45 minutes, no hints.</p>
-      <div class="row"><button class="pri" id="mockGo">Pick 2 problems</button><button id="mockStart">Start 45:00</button><button id="mockReset">Reset</button></div>
-      <div class="timer" id="mockT" aria-live="polite">45:00</div><div id="mockList"></div></div>
+    <div class="plain"><h3>Review</h3><p class="small mut">Problems you solved about 3, 7 and 30 days ago come back for a fast recap: what they ask and how they're solved.</p><div id="dueList"></div></div>
+    <div class="plain"><h3>Mock interview</h3><p class="small mut">One problem you haven't solved, 45 minutes, no hints. The Solve helper stays locked until it ends.</p><p><a class="btn go" href="#mock">Start a mock interview</a></p></div>
   </div>
   <div class="grid g2 sec">
     <div class="plain"><h3>By difficulty</h3><div id="diffBars"></div><h3 style="margin-top:18px">Languages</h3><div id="langBars"></div></div>
@@ -1572,9 +1727,9 @@ function setStatus(slug,v){const x=S.p[slug]||{};const was=x.s;x.s=v;
  if(v==='tried'){x.due=ymd(addDays(today(),1));x.st=0}
  if(!v&&!x.c&&!x.j){delete S.p[slug]}else S.p[slug]=x;save();refresh()}
 // ---------- tabs ----------
-const VIEWS=[['today','Today'],['squad','Squad'],['helper','Solve helper'],['profile','Profile'],['overview','Plan overview'],['method','How to study'],['languages','C++ & JS'],['lab','Visual lab']].concat(MONTHS.map(m=>['m'+m.n,'Month '+m.n,m.short])).concat([['tracker','My progress'],['resources','Resources']]);
-const ICON={today:'<path d="M12 3v2M12 19v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M3 12h2M19 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/><circle cx="12" cy="12" r="4"/>',squad:'<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM17 6h3v2a3 3 0 0 1-3 3M7 6H4v2a3 3 0 0 0 3 3"/>',roadmap:'<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/>',tracker:'<path d="M4 12l5 5L20 6"/>',learn:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5zM4 19a2 2 0 0 1 2-2h13"/>'};
-const GROUPS=[['today','Today',['today']],['squad','Squad',['squad','profile']],['roadmap','Roadmap',['overview'].concat(MONTHS.map(m=>'m'+m.n))],['tracker','My progress',['tracker']],['learn','Learn',['helper','method','languages','lab','resources']]];
+const VIEWS=[['today','Today'],['review','Review'],['squad','Squad'],['helper','Solve helper'],['profile','Profile'],['overview','Plan overview'],['method','How to study'],['languages','C++ & JS'],['lab','Visual lab']].concat(MONTHS.map(m=>['m'+m.n,'Month '+m.n,m.short])).concat([['tracker','My progress'],['mock','Mock interview'],['resources','Resources']]);
+const ICON={review:'<path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5"/><path d="M12 8v4l3 2"/>',today:'<path d="M12 3v2M12 19v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M3 12h2M19 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/><circle cx="12" cy="12" r="4"/>',squad:'<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM17 6h3v2a3 3 0 0 1-3 3M7 6H4v2a3 3 0 0 0 3 3"/>',roadmap:'<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/>',tracker:'<path d="M4 12l5 5L20 6"/>',learn:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5zM4 19a2 2 0 0 1 2-2h13"/>'};
+const GROUPS=[['today','Today',['today']],['review','Review',['review']],['squad','Squad',['squad','profile']],['roadmap','Roadmap',['overview'].concat(MONTHS.map(m=>'m'+m.n))],['tracker','My progress',['tracker','mock']],['learn','Learn',['helper','method','languages','lab','resources']]];
 const groupOf=v=>GROUPS.find(g=>g[2].includes(v))||GROUPS[0];
 const LASTV={};
 document.getElementById('tabs').innerHTML=GROUPS.map(g=>`<a href="#${g[2][0]}" data-g="${g[0]}"><svg viewBox="0 0 24 24" aria-hidden="true">${ICON[g[0]]}</svg><span>${g[1]}</span></a>`).join('');
@@ -1743,7 +1898,7 @@ vSel('two');
 function bars(rows){return rows.map(r=>`<div class="wk"><span>${r[0]}</span><div class="bar">${r[2].map(s=>`<i style="width:${r[1]?s[0]/r[1]*100:0}%;background:${s[1]}"></i>`).join('')}</div><span class="mono small" style="text-align:right">${r[3]}</span></div>`).join('')}
 function refresh(){lcSync();
  const sub=P.filter(isSub),und=P.filter(isUnd);const cnt=s=>P.filter(p=>st(p.slug).s===s).length;
- const dueN=P.filter(p=>{const x=st(p.slug);return x.due&&x.due<=ymd(today())}).length;
+ const dueN=revCount();
  const cw=curWeek();const planned=P.filter(p=>p.w<cw).length;
  document.getElementById('kpis').innerHTML=`<div class="kpi"><b>${sub.length}</b><span>submitted of 500</span></div><div class="kpi"><b>${und.length}</b><span>understood</span></div><div class="kpi"><b>${dueN}</b><span>reviews due</span></div><div class="kpi"><b>${started()?'Wk '+cw:'7 Dec'}</b><span>${started()?esc(WEEKMETA[cw][0]):'start date'}</span></div>`;
  document.getElementById('trTitle').textContent=started()?`Week ${cw}: you have solved ${sub.length} roadmap problems and reviewed ${und.length}; the plan expected ${planned} by now`:`Progress tracker: the plan starts Monday 7 December`;
@@ -1753,27 +1908,19 @@ function refresh(){lcSync();
  document.getElementById('langBars').innerHTML=bars([['C++ (all)',500,P.filter(p=>st(p.slug).c).length],['JS (“both” set)',bothN,P.filter(p=>p.f.includes('b')&&st(p.slug).j).length]].map(r=>[r[0],r[1],[[r[2],'var(--co)']],`${r[2]}/${r[1]}`]));
  document.getElementById('topicBars').innerHTML=Object.keys(WK).map(w=>{const ps=WK[w],cr=ps.filter(p=>!p.f.includes('s')),u=cr.filter(isUnd).length,s=ps.filter(isSub).length;const mast=cr.length&&u/cr.length>=.8;
   return `<div class="wk"><a href="#m${monthOf(+w).n}" data-wk="${w}" style="text-decoration:none;color:inherit">${w}. ${esc(WEEKMETA[w][0])}${mast?' ✓':''}</a><div class="bar"><i style="width:${u/ps.length*100}%;background:var(--ok)"></i><i style="width:${(s-u)/ps.length*100}%;background:var(--m)"></i></div><span class="mono small" style="text-align:right">${s}/${ps.length}</span></div>`}).join('');
- const due=P.filter(p=>{const x=st(p.slug);return x.due&&x.due<=ymd(today())}).sort((a,b)=>st(a.slug).due<st(b.slug).due?-1:1);
- document.getElementById('dueList').innerHTML=due.length?due.slice(0,12).map(p=>`<div class="due"><div><a href="https://leetcode.com/problems/${p.slug}/" target="_blank" rel="noopener"><b>${esc(p.title)}</b></a> <span class="d d${p.d}">${p.d}</span><br><span class="small mut">${esc(p.pat)} · week ${p.w} · ${'solved '+fmt(parse(st(p.slug).d||ymd(today())))}</span></div><div class="row"><button data-rv="ok" data-s3="${p.slug}">Clean</button><button data-rv="no" data-s3="${p.slug}">Struggled</button></div></div>`).join('')+(due.length>12?`<p class="small mut">+${due.length-12} more after these.</p>`:''):`<p class="mut">Nothing due today. ${sub.length?'Come back tomorrow, or re-solve a “Needed editorial” problem.':'Solve and log your first problem; it will appear here for review.'}</p>`;
+ document.getElementById('dueList').innerHTML=revListHTML(12);
  // month tables
  document.querySelectorAll('[data-lcst]').forEach(el=>{const t=lcAt(el.dataset.lcst);el.innerHTML=!LCME?'<a href="#today" class="small">Pick your name</a>':stxChip(t);el.title=LCME?(t?LCME.name+' solved it on LeetCode':'Not solved by '+LCME.name+' yet'):'';el.closest('tr').classList.toggle('done',!!t)});
  document.querySelectorAll('button[data-lg]').forEach(b=>b.setAttribute('aria-pressed',!!st(b.dataset.s2)[b.dataset.lg]));
  for(const w in WK){const el=document.getElementById('wprog'+w);if(el){const s=WK[w].filter(isSub).length;el.textContent=`${s}/${WK[w].length} done`}}
  MONTHS.forEach(m=>{const ps=P.filter(p=>p.w>=m.w[0]&&p.w<=m.w[1]);document.getElementById('mprog'+m.n).textContent=`${ps.filter(isSub).length} solved · ${ps.filter(isUnd).length} reviewed`});
- drawClimb()}
+ drawClimb();if(document.getElementById('v-mock').classList.contains('on')&&!mkRunning())mockRender();if(document.getElementById('v-review').classList.contains('on'))reviewRender();revBadge()}
 document.addEventListener('click',e=>{
  const b=e.target.closest('button[data-lg]');if(b){const x=S.p[b.dataset.s2]||{};x[b.dataset.lg]=!x[b.dataset.lg];S.p[b.dataset.s2]=x;save();refresh();return}
  const r=e.target.closest('button[data-rv]');if(r){const x=S.p[r.dataset.s3];if(!x)return;if(r.dataset.rv==='ok'){x.ok=(x.ok||0)+1;if(x.s==='tried')x.s='alone';x.st=Math.min((x.st||0)+1,5);x.due=x.st>=5?null:ymd(addDays(today(),INT[x.st]));if(!x.due)delete x.due}else{x.st=0;x.due=ymd(addDays(today(),1))}save();refresh();return}
  const v=e.target.closest('[data-viz]');if(v){vSel(v.dataset.viz)}
  const wk=e.target.closest('[data-wk]');if(wk){e.preventDefault();location.hash='m'+monthOf(+wk.dataset.wk).n;setTimeout(()=>document.getElementById('wk'+wk.dataset.wk).scrollIntoView(),50)}
 });
-// mock
-let mockLeft=2700,mockTimer=null;const mt=document.getElementById('mockT');const showT=()=>{mt.textContent=pad(Math.floor(mockLeft/60))+':'+pad(mockLeft%60)};
-document.getElementById('mockGo').onclick=()=>{const cw=curWeek();const pool=P.filter(p=>p.w<=cw);const rnd=a=>a[Math.floor(Math.random()*a.length)];
- const fresh=pool.filter(p=>p.f.includes('t')&&!isSub(p));const old=pool.filter(isSub);const pick=[];const a=rnd(fresh.length?fresh:pool.filter(p=>!isSub(p)));if(a)pick.push(a);const b=old.length?rnd(old):rnd(pool.filter(p=>p!==a));if(b&&b!==a)pick.push(b);
- document.getElementById('mockList').innerHTML=pick.map(p=>`<div class="due"><div><a href="https://leetcode.com/problems/${p.slug}/" target="_blank" rel="noopener"><b>${esc(p.title)}</b></a> <span class="d d${p.d}">${p.d}</span><br><span class="small mut">${isSub(p)?'Re-solve from scratch':'New problem'} · week ${p.w}</span></div></div>`).join('')};
-document.getElementById('mockStart').onclick=e=>{if(mockTimer){clearInterval(mockTimer);mockTimer=null;e.target.textContent='Resume';return}e.target.textContent='Pause';mockTimer=setInterval(()=>{if(mockLeft>0){mockLeft--;showT()}else{clearInterval(mockTimer);mockTimer=null;mt.textContent='Time!'}},1000)};
-document.getElementById('mockReset').onclick=()=>{clearInterval(mockTimer);mockTimer=null;mockLeft=2700;showT();document.getElementById('mockStart').textContent='Start 45:00'};
 // backup
 const bk=document.getElementById('bkTxt'),bm=document.getElementById('bkMsg');
 document.getElementById('bkOut').onclick=()=>{bk.value=JSON.stringify(S);bm.textContent=`${Object.keys(S.p).length} problems in the backup.`};
@@ -1781,7 +1928,7 @@ document.getElementById('bkCopy').onclick=async()=>{bk.value=JSON.stringify(S);t
 document.getElementById('bkIn').onclick=()=>{try{const x=JSON.parse(bk.value);if(!x||typeof x.p!=='object')throw 0;S={p:x.p};save();refresh();bm.textContent='Loaded.'}catch(e){bm.textContent='That text is not a valid backup.'}};
 // routing
 const IDS=VIEWS.map(v=>v[0]);
-function route(){let h=location.hash.slice(1);if(h.startsWith('helper/')){HP.slug=decodeURIComponent(h.slice(7));h='helper'}else if(h.startsWith('u/')){PF.user=decodeURIComponent(h.slice(2));h='profile'}else if(h&&!IDS.includes(h)&&/^[A-Za-z0-9_.%-]+$/.test(h)&&(!SQ.data||pfFind(decodeURIComponent(h)))){PF.user=decodeURIComponent(h);h='profile'}if(!IDS.includes(h))h='today';document.querySelectorAll('section.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+h));const g=groupOf(h);if(h!=='profile')LASTV[g[0]]=h;document.querySelectorAll('#tabs .sidesub').forEach(x=>x.remove());document.querySelectorAll('#tabs a[data-g]').forEach(a=>{if(a.dataset.g===g[0])a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});if(g[2].length>1){const ga=document.querySelector(`#tabs a[data-g="${g[0]}"]`);ga.insertAdjacentHTML('afterend',`<div class="sidesub">${g[2].map(v=>{const V=VIEWS.find(x=>x[0]===v);return `<a href="#${v}" ${v===h?'aria-current="page"':''}>${V[1]}${V[2]?'<small>'+V[2]+'</small>':''}</a>`}).join('')}</div>`)}const sn=document.getElementById('subnav');sn.hidden=g[2].length<2;if(!sn.hidden){document.getElementById('subtabs').innerHTML=g[2].map(v=>{const V=VIEWS.find(x=>x[0]===v);return `<a href="#${v}" ${v===h?'aria-current="page"':''}>${V[1]}${V[2]?'<small>'+V[2]+'</small>':''}</a>`}).join('');const cur=sn.querySelector('[aria-current]');if(cur)cur.scrollIntoView({block:'nearest',inline:'nearest'})}if(h==='overview')drawClimb();helperRoute(h);if(h==='profile')profileRender()}
+function route(){let h=location.hash.slice(1);if(h.startsWith('helper/')){HP.slug=decodeURIComponent(h.slice(7));h='helper'}else if(h.startsWith('u/')){PF.user=decodeURIComponent(h.slice(2));h='profile'}else if(h&&!IDS.includes(h)&&/^[A-Za-z0-9_.%-]+$/.test(h)&&(!SQ.data||pfFind(decodeURIComponent(h)))){PF.user=decodeURIComponent(h);h='profile'}if(!IDS.includes(h))h='today';document.querySelectorAll('section.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+h));const g=groupOf(h);if(h!=='profile')LASTV[g[0]]=h;document.querySelectorAll('#tabs .sidesub').forEach(x=>x.remove());document.querySelectorAll('#tabs a[data-g]').forEach(a=>{if(a.dataset.g===g[0])a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});if(g[2].length>1){const ga=document.querySelector(`#tabs a[data-g="${g[0]}"]`);ga.insertAdjacentHTML('afterend',`<div class="sidesub">${g[2].map(v=>{const V=VIEWS.find(x=>x[0]===v);return `<a href="#${v}" ${v===h?'aria-current="page"':''}>${V[1]}${V[2]?'<small>'+V[2]+'</small>':''}</a>`}).join('')}</div>`)}const sn=document.getElementById('subnav');sn.hidden=g[2].length<2;if(!sn.hidden){document.getElementById('subtabs').innerHTML=g[2].map(v=>{const V=VIEWS.find(x=>x[0]===v);return `<a href="#${v}" ${v===h?'aria-current="page"':''}>${V[1]}${V[2]?'<small>'+V[2]+'</small>':''}</a>`}).join('');const cur=sn.querySelector('[aria-current]');if(cur)cur.scrollIntoView({block:'nearest',inline:'nearest'})}if(h==='overview')drawClimb();helperRoute(h);practiceRoute(h);if(h==='profile')profileRender()}
 window.addEventListener('hashchange',()=>{route();window.scrollTo(0,0)});
 // ================= SQUAD (group progress from public LeetCode data) =================
 const SQ={data:null,sort:'week',sel:null,wk:null,hmode:'gain',me:(()=>{try{return localStorage.getItem('squadMe')||''}catch(e){return''}})()};
@@ -2007,10 +2154,12 @@ function todayRender(){
    ${list.length?list.map(todoRow).join(''):'<p class="lead" style="margin-top:12px">🎉 You have finished every problem up to this week. Look ahead in the Roadmap, or re-solve an old one from My progress.</p>'}
    ${extra?`<p class="small" data-goalhit="1" style="margin-top:12px">🎉 Goal reached for today. Feeling good? Next up: <a href="https://leetcode.com/problems/${extra.slug}/" target="_blank" rel="noopener">${esc(extra.title)}</a>.</p>`:''}
    <p class="small mut" style="margin-top:10px">Stuck for more than 20 minutes? Read the <a href="#method">How to study</a> page, or watch the idea animated in the <a href="#lab">Visual lab</a>.${catchUp>goal?` You have ${catchUp} problems from earlier weeks to catch up on.`:''}</p></div>
+ ${revTeaser(me)}
  </div>
  <aside class="tdrail">
   <div class="plain trip"><h3>${me?'Your trip so far':'The plan so far'}</h3><div class="kpis">${me?`<div><b data-count="${me.total.all}">${me.total.all}</b><span>of 500 solved</span></div><div><b>${me.streak||0}</b><span>day streak</span></div><div><b>${started()?me.needPw:'–'}</b><span>a week to arrive on time</span></div><div><b>${tripRank?'#'+tripRank:'–'}</b><span>this week</span></div>`:`<div><b>${myRoad}</b><span>roadmap solved</span></div><div><b>${cw}</b><span>week of 30</span></div>`}</div>
   <p class="small mut" style="margin:12px 0 0">Week ${cw}: ${esc(WEEKMETA[cw][0])}. Roadmap ${wkDone} of ${wk.length} done.${me&&started()?` Pace says ${me.goalExp} by today.`:''}${started()?'':' The plan starts on 7 December.'}</p></div>
+  ${mockCardHTML()}
   <div class="tdwk">`+weekTop(D)+`</div>
   <div class="plain"><h3>Top of the squad this week</h3>
    ${M.length?medalRows(top3,m=>m.wk.pts+' pts',me)+((()=>{const T=M.filter(m=>m.day&&m.day.pts>0).sort((a,b)=>b.day.pts-a.day.pts||b.day.all-a.day.all);
@@ -2674,6 +2823,149 @@ function profileRender(){const v=document.getElementById('v-profile');if(!v)retu
 document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.closest('[data-pfshare]');if(!b)return;const m=pfFind(b.dataset.pfshare);if(!m)return;const url=pfLink(m);
  try{if(navigator.share){await navigator.share({title:m.name+' on '+(SQ.data.squadName||'the squad'),text:`${m.name}: ${m.total.all}/500 LeetCode problems`,url});return}await navigator.clipboard.writeText(url);b.textContent='✅ Link copied'}catch(_){b.textContent=url}setTimeout(()=>{b.textContent='Share profile'},2500)});
 window.addEventListener('resize',()=>{if(document.getElementById('v-profile').classList.contains('on')){const m=pfFind(PF.user);if(m)pfGoalChart(m)}});
+
+// ================= PRACTICE: spaced review + mock interview =================
+// No AI, nothing copied from LeetCode: titles link out to the problem page.
+// Everything here is saved in this browser, one set per person (squadRev:<user>, squadMock:<user>).
+function pkUser(){return SQ.me||'anon'}
+function pkGet(k,def){try{const v=JSON.parse(localStorage.getItem(k)||'null');return v==null?def:v}catch(e){return def}}
+function pkSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function pkInfo(slug,me){const r=ROADBY[slug];let d=r?r.d:null,t=r?r.title:null;
+ if(!d){try{const o=hpList().by[slug];if(o){d=o.d;t=t||o.title}}catch(e){}}
+ if(!t&&me&&me.solved&&me.solved[slug])t=me.solved[slug][1];
+ return{slug,title:t||slug.replace(/-/g,' ').replace(/^./,c=>c.toUpperCase()),d,road:r||null}}
+const dayDiff=(a,b)=>Math.round((b-a)/864e5);
+const agoTxt=n=>n<=0?'today':n===1?'yesterday':n+' days ago';
+const LCURL=s=>`https://leetcode.com/problems/${s}/`;
+
+// ---------- spaced review: about 3, 7 and 30 days after a solve ----------
+// A problem you mark "Easy now" moves to the next step (3 -> 7 -> 30 days after the solve, then it's done).
+// "Struggled" brings it back tomorrow and starts the ladder again.
+const REV_MIL=[3,7,30];
+const REV_WIN=[[3,5],[7,10],[30,35]];
+function revLoad(){return pkGet('squadRev:'+pkUser(),{})}
+function revSave(R){pkSet('squadRev:'+pkUser(),R)}
+function revDue(me){if(!me)return[];const R=revLoad();const T=today(),t=ymd(T);const out=[];const seen={};
+ Object.keys(me.solved||{}).forEach(slug=>{const ts=me.solved[slug][0];const rec=R[slug];seen[slug]=1;
+  if(rec){if(rec.last===t){out.push({slug,ts,rec,marked:true});return}if(rec.done)return;if(rec.due&&rec.due<=t)out.push({slug,ts,rec,over:dayDiff(parse(rec.due),T)});return}
+  if(!ts||ts<2)return;const age=dayDiff(new Date(new Date(ts*1000).setHours(0,0,0,0)),T);const k=REV_WIN.findIndex(([a,b])=>age>=a&&age<=b);
+  if(k>=0)out.push({slug,ts,rec:null,age,step:k})});
+ Object.keys(R).forEach(slug=>{if(seen[slug])return;const rec=R[slug];if(rec.last===t)out.push({slug,ts:0,rec,marked:true});else if(!rec.done&&rec.due&&rec.due<=t)out.push({slug,ts:0,rec,over:dayDiff(parse(rec.due),T)})});
+ const pri=x=>x.marked?-1:(x.rec&&x.rec.hard&&!x.rec.st?3:0)+(x.rec?2:0)+(x.step!=null?x.step*.5:0);
+ return out.sort((a,b)=>pri(b)-pri(a)||(a.ts||0)-(b.ts||0))}
+function revCount(me){return revDue(me||meMember()).filter(x=>!x.marked).length}
+function revMark(slug,how,pick){const me=meMember();const R=revLoad();const T=today();
+ const ts=me&&me.solved&&me.solved[slug]?me.solved[slug][0]:0;const base=ts>1?new Date(new Date(ts*1000).setHours(0,0,0,0)):(R[slug]&&R[slug].base?parse(R[slug].base):T);
+ const age=dayDiff(base,T);const rec=R[slug]||{st:Math.max(0,REV_MIL.findIndex((m,i)=>age<(REV_MIL[i+1]||1e9))),n:0,hard:0};
+ rec.n=(rec.n||0)+1;rec.last=ymd(T);rec.how=how;if(pick!==undefined)rec.q=pick;else delete rec.q;
+ if(how==='easy'){rec.st=(rec.st||0)+1;if(rec.st>=REV_MIL.length){rec.done=1;delete rec.due}else{let due=addDays(base,REV_MIL[rec.st]);if(due<=T)due=addDays(T,Math.max(1,REV_MIL[rec.st]-REV_MIL[rec.st-1]));rec.due=ymd(due)}}
+ else{rec.hard=(rec.hard||0)+1;rec.st=0;rec.done=0;rec.due=ymd(addDays(T,1))}
+ R[slug]=rec;revSave(R);
+ // keep the roadmap tracker's "understood" count in step
+ if(ROADBY[slug]){const x=S.p[slug]||{};if(how==='easy')x.ok=(x.ok||0)+1;S.p[slug]=x;save()}}
+// Review = a fast recap, not a re-solve: what the problem asks (our own words + example picture, never
+// LeetCode's statement), then how it's solved (pattern, key idea, steps, pseudocode, complexity).
+// "Got it" moves it to the next check (3 -> 7 -> 30 days after the solve); "Show again tomorrow" brings it back.
+const RVSVG='<svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5"/></svg>';
+function revWhen(x){return x.ts>1?'Solved '+agoTxt(dayDiff(new Date(new Date(x.ts*1000).setHours(0,0,0,0)),today())):x.rec&&x.rec.src==='mock'?'From your mock interview':'Solved before tracking'}
+function recapHTML(x,me){const info=pkInfo(x.slug,me);const rec=x.rec;let o=null;try{o=hpList().by[x.slug]}catch(e){}
+ const g=o&&(o.fam||GUIDES[x.slug])?hpGuide(o):null;const p=ROADBY[x.slug];const url=LCURL(x.slug);const F=g&&FAM[g.fam];
+ const step=x.marked?'':rec&&rec.hard&&!rec.st?'<span class="pill bad">shown again</span>':`<span class="rvstep">${REV_MIL[x.step!=null?x.step:Math.min(rec&&rec.st||0,2)]}-day check</span>`;
+ const head=`<div class="rchead"><span class="rvic" aria-hidden="true">${RVSVG}</span><div><h3><a href="${url}" target="_blank" rel="noopener">${esc(info.title)} ↗</a></h3><div class="meta2 small mut">${info.d?`<span class="d d${info.d}">${DIFFW[info.d]}</span>`:''}<span>${revWhen(x)}</span>${step}${F?`<span class="chip">${F.e} ${esc(F.n)}</span>`:''}</div></div></div>`;
+ if(x.marked){const ok=rec.how==='easy';return `<div class="rcard done">${head.replace('<div class="rchead">','<div class="rchead"><span class="rcok '+(ok?'ok':'again')+'">'+(ok?CHECK+'Got it':'Again tomorrow')+'</span>')}<p class="small mut rcnext">${ok?(rec.done?'Done. It won\'t come back.':'Next recap on '+fmt(parse(rec.due))+'.'):'It comes back tomorrow.'}</p></div>`}
+ const asks=g&&g.goal?`<p class="rcgoal">${esc(g.goal)}</p>${g.io?ioPanel(g.io[0],g.io[1],g.io[2]):''}`
+  :`<p class="mut small" style="margin:0">We haven't written our own summary of this one yet. <a href="${url}" target="_blank" rel="noopener">Reread it on LeetCode ↗</a> (20 seconds), then read how it's solved.</p>${p&&p.why?`<p class="small" style="margin:10px 0 0"><b>What it trains:</b> ${esc(p.why)}</p>`:''}`;
+ const how=g?`${g.key?`<p class="rckey"><span class="eyebrow">The key idea</span>${esc(g.key)}</p>`:''}
+  ${g.hand&&g.hints&&g.hints.length?`<ol class="rcsteps">${g.hints.map(h=>`<li>${h}</li>`).join('')}</ol>`:`<p class="small" style="margin:0 0 8px">${esc(g.idea)}</p>`}
+  <details class="rcps"${g.hand?' open':''}><summary class="small">${g.hand?'Pseudocode':'Template for this pattern'}</summary><pre class="hpcode">${esc(g.pseudo)}</pre></details>
+  <p class="small mut" style="margin:8px 0 0"><b>Complexity:</b> ${esc(g.cx)}</p>`
+  :`<p class="mut small" style="margin:0">No guide for this one yet. Say out loud, in one line, the idea you used. Then check your accepted code on LeetCode.</p>`;
+ return `<div class="rcard">${head}<div class="rcgrid"><section><h4>What it asks</h4>${asks}</section><section><h4>How we solved it</h4>${how}</section></div>
+ <div class="rcfoot"><div class="rclinks small"><a href="#helper/${encodeURIComponent(x.slug)}">Watch it animated</a><a href="${url}" target="_blank" rel="noopener">Open on LeetCode ↗</a></div><div class="row"><button class="btn" data-rvm="hard" data-slug="${esc(x.slug)}">Show again tomorrow</button><button class="btn go" data-rvm="easy" data-slug="${esc(x.slug)}">Got it</button></div></div></div>`}
+function reviewRender(){const el=document.getElementById('v-review');if(!el)return;const me=meMember();
+ if(me&&!HP.src&&!HP.tried&&!HP.loading&&Object.keys(me.solved||{}).some(s=>!ROADBY[s]))hpLoad().then(()=>{if(document.getElementById('v-review').classList.contains('on'))reviewRender()});
+ if(!me){el.innerHTML=`<section class="r9hero"><span class="r9tag">Review</span><h1 class="r9h1">Your <em>recaps</em> live here.</h1><p class="r9lede">${SQ.data?'Pick your name on <a href="#today" data-unskip="1">Today</a> so the site knows which problems you solved.':'Loading the squad data…'}</p></section>`;return}
+ const L=revDue(me);const open=L.filter(x=>!x.marked),done=L.filter(x=>x.marked);const tot=L.length;
+ el.innerHTML=`<section class="r9hero rvhero"><span class="r9tag">Review · 3, 7 and 30 days after you solve</span>
+ <h1 class="r9h1">${open.length?`${numWord(open.length)} ${open.length===1?'problem':'problems'}. <em>A quick recap each.</em>`:done.length?'<em>All recapped</em> for today.':'Nothing to recap <em>today.</em>'}</h1>
+ <p class="r9lede">${open.length?'Read what the problem asks and how it was solved. If it all comes back to you, press Got it. If not, show it again tomorrow. About a minute or two each, no re-solving.':'Every problem you solve comes back here for a fast recap 3, 7 and 30 days later.'}</p>
+ ${tot?`<div class="rvprog"><div class="bar"><i style="width:${done.length/tot*100}%"></i></div><span class="small mut">${done.length} of ${tot} done today</span></div>`:''}</section>
+ <div class="rclist">${open.map(x=>recapHTML(x,me)).join('')}${done.map(x=>recapHTML(x,me)).join('')}</div>`}
+function revTeaser(me){if(!me)return'';const n=revCount(me);if(!n)return'';
+ return `<a class="plain tdrevlink" href="#review"><span class="rvic" aria-hidden="true">${RVSVG}</span><span><b>${n} ${n===1?'problem':'problems'} to recap</b><span class="small mut">Solved 3, 7 or 30 days ago. A quick read each, no re-solving.</span></span><span class="btn go">Review →</span></a>`}
+function revBadge(){const a=document.querySelector('#tabs a[data-g="review"]');if(!a)return;const n=meMember()?revCount():0;let c=a.querySelector('.cnt');if(!c){c=document.createElement('em');c.className='cnt';a.appendChild(c)}c.textContent=n||'';c.hidden=!n}
+function revListHTML(){const me=meMember();if(!me)return `<p class="mut">Pick your name on <a href="#today" data-unskip="1">Today</a> to get your review list.</p>`;const n=revCount(me);
+ return `<p class="${n?'':'mut'}">${n?`${n} ${n===1?'problem is':'problems are'} ready for a quick recap.`:'Nothing to recap today.'} Reviews have their own tab now.</p><p><a class="btn go" href="#review">Open Review</a></p>`}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-rvm]');if(!b)return;const r=b.getBoundingClientRect();revMark(b.dataset.slug,b.dataset.rvm);
+ if(b.dataset.rvm==='easy')confetti(r.left+r.width/2,r.top+r.height/2,50);todayRender();refresh();if(document.getElementById('v-review').classList.contains('on'))reviewRender()});
+
+// ---------- mock interview ----------
+const MK_DUR=45*60;
+const MK={diff:pkGet('mkDiff','M'),scope:pkGet('mkScope','reached'),t:null};
+function mkState(){return pkGet('squadMock:'+pkUser(),null)}
+function mkSetState(x){if(x)pkSet('squadMock:'+pkUser(),x);else try{localStorage.removeItem('squadMock:'+pkUser())}catch(e){}}
+function mkLog(){return pkGet('squadMockLog:'+pkUser(),[])}
+function mkRunning(){const s=mkState();return !!(s&&s.start&&!s.end)}
+function mkLeft(s){return Math.max(0,Math.round(MK_DUR-(Date.now()-s.start)/1000))}
+const mmss=n=>pad(Math.floor(n/60))+':'+pad(n%60);
+function mkSolvedByMe(slug){const me=meMember();return !!(me&&me.solved&&me.solved[slug])}
+function mkPool(diff,scope){const cw=curWeek();const done=new Set(mkLog().map(x=>x.slug));
+ const base=P.filter(p=>p.d===diff&&!mkSolvedByMe(p.slug));const reached=base.filter(p=>p.w<=cw);
+ let L=scope==='all'?base:reached;const fresh=L.filter(p=>!done.has(p.slug));return fresh.length?fresh:L}
+function mkStart(){const pool=mkPool(MK.diff,MK.scope).length?mkPool(MK.diff,MK.scope):mkPool(MK.diff,'all');if(!pool.length)return;
+ const p=pool[Math.floor(Math.random()*pool.length)];mkSetState({slug:p.slug,d:p.d,start:Date.now()});mkTick();mockRender();window.scrollTo(0,0)}
+function mkFinish(res){const s=mkState();if(!s||s.end)return;s.end=Math.min(Date.now(),s.start+MK_DUR*1000);s.res=res;s.used=Math.round((s.end-s.start)/1000);mkSetState(s);
+ const L=mkLog();L.unshift({slug:s.slug,d:s.d,at:s.start,used:s.used,res});pkSet('squadMockLog:'+pkUser(),L.slice(0,20));
+ if(res!=='solved'){const R=revLoad();const T=today();R[s.slug]=Object.assign(R[s.slug]||{},{st:0,hard:(R[s.slug]&&R[s.slug].hard||0)+1,done:0,due:ymd(addDays(T,1)),base:ymd(T),src:'mock'});revSave(R)}
+ mkTick();mockRender();if(res==='solved'){confetti(innerWidth/2,innerHeight/3,140)}}
+function mkTick(){const s=mkState();const run=!!(s&&s.start&&!s.end);
+ if(run&&mkLeft(s)<=0){mkFinish('time');return}
+ document.body.classList.toggle('mocking',run);
+ document.querySelectorAll('[data-mkclock]').forEach(el=>el.textContent=run?mmss(mkLeft(s)):'45:00');
+ const ring=document.getElementById('mkRing');if(ring&&run){const f=mkLeft(s)/MK_DUR;ring.style.strokeDashoffset=(1-f)*ring.dataset.c;ring.classList.toggle('late',f<1/9)}
+ const bar=document.getElementById('mkBar');if(bar)bar.hidden=!run||document.getElementById('v-mock').classList.contains('on');
+ const lockOn=run&&(document.getElementById('v-helper').classList.contains('on')||document.getElementById('v-lab').classList.contains('on'));document.body.classList.toggle('mklocked',lockOn);
+ clearTimeout(MK.t);if(run)MK.t=setTimeout(mkTick,1000-(Date.now()%1000)+20)}
+function mkFeedback(s){const m=Math.round(s.used/60);
+ if(s.res==='solved')return m<=(s.d==='E'?12:s.d==='M'?25:35)?`That's interview speed. Next time, pick a harder level or aim for a cleaner solution on the first try.`:`Solved inside the time. Write down, in one line, the idea that unlocked it. That line is what you'll remember in a real interview.`;
+ if(s.res==='time')return `Time ran out. That's what mocks are for. Open the Solve helper now and climb the hints one at a time, then re-solve it alone. It's on your review list for tomorrow.`;
+ return `You stopped ${m<1?'in the first minute':'after '+m+' minute'+(m===1?'':'s')}. Open the Solve helper and climb the hints one at a time, then re-solve it alone. It's on your review list for tomorrow.`}
+function mockRender(){const el=document.getElementById('v-mock');if(!el)return;const s=mkState();const me=meMember();const lcMe=s&&me&&me.solved&&me.solved[s.slug]&&me.solved[s.slug][0]*1000>=(s.start||0);
+ const head=`<section class="r9hero mkhero"><span class="r9tag">Mock interview · no hints · no AI</span><h1 class="r9h1">45 minutes. <em>One problem.</em> Just you.</h1>`;
+ const logHTML=()=>{const L=mkLog();if(!L.length)return'';const RES={solved:['ok','Solved'],time:['bad','Time ran out'],stop:['bad','Stopped']};
+  return `<div class="plain mklog"><h3>Your last mocks</h3>${L.slice(0,6).map(x=>{const o=pkInfo(x.slug,me);const r=RES[x.res]||RES.stop;return `<div class="mkl"><div><a href="${LCURL(o.slug)}" target="_blank" rel="noopener"><b>${esc(o.title)}</b></a> <span class="d d${o.d}">${DIFFW[o.d]||''}</span><br><span class="small mut">${fmt(new Date(x.at))} · ${mmss(x.used)} used</span></div><span class="stx ${r[0]==='ok'?'ok':'hard'}">${r[0]==='ok'?CHECK:''}${r[1]}</span></div>`}).join('')}</div>`};
+ if(s&&s.start&&!s.end){const o=pkInfo(s.slug,me);const C=2*Math.PI*92;
+  el.innerHTML=`<div class="mkrun"><div class="mkclock"><svg viewBox="0 0 220 220" aria-hidden="true"><circle cx="110" cy="110" r="92" class="mktrack"/><circle id="mkRing" data-c="${C}" cx="110" cy="110" r="92" class="mkprog" style="stroke-dasharray:${C};stroke-dashoffset:0"/></svg><div><b data-mkclock aria-live="off">${mmss(mkLeft(s))}</b><span>left</span></div></div>
+  <div class="mkprob"><span class="r9tag">Mock interview in progress</span><h2><a href="${LCURL(o.slug)}" target="_blank" rel="noopener">${esc(o.title)} ↗</a></h2><p><span class="d d${o.d}">${DIFFW[o.d]}</span> <span class="small mut">Started at ${new Date(s.start).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})}. The full problem is on LeetCode.</span></p>
+   ${lcMe?`<p class="note small"><b>LeetCode shows it accepted.</b> Nice. Press "I solved it" to stop the clock.</p>`:''}
+   <ol class="mkrules"><li>Read the problem twice. Write 2 small examples by hand, including an edge case.</li><li>Say your plan out loud (or type it as comments) before you write code. Start with brute force if you need to.</li><li>Code it, then test it on your own examples before you press Submit.</li><li>The Solve helper and the Visual lab are locked until the mock ends. No searching.</li></ol>
+   <div class="row"><a class="btn go" href="${LCURL(o.slug)}" target="_blank" rel="noopener">Open on LeetCode ↗</a><button class="btn pri" data-mk="solved">I solved it</button><button class="btn" data-mk="stop">End the mock</button></div></div></div>`;mkTick();return}
+ if(s&&s.end){const o=pkInfo(s.slug,me);const ok=s.res==='solved';
+  el.innerHTML=head+`</section><div class="plain mkres ${ok?'ok':'no'}"><span class="mkbig">${ok?'Solved':s.res==='time'?'Time\'s up':'Stopped'}</span><h2><a href="${LCURL(o.slug)}" target="_blank" rel="noopener">${esc(o.title)} ↗</a> <span class="d d${o.d}">${DIFFW[o.d]}</span></h2>
+   <div class="mkstats"><div><b>${mmss(s.used)}</b><span>time used</span></div><div><b>${ok?mmss(MK_DUR-s.used):'–'}</b><span>time to spare</span></div><div><b>${mkLog().filter(x=>x.res==='solved').length}/${mkLog().length}</b><span>mocks solved</span></div></div>
+   <p>${mkFeedback(s)}</p>
+   <div class="row"><a class="btn ${ok?'':'go'}" href="#helper/${encodeURIComponent(s.slug)}">${ok?'Compare with the Solve helper':'Open the Solve helper'}</a><button class="btn ${ok?'go':''}" data-mk="again">Start another mock</button><button class="btn" data-mk="close">Done</button></div></div>`+logHTML();return}
+ const n=mkPool(MK.diff,MK.scope).length;const nAll=mkPool(MK.diff,'all').length;
+ el.innerHTML=head+`<p class="r9lede">The site picks a problem you haven't solved yet. You get 45 minutes on LeetCode, like a real interview. The Solve helper stays locked until the time is up or you stop.</p></section>
+ <div class="plain mkset"><div class="mkopt"><span class="small mut">Level</span><div class="row" role="group" aria-label="Level">${['E','M','H'].map(d=>`<button data-mkd="${d}" aria-pressed="${MK.diff===d}">${DIFFW[d]}</button>`).join('')}</div></div>
+  <div class="mkopt"><span class="small mut">Topics</span><div class="row" role="group" aria-label="Topics"><button data-mks="reached" aria-pressed="${MK.scope==='reached'}">Weeks I've reached</button><button data-mks="all" aria-pressed="${MK.scope==='all'}">Whole roadmap</button></div></div>
+  <p class="small mut" style="margin:14px 0 0">${n?`${n} ${DIFFW[MK.diff]} problem${n===1?'':'s'} you haven't solved fit.`:nAll?`No unsolved ${DIFFW[MK.diff]} problems in the weeks you've reached yet, so the site will pick from the whole roadmap.`:`You've solved every ${DIFFW[MK.diff]} problem on the roadmap. Try another level.`}${me?'':' Pick your name on Today so the site skips problems you already solved.'}</p>
+  <button class="btn go mkgo" data-mk="start" ${nAll?'':'disabled'}>Start the 45-minute mock</button></div>`+logHTML()}
+document.addEventListener('click',e=>{const d=e.target.closest('[data-mkd]');if(d){MK.diff=d.dataset.mkd;pkSet('mkDiff',MK.diff);mockRender();return}
+ const sc=e.target.closest('[data-mks]');if(sc){MK.scope=sc.dataset.mks;pkSet('mkScope',MK.scope);mockRender();return}
+ const b=e.target.closest('[data-mk]');if(!b)return;const a=b.dataset.mk;
+ if(a==='start'||a==='again'){if(a==='again')mkSetState(null);mkStart();return}
+ if(a==='solved'||a==='stop'){mkFinish(a);return}
+ if(a==='close'){mkSetState(null);mockRender();return}
+ if(a==='back'){location.hash='mock';return}});
+function mockCardHTML(){const s=mkState();const run=!!(s&&s.start&&!s.end);const last=mkLog()[0];
+ return `<div class="plain tdmock"><h3>Mock interview</h3>${run?`<p class="small mut" style="margin:4px 0 10px">Your mock is running.</p><div class="mkmini"><b data-mkclock>${mmss(mkLeft(s))}</b><a class="btn go" href="#mock">Back to it</a></div>`
+  :`<p class="small mut" style="margin:4px 0 12px">One problem you haven't solved, 45 minutes, no hints. The best way to get ready for a real interview.</p><a class="btn go" href="#mock">Start a mock</a>${last?`<p class="small mut" style="margin:10px 0 0">Last one: ${esc(pkInfo(last.slug).title)}, ${last.res==='solved'?'solved in '+mmss(last.used):'not solved'}.</p>`:''}`}</div>`}
+function practiceRoute(h){if(h==='mock')mockRender();if(h==='review')reviewRender();revBadge();mkTick()}
+// the lock screen and the running-mock bar live outside the views
+document.querySelector('main.wrap').insertAdjacentHTML('afterbegin',`<div id="mkLock" class="plain mklock"><span class="r9tag">Mock interview in progress</span><h2>The Solve helper is locked</h2><p class="mut">It opens again when your mock ends. <b data-mkclock>45:00</b> left. You can do it.</p><div class="row"><a class="btn go" href="#mock">Back to the mock</a><button class="btn" data-mk="stop">End the mock now</button></div></div>`);
+document.body.insertAdjacentHTML('beforeend',`<a id="mkBar" href="#mock" hidden><span class="dot"></span>Mock <b data-mkclock>45:00</b><span class="mut">Back</span></a>`);
 
 route();refresh();
 }
