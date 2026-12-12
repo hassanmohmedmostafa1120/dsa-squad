@@ -1,13 +1,26 @@
 {
-  "name": "ITI DSA Squad",
-  "short_name": "DSA Squad",
+  "name": "ITI Open Source",
+  "short_name": "ITI Squad",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#f4f1ec",
-  "theme_color": "#b4373f",
+  "background_color": "#f6f2ea",
+  "theme_color": "#c4313e",
   "icons": [
-    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
   ]
 }
