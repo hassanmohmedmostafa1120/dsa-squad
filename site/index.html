@@ -1179,6 +1179,10 @@ body.mklocked #v-helper,body.mklocked #v-lab{display:none!important}
 .hptop .hptl{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
 .hprow .hw{background:var(--red-soft);color:var(--co)}
 @media(max-width:760px){.hpsec{padding:16px}.hpsh2{font-size:18px}.hpgoal1{font-size:16.5px}.hpfinish .row{width:100%}.hpfinish .btn{flex:1;justify-content:center}}
+/* ================= member colors: 24 hues (15 deg apart), one per member, picked from their profile picture ================= */
+:root,:root[data-theme=light]{--s1:#b2403d;--s2:#c85b32;--s3:#a45300;--s4:#b17001;--s5:#886602;--s6:#928101;--s7:#6a7300;--s8:#61911c;--s9:#1f812d;--s10:#009863;--s11:#017e68;--s12:#01938e;--s13:#037a84;--s14:#038fad;--s15:#0075a3;--s16:#2784d5;--s17:#4066c2;--s18:#7173d7;--s19:#7455b8;--s20:#9c63c2;--s21:#95489b;--s22:#b9579c;--s23:#ab3f70;--s24:#c8536c}
+:root[data-theme=dark]{--s1:#e2726b;--s2:#f88d67;--s3:#d97e38;--s4:#e69c3a;--s5:#bf9000;--s6:#c3af32;--s7:#96a228;--s8:#90bf5b;--s9:#5bae5f;--s10:#4bc98f;--s11:#01b194;--s12:#00c7c0;--s13:#05acba;--s14:#00c1e9;--s15:#16a4e2;--s16:#68b3ff;--s17:#6d95ee;--s18:#9ea4ff;--s19:#9f85e5;--s20:#c994f0;--s21:#c378c7;--s22:#e889ca;--s23:#da709d;--s24:#f8869a}
+:root[data-theme=dark] .av:not(:has(img)){color:#1c1917}
 </style>
 </head>
 <body>
@@ -1957,7 +1961,51 @@ const SQ={data:null,sort:'week',sel:null,wk:null,hmode:'gain',me:(()=>{try{retur
 const PTS={E:1,M:3,H:5};
 const PSET=Object.fromEntries(P.map(p=>[p.slug,p]));
 const $=id=>document.getElementById(id);
-const colOf=i=>i<8?`var(--s${i+1})`:'var(--mut)';
+// ================= member colors: 24 hues, each member's ring picked from their profile picture, no two alike =================
+// --s1..--s24 (CSS) are 24 hues 15 degrees apart. Member i uses var(--mc<i>), which points at one of them,
+// so a better pick (after the picture is read) only changes one CSS variable: nothing has to re-render.
+const NCOL=24,COL_H0=25,COL_STEP=15;
+const AVC='avHue1:';
+const hasPic=m=>!!(m.avatar&&!/default_avatar/.test(m.avatar));
+function avcGet(u){try{const v=localStorage.getItem(AVC+u);return v?JSON.parse(v):null}catch(e){return null}}
+function avcSet(u,v){try{localStorage.setItem(AVC+u,JSON.stringify(v))}catch(e){}}
+function strHash(s){let h=2166136261;for(const c of String(s))h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0}
+function assignColors(M){
+ const used=new Array(NCOL).fill(false),pick=new Map();
+ const near=k=>{for(let d=0;d<NCOL;d++)for(const s of [k+d,k-d]){const j=((s%NCOL)+NCOL)%NCOL;if(!used[j])return j}return((k%NCOL)+NCOL)%NCOL};
+ // members whose picture has a clear colour choose first, most colourful first; each takes the strongest hue of
+ // their picture that nobody took yet (or the free hue closest to it)
+ const P=M.filter(hasPic).map(m=>[m,avcGet(m.avatar)]).filter(x=>x[1]&&x[1].b&&x[1].s>=0.02)
+  .sort((a,b)=>b[1].s-a[1].s||(a[0].username<b[0].username?-1:1));
+ for(const [m,w] of P){const order=w.b.map((v,k)=>[v,k]).filter(x=>x[0]>0).sort((a,b)=>b[0]-a[0]);let j=-1;
+  for(const [v,k] of order){if(v<order[0][0]*0.2)break;if(!used[k]){j=k;break}}
+  if(j<0)j=near(order[0][1]);used[j]=true;pick.set(m,j)}
+ // everyone else (default picture, grey picture, picture we could not read): a steady hue from their username
+ [...M].sort((a,b)=>a.username<b.username?-1:1).forEach(m=>{if(pick.has(m))return;const j=near(strHash(m.username)%NCOL);used[j]=true;pick.set(m,j)});
+ const st=document.documentElement.style;
+ M.forEach((m,i)=>{m.colK=pick.get(m);st.setProperty('--mc'+i,`var(--s${m.colK+1})`)})}
+const colOf=i=>`var(--mc${i})`;
+// read a picture: which of the 24 hues it is made of, weighted by how colourful each pixel is (OKLab chroma)
+function avHist(im){const N=40,c=document.createElement('canvas');c.width=c.height=N;const g=c.getContext('2d',{willReadFrequently:true});
+ const w=im.naturalWidth,h=im.naturalHeight,s=Math.min(w,h);g.drawImage(im,(w-s)/2,(h-s)/2,s,s,0,0,N,N);
+ const d=g.getImageData(0,0,N,N).data;const b=new Array(NCOL).fill(0);let n=0;
+ const lin=v=>(v/=255)<=0.04045?v/12.92:((v+0.055)/1.055)**2.4;
+ for(let y=0;y<N;y++)for(let x=0;x<N;x++){const dx=x-N/2+.5,dy=y-N/2+.5;if(dx*dx+dy*dy>N*N/4)continue;n++;
+  const o=(y*N+x)*4;if(d[o+3]<128)continue;const r=lin(d[o]),G=lin(d[o+1]),B=lin(d[o+2]);
+  const l=Math.cbrt(0.4122214708*r+0.5363325363*G+0.0514459929*B),mm=Math.cbrt(0.2119034982*r+0.6806995451*G+0.1073969566*B),ss=Math.cbrt(0.0883024619*r+0.2817188376*G+0.6299787005*B);
+  const L=0.2104542553*l+0.7936177850*mm-0.0040720468*ss,a=1.9779984951*l-2.4285922050*mm+0.4505937099*ss,bb=0.0259040371*l+0.7827717662*mm-0.8086757660*ss;
+  const C=Math.hypot(a,bb);if(C<0.035||L<0.18||L>0.97)continue;
+  const hue=(Math.atan2(bb,a)*180/Math.PI+360)%360;const k=((Math.round((hue-COL_H0)/COL_STEP)%NCOL)+NCOL)%NCOL;b[k]+=C}
+ const out=b.map(v=>+(v/Math.max(1,n)).toFixed(4));return{b:out,s:Math.max(...out),t:Date.now()}}
+function avLoad(src){return new Promise(res=>{const im=new Image();im.crossOrigin='anonymous';im.referrerPolicy='no-referrer';
+ const t=setTimeout(()=>res(null),8000);im.onload=()=>{clearTimeout(t);try{res(avHist(im))}catch(e){res(null)}};im.onerror=()=>{clearTimeout(t);res(null)};im.src=src})}
+// LeetCode may not let pages read its pictures; then ask wsrv.nl (a free public image proxy that allows it) for a 40px copy
+async function avRead(u){return await avLoad(u)||await avLoad('https://wsrv.nl/?w=40&h=40&fit=cover&url='+encodeURIComponent(u))}
+let avBusy=false;
+async function avColors(M){if(avBusy)return;avBusy=true;
+ try{const week=7*864e5;const todo=[...new Set(M.filter(hasPic).map(m=>m.avatar))].filter(u=>{const v=avcGet(u);return!v||(v.fail&&Date.now()-v.t>week)});
+  let got=false;for(let i=0;i<todo.length;i+=4)await Promise.all(todo.slice(i,i+4).map(async u=>{const r=await avRead(u);avcSet(u,r||{fail:1,t:Date.now()});if(r)got=true}));
+  if(got)assignColors(M)}finally{avBusy=false}}
 const initials=n=>String(n).replace(/\(.*?\)/g,'').trim().split(/\s+/).map(w=>w[0]||'').join('').slice(0,2).toUpperCase()||'?';
 const av=(m,cls='')=>m.avatar&&!/default_avatar/.test(m.avatar)
  ?`<span class="av ${cls}" style="box-shadow:0 0 0 2px ${m.col}"><img src="${esc(m.avatar)}" alt="" loading="lazy" referrerpolicy="no-referrer"></span>`
@@ -1982,6 +2030,7 @@ function prep(data){
  data.members.forEach((m,i)=>{m.col=colOf(i);m.i=i;m.solved=m.solved||{};m.total=m.total||{all:0,E:0,M:0,H:0};
   m.road=Object.keys(m.solved).filter(s=>PSET[s]);m.roadN=m.road.length;
   m.start=startTotal(m);m.goalExp=goalExp(m,today());m.onGoal=m.total.all>=m.goalExp;m.needPw=Math.max(0,Math.ceil((GOAL-m.total.all)/Math.max(1,(PLAN_END-today())/(7*864e5))));m.day=delta(m,ymd(today()));m.wk=delta(m,wkStart);m.mo=delta(m,mStart);m.allPts=m.total.E*PTS.E+m.total.M*PTS.M+m.total.H*PTS.H});
+ assignColors(data.members);avColors(data.members);
  data.champs=champions(data.members);data.members.forEach(m=>{m.wins=data.champs.filter(c=>c.top.some(t=>t[0]===m)).length;m.hours=solveHours(m,data.timezone);m.paceWeeks=paceWeeks(m);m.badges=badgesOf(m)});
  return data}
 // weekly champions: most points Monday to Sunday, from the daily snapshots
