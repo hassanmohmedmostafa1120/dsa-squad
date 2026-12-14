@@ -1183,6 +1183,69 @@ body.mklocked #v-helper,body.mklocked #v-lab{display:none!important}
 :root,:root[data-theme=light]{--s1:#b2403d;--s2:#c85b32;--s3:#a45300;--s4:#b17001;--s5:#886602;--s6:#928101;--s7:#6a7300;--s8:#61911c;--s9:#1f812d;--s10:#009863;--s11:#017e68;--s12:#01938e;--s13:#037a84;--s14:#038fad;--s15:#0075a3;--s16:#2784d5;--s17:#4066c2;--s18:#7173d7;--s19:#7455b8;--s20:#9c63c2;--s21:#95489b;--s22:#b9579c;--s23:#ab3f70;--s24:#c8536c}
 :root[data-theme=dark]{--s1:#e2726b;--s2:#f88d67;--s3:#d97e38;--s4:#e69c3a;--s5:#bf9000;--s6:#c3af32;--s7:#96a228;--s8:#90bf5b;--s9:#5bae5f;--s10:#4bc98f;--s11:#01b194;--s12:#00c7c0;--s13:#05acba;--s14:#00c1e9;--s15:#16a4e2;--s16:#68b3ff;--s17:#6d95ee;--s18:#9ea4ff;--s19:#9f85e5;--s20:#c994f0;--s21:#c378c7;--s22:#e889ca;--s23:#da709d;--s24:#f8869a}
 :root[data-theme=dark] .av:not(:has(img)){color:#1c1917}
+
+/* ================= ITI champion look (squad-update-23): animated #1 card + emblem hero ================= */
+@property --iang{syntax:"<angle>";inherits:false;initial-value:0deg}
+.mrow .mval small,.ic-pts small{display:block;font:600 11px "Instrument Sans",sans-serif;opacity:.78;letter-spacing:0;text-align:right}
+.mrows:has(.ichamp){margin-top:20px}
+.ichamp{position:relative;border-radius:18px;padding:2.5px;isolation:isolate;cursor:pointer;background:conic-gradient(from var(--iang),#c4313e,#fbf7f2 12%,#c4313e 25%,#8e1f2a 50%,#fbf7f2 62%,#c4313e 75%,#8e1f2a);animation:ispin 4s linear infinite;box-shadow:0 14px 30px -12px rgba(196,49,62,.75);transition:transform .2s}
+.ichamp:hover,.ichamp:focus-visible{transform:translateY(-2px)}
+.ic-in{position:relative;overflow:hidden;border-radius:16px;padding:18px 14px 16px 12px;display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;gap:12px;align-items:center;color:#fff;background:radial-gradient(120% 140% at 0% 0%,#e8505c,transparent 55%),linear-gradient(135deg,#c4313e,#a3242f 55%,#6d141c)}
+.ic-pat,.ih-pat{position:absolute;inset:-40px;z-index:0;opacity:.13;background-image:radial-gradient(circle,#fff 1.6px,transparent 2px);background-size:16px 16px;animation:idrift 6s linear infinite;pointer-events:none}
+.ic-pat{-webkit-mask:linear-gradient(90deg,transparent,#000 40%);mask:linear-gradient(90deg,transparent,#000 40%)}
+.ic-shine,.ih-shine{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.34) 50%,transparent 60%) no-repeat;background-size:250% 100%;animation:isweep 3.2s ease-in-out infinite}
+.ic-in>span:not(.ic-pat):not(.ic-shine){position:relative;z-index:2}
+.ic-tile{width:38px;height:38px;border-radius:10px;background:#231f1c;display:grid;place-items:center;box-shadow:0 0 0 2px #fbf7f2,0 4px 10px rgba(0,0,0,.35)}
+.ic-tile svg{width:26px}
+.ic-tile b{position:absolute;right:-7px;bottom:-7px;width:20px;height:20px;border-radius:50%;background:#fbf7f2;color:#c4313e;font:800 12px/20px "Bricolage Grotesque",sans-serif;text-align:center;box-shadow:0 0 0 2px #c4313e}
+.ic-avw{width:52px;height:52px;display:grid;place-items:center}
+.ic-avw::before{content:"";position:absolute;inset:-3px;border-radius:50%;background:conic-gradient(from var(--iang),#fbf7f2,transparent 30%,#fbf7f2 50%,transparent 80%,#fbf7f2);animation:ispin 2.6s linear infinite;-webkit-mask:radial-gradient(closest-side,transparent 86%,#000 88%);mask:radial-gradient(closest-side,transparent 86%,#000 88%)}
+.ic-avw::after{content:"";position:absolute;inset:-8px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.45),transparent);animation:ipulse 2.4s ease-in-out infinite;z-index:-1}
+.ichamp .av{width:46px;height:46px;font-size:16px;box-shadow:0 0 0 2px #6d141c!important}
+.ic-nm{min-width:0}
+.ic-nm small{display:block;font:700 10px "Instrument Sans",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#ffd5d8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ic-nm b{display:block;font:800 24px/1.1 "Bricolage Grotesque",sans-serif;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.2)}
+.ic-nm .chip{background:rgba(255,255,255,.22);color:#fff;border-color:transparent;font-size:11px;vertical-align:middle;text-shadow:none}
+.ic-pts{font:800 19px/1.05 "Bricolage Grotesque",sans-serif;background:#fbf7f2;color:#a3242f;padding:6px 12px 5px;border-radius:14px;white-space:nowrap;box-shadow:0 2px 0 #6d141c;text-align:right}
+.ic-pts small{color:#6d141c}
+.ic-sp,.ie-sp{position:absolute;z-index:3;color:#fff;font-style:normal;font-size:11px;text-shadow:0 0 6px #fff;animation:itwk 2.2s ease-in-out infinite;pointer-events:none}
+.ic-sp.a{left:58%;top:8px}.ic-sp.b{left:76%;bottom:6px;animation-delay:.8s}.ic-sp.c{left:44%;bottom:5px;animation-delay:1.5s;font-size:8px}
+.ic-crown{position:absolute;top:-6px;left:76px;width:30px;z-index:4;animation:ibob 2.4s ease-in-out infinite;filter:drop-shadow(0 2px 2px rgba(0,0,0,.3))}
+/* emblem hero */
+.rchamp.hasih{padding:0;background:none;border:0;text-align:left}
+.ihero{position:relative;border-radius:22px;padding:2.5px;isolation:isolate;margin-bottom:6px;background:conic-gradient(from var(--iang),#c4313e,#fbf7f2 12%,#c4313e 25%,#3a332d 50%,#fbf7f2 62%,#c4313e 75%,#3a332d);animation:ispin 5s linear infinite;box-shadow:0 20px 40px -20px rgba(196,49,62,.8)}
+.tdwk .ihero{margin-bottom:24px}
+.ih-in{position:relative;overflow:hidden;border-radius:20px;padding:14px 16px 18px;text-align:center;color:#fbf7f2;background:radial-gradient(80% 55% at 50% 30%,rgba(196,49,62,.55),transparent 70%),linear-gradient(180deg,#2a2421,#1a1613)}
+.ih-in>*:not(.ih-pat):not(.ih-shine){position:relative;z-index:2}
+.ih-shine{animation-duration:4.2s}
+.iemb{position:relative;width:min(240px,78%);margin:0 auto;aspect-ratio:1}
+.ie-svg{position:relative;z-index:1;display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 8px 14px rgba(0,0,0,.5))}
+.ie-rays{position:absolute;left:50%;top:50%;width:190%;aspect-ratio:1;translate:-50% -50%;z-index:0;background:repeating-conic-gradient(from var(--iang),rgba(226,100,109,.22) 0 6deg,transparent 6deg 15deg);-webkit-mask:radial-gradient(closest-side,#000 22%,transparent 64%);mask:radial-gradient(closest-side,#000 22%,transparent 64%);animation:ispin 24s linear infinite}
+.ie-glow{position:absolute;inset:8%;border-radius:50%;z-index:0;background:radial-gradient(closest-side,rgba(240,100,112,.6),transparent);animation:ipulse 3s ease-in-out infinite}
+.ie-av{position:absolute;z-index:2;left:50%;top:46.67%;width:33.4%;aspect-ratio:1;translate:-50% -50%}
+.ie-av .av{width:100%!important;height:100%!important;font-size:clamp(16px,5vw,24px);box-shadow:none!important;border:0}
+.ie-sp.a{left:16%;top:22%}.ie-sp.b{right:14%;top:30%;animation-delay:.9s;font-size:14px}.ie-sp.c{left:24%;bottom:24%;animation-delay:1.6s;font-size:9px}
+.ih-eb{display:block;margin-top:6px;font:700 11px "Instrument Sans",sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#f3a1a8}
+.ih-nm{font:800 clamp(30px,5vw,40px)/1.05 "Bricolage Grotesque",sans-serif;letter-spacing:-.02em;color:#fff;margin:4px 0 0!important;cursor:pointer;overflow-wrap:anywhere}
+.ih-pts{display:inline-block;margin-top:10px;font:800 24px/1 "Bricolage Grotesque",sans-serif;color:#fff;background:#c4313e;padding:7px 16px 6px;border-radius:99px;box-shadow:0 2px 0 #8e1f2a,0 0 0 2px rgba(251,247,242,.25)}
+.ih-pts small{font-size:12px;margin-left:3px;text-transform:uppercase;letter-spacing:.04em}
+.ih-sub{margin:10px auto 0!important;max-width:34ch;font-size:13.5px;color:#d8cfc6!important}
+.ie-svg .ie-brl{animation:ibrl 2.4s ease-in-out infinite}.ie-svg .ie-brr{animation:ibrr 2.4s ease-in-out infinite}
+.ie-svg .ie-crown{animation:ibob2 2.4s ease-in-out infinite}
+.ie-svg .ie-code{animation:iblink 1.2s steps(1) infinite}
+@keyframes ibrl{0%,100%{translate:0 0}50%{translate:-5px 0}}@keyframes ibrr{0%,100%{translate:0 0}50%{translate:5px 0}}
+@keyframes iblink{50%{opacity:.35}}
+@keyframes ispin{to{--iang:360deg}}
+@keyframes irot{to{transform:rotate(360deg)}}
+@keyframes isweep{0%{background-position:160% 0}70%,100%{background-position:-60% 0}}
+@keyframes idrift{to{transform:translate(16px,16px)}}
+@keyframes ipulse{0%,100%{opacity:.35;transform:scale(.92)}50%{opacity:.9;transform:scale(1.06)}}
+@keyframes itwk{0%,100%{opacity:0;transform:scale(.4) rotate(0)}50%{opacity:1;transform:scale(1) rotate(90deg)}}
+@keyframes ibob{0%,100%{transform:translateY(0) rotate(-10deg)}50%{transform:translateY(-3px) rotate(-6deg)}}
+@keyframes ibob2{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes ibreathe{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+@media(max-width:420px){.ic-in{gap:10px;padding:16px 12px 14px 10px}.ic-tile{width:32px;height:32px}.ic-tile svg{width:22px}.ic-avw{width:46px;height:46px}.ichamp .av{width:40px;height:40px}.ic-nm b{font-size:21px}.ic-crown{left:66px}.ic-pts{font-size:17px;padding:5px 10px 4px}.ic-nm small{letter-spacing:.08em}}
+@media(prefers-reduced-motion:reduce){.ichamp,.ihero,.ic-pat,.ih-pat,.ic-shine,.ih-shine,.ic-avw::before,.ic-avw::after,.ic-sp,.ie-sp,.ic-crown,.ie-rays,.ie-glow,.ie-svg .ie-brl,.ie-svg .ie-brr,.ie-svg .ie-crown,.ie-svg .ie-code{animation:none!important}.ic-sp,.ie-sp{opacity:.8}}
 </style>
 </head>
 <body>
@@ -2046,7 +2109,7 @@ const wkLabel=mon=>mon>=START?'Week '+(Math.round((mon-START)/(7*864e5))+1):'Wee
 const nextMonday=()=>addDays(mondayOf(today()),7);
 function champBanner(D){const M=D&&D.members||[];if(!M.length)return'';const c=D.champs&&D.champs[0];
  if(c&&c.from===ymd(addDays(mondayOf(today()),-7))){const t=c.top[0][1];const ru=c.rows[c.top.length];const many=c.top.length>1;
-  return `<div class="champ" data-champ="${c.from}"><div class="crown" aria-hidden="true">🏆</div><div class="champav">${c.top.map(x=>av(x[0])).join('')}</div><div><span class="eyebrow"><i></i>${wkLabel(c.mon)} champion${many?'s':''}</span><h3>${c.top.map(x=>esc(x[0].name)).join(' & ')}</h3><p class="small">${t.pts} points · ${t.all} problem${t.all===1?'':'s'} solved last week${ru?` · runner-up ${esc(ru[0].name)} with ${ru[1].pts} points`:''}. Can you take the crown this week?</p></div></div>`}
+  const lbl=wkLabel(c.mon);return itiHero(c.top[0][0],ribbonLabel(lbl),`${lbl} champion${many?'s':''}`,c.top.map(x=>esc(x[0].name)).join(' & '),`${t.pts}<small>pts</small>`,`${t.all} problem${t.all===1?'':'s'} solved last week${ru?` · runner-up ${esc(ru[0].name)} with ${ru[1].pts} points`:''}. Can you take the crown this week?`,`data-champ="${c.from}"`)}
  return `<div class="champ quiet"><div class="crown" aria-hidden="true">👑</div><div><b>Weekly champion</b><p class="small">Whoever earns the most points from Monday to Sunday is crowned here on Monday ${fmt(nextMonday())}. Easy 1, Medium 3, Hard 5.</p></div></div>`}
 function champConfetti(){const el=document.querySelector('#tdMain [data-champ]');if(!el||!document.getElementById('v-today').classList.contains('on'))return;let seen='';try{seen=localStorage.getItem('champSeen')||''}catch(e){}
  if(seen!==el.dataset.champ){try{localStorage.setItem('champSeen',el.dataset.champ)}catch(e){}const r=el.getBoundingClientRect();setTimeout(()=>confetti(r.left+60,r.top+40,160),300)}}
@@ -2264,7 +2327,14 @@ function placeRoad(){const box=document.getElementById('road');if(!box||!box.off
  if(placeRoad.drawn===box){d.style.transition='none';d.setAttribute('stroke-dasharray',done+' 99999');return}placeRoad.drawn=box;d.style.transition='none';d.setAttribute('stroke-dasharray','0 99999');requestAnimationFrame(()=>requestAnimationFrame(()=>{d.style.transition='stroke-dasharray 1.4s cubic-bezier(.3,.7,.2,1)';d.setAttribute('stroke-dasharray',done+' 99999')}))}
 addEventListener('resize',()=>{clearTimeout(placeRoad.t);placeRoad.t=setTimeout(placeRoad,120)});
 // gold / silver / bronze banners: rows (Today) and hanging pennants (Squad podium)
-function medalRows(top,val,me){return `<div class="mrows">`+top.map((m,i)=>`<div class="mrow ${MEDAL[i]}" data-sqm="${esc(m.username)}" role="button" tabindex="0"><span class="mdisc">${i+1}</span>${av(m)}<b>${esc(m.name)}${m===me?' <span class="chip b">you</span>':''}</b><span class="mval">${val(m)}</span></div>`).join('')+`</div>`}
+// ITI champion look: animated #1 card (top 3 lists) and animated emblem hero (recap + weekly champion banner)
+const IEMB=`<svg class="ie-svg" aria-hidden="true" viewBox="0 0 240 240"><text class="ie-brl" x="40" y="150" text-anchor="middle" style="font:300 120px 'JetBrains Mono',ui-monospace,monospace;fill:#c4313e">{</text><text class="ie-brr" x="200" y="150" text-anchor="middle" style="font:300 120px 'JetBrains Mono',ui-monospace,monospace;fill:#c4313e">}</text><circle cx="120" cy="112" r="44" fill="#fbf7f2" stroke="#231f1c" stroke-width="1.5"/><g class="ie-crown"><path d="M84 64 L92 36 L106 54 L120 28 L134 54 L148 36 L156 64 Z" fill="#c4313e" stroke="#fbf7f2" stroke-width="3" stroke-linejoin="round"/><text x="120" y="58" text-anchor="middle" style="font:800 11px 'JetBrains Mono',ui-monospace,monospace;fill:#fbf7f2">&lt;/&gt;</text></g><rect x="35" y="172" width="170" height="26" rx="13" fill="#c4313e" stroke="#fbf7f2" stroke-width="2"/><text x="120" y="189.5" text-anchor="middle" style="font:800 10.5px 'Bricolage Grotesque',sans-serif;letter-spacing:2px;fill:#fff">@@LABEL@@</text><text class="ie-code" x="120" y="222" text-anchor="middle" style="font:600 11px 'JetBrains Mono',ui-monospace,monospace;fill:#d8cfc6">return champion;</text></svg>`;
+const ITILOGO='<svg viewBox="0 0 64 64" aria-hidden="true"><g fill="#fbf7f2"><circle cx="16" cy="16.5" r="4.6"/><rect x="11.8" y="25" width="8.4" height="26" rx="4.2"/><rect x="23" y="12.5" width="18" height="8.4" rx="4.2"/><rect x="27.8" y="12.5" width="8.4" height="38.5" rx="4.2"/><circle cx="48" cy="16.5" r="4.6"/><rect x="43.8" y="25" width="8.4" height="26" rx="4.2"/></g></svg>';
+const ribbonLabel=lbl=>/^Week \d+$/.test(lbl)?(lbl+' champion').toUpperCase():'WEEKLY CHAMPION';
+function itiEmblem(m,ribbon){return `<div class="iemb"><span class="ie-rays"></span><span class="ie-glow"></span>${IEMB.replace('@@LABEL@@',esc(ribbon))}<span class="ie-av">${av(m)}</span><i class="ie-sp a">✦</i><i class="ie-sp b">✦</i><i class="ie-sp c">✦</i></div>`}
+function itiHero(m,ribbon,eyebrow,name,ptsHTML,sub,attrs){return `<div class="ihero" ${attrs||''}><div class="ih-in"><span class="ih-pat"></span><span class="ih-shine"></span>${itiEmblem(m,ribbon)}${eyebrow&&eyebrow.toUpperCase()!==ribbon?`<span class="ih-eb">${eyebrow}</span>`:''}<h3 class="ih-nm" data-sqm="${esc(m.username)}" role="button" tabindex="0">${name}</h3><span class="ih-pts">${ptsHTML}</span>${sub?`<p class="ih-sub">${sub}</p>`:''}</div></div>`}
+function itiCard(m,label,valHTML,me){return `<div class="ichamp" data-sqm="${esc(m.username)}" role="button" tabindex="0"><svg class="ic-crown" viewBox="0 0 40 28" aria-hidden="true"><path d="M3 24 L6 6 L14 15 L20 2 L26 15 L34 6 L37 24 Z" fill="#fbf7f2" stroke="#8e1f2a" stroke-width="2.4" stroke-linejoin="round"/><circle cx="20" cy="18" r="3" fill="#c4313e"/></svg><div class="ic-in"><span class="ic-pat"></span><span class="ic-shine"></span><i class="ic-sp a">✦</i><i class="ic-sp b">✦</i><i class="ic-sp c">✦</i><span class="ic-tile">${ITILOGO}<b>1</b></span><span class="ic-avw">${av(m)}</span><span class="ic-nm"><small>${label}${m===me?' · you':''}</small><b>${esc(m.name)}</b></span><span class="ic-pts">${valHTML}</span></div></div>`}
+function medalRows(top,val,me,label){return `<div class="mrows">`+top.map((m,i)=>i===0?itiCard(m,label||'Top this week',val(m),me):`<div class="mrow ${MEDAL[i]}" data-sqm="${esc(m.username)}" role="button" tabindex="0"><span class="mdisc">${i+1}</span>${av(m)}<b>${esc(m.name)}${m===me?' <span class="chip b">you</span>':''}</b><span class="mval">${val(m)}</span></div>`).join('')+`</div>`}
 function medalBanner(m,i,valHTML){return `<div class="pod p${i+1} mban ${MEDAL[i]}" data-sqm="${esc(m.username)}" role="button" tabindex="0"><div class="mcloth"><span class="mdisc big">${i+1}</span>${av(m)}<b class="mname">${esc(m.name)}</b><div class="v">${valHTML}</div><span class="mlabel">${['Gold','Silver','Bronze'][i]}</span></div></div>`}
 document.addEventListener('click',e=>{
  const pk=e.target.closest('[data-pickme]');if(pk){const r=pk.getBoundingClientRect();setTimeout(()=>confetti(innerWidth/2,innerHeight/4,90),100);SQ.me=pk.dataset.pickme;SQ.sel=SQ.me;try{localStorage.setItem('squadMe',SQ.me);localStorage.removeItem('squadSkip')}catch(_){}sqRender();window.scrollTo(0,0);return}
@@ -2324,8 +2394,7 @@ function recapData(D){const M=D&&D.members||[];if(!M.length)return null;const th
  return{lastMon,label:wkLabel(lastMon),ranked,imp,hard,total,pace,stk:stk&&stk.streak?stk:null,cw}}
 function recapCard(R){const medal=['🥇','🥈','🥉'];const top=R.ranked.slice(0,3);const champ=top[0];
  return `<div class="recap"><div class="rhead"><div><span class="eyebrow"><i></i>${R.label} recap · ${fmt(R.lastMon)} – ${fmt(addDays(R.lastMon,6))}</span><h2 style="margin-top:10px">Last week in the squad</h2></div><button class="pri" data-share="1">📣 Share to group chat</button></div>
- <div class="rgrid"><div class="rchamp">${champ?`<div class="crown" aria-hidden="true">🏆</div><div class="champav" style="justify-content:center">${av(champ[0])}</div><span class="small mut">Champion</span><h3>${esc(champ[0].name)}</h3><div class="v">${champ[1].pts} <small class="mut">pts</small></div>
-  <div class="rtop">${top.map((x,i)=>`<div class="rrow"><span>${medal[i]}</span>${av(x[0])}<b>${esc(x[0].name)}</b><span class="mono small">${x[1].pts} pts · ${x[1].all} solved</span></div>`).join('')}</div>`:'<div class="crown">🏆</div><h3>No points last week</h3><p class="small mut">Nobody scored, so no champion. This week is wide open!</p>'}</div>
+ <div class="rgrid"><div class="rchamp${champ?' hasih':''}">${champ?itiHero(champ[0],ribbonLabel(R.label),`${R.label} champion`,esc(champ[0].name),`${champ[1].pts}<small>pts</small>`,`${champ[1].all} solved${top[1]?` · ${champ[1].pts-top[1][1].pts} pts ahead of #2`:''}`)+medalRows(top.map(x=>x[0]),m=>{const x=top.find(y=>y[0]===m)[1];return `${x.pts} pts<small>${x.all} solved</small>`},meMember(),'Champion'):'<div class="crown">🏆</div><h3>No points last week</h3><p class="small mut">Nobody scored, so no champion. This week is wide open!</p>'}</div>
  <div class="rstats">
   <div class="rs"><span class="ri">📈</span><span class="small mut">Most improved</span>${R.imp?`<b>${esc(R.imp[0].name)}</b><span class="small">+${R.imp[1]} more solves than the week before</span>`:'<b>–</b><span class="small mut">Needs two weeks of data</span>'}</div>
   <div class="rs"><span class="ri">💪</span><span class="small mut">Hardest roadmap problem</span>${R.hard?`<b><a href="https://leetcode.com/problems/${R.hard.p.slug}/" target="_blank" rel="noopener">${esc(R.hard.p.title)}</a> <span class="d d${R.hard.p.d}">${R.hard.p.d}</span></b><span class="small">by ${R.hard.who.map(m=>esc(m.name)).join(', ')}</span>`:'<b>–</b><span class="small mut">No roadmap problems last week</span>'}</div>
